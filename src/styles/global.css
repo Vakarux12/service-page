@@ -852,6 +852,22 @@ button {
   overflow: hidden;
   background: var(--bg);
 }
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.bento-visual.shot-frame {
+  min-height: 0;
+  padding: 12px;
+}
+.bento-visual img.shot {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
 .phone-notch {
   position: absolute;
   top: 10px;

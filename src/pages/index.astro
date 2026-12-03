@@ -5,15 +5,17 @@
  * → helpers band (dark) → FAQ → closing CTA.
  *
  * Copy rules: plain, factual. Trust claims only state what is true by design.
- * The offer prices and names inside the phone / card mock-ups are illustrations.
+ * The phone and the reviews card are real app screenshots. Step and bento
+ * diagrams (maps, chat, QR) are illustrations, not captured UI.
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { APP, IOS_URL } from '../config';
-import { SERVICES, CITIES, CATEGORIES, servicePath, type Category, type Faq } from '../content/services';
+import { Image } from 'astro:assets';
+import homeScreen from '../assets/screenshots/home-screen.png';
+import reviewsShot from '../assets/screenshots/reviews.png';
+import { SERVICES, CATEGORIES, appServiceUrl, type Category, type Faq } from '../content/services';
 import { mobileApp } from '../lib/schema';
-
-const city = CITIES[0];
 
 const AREAS: { key: Category; tone: string; icon: string }[] = [
   { key: 'valymas', tone: 'tone-green', icon: 'broom' },
@@ -137,72 +139,20 @@ const JOBS = [
         </div>
       </div>
 
-      <div class="stage rise" style="--i:5" aria-hidden="true">
+      <div class="stage rise" style="--i:5">
         <div class="phone">
           <div class="phone-screen">
-            <div class="phone-notch"></div>
-            <div class="screen-status"><span class="num">9:41</span><span>●●●</span></div>
-
-            <!-- customer side -->
-            <div class="screen screen-need">
-              <p class="screen-hello">Labas, Žirmūnai</p>
-              <p class="screen-title">Raskite pagalbą namuose Vilniuje</p>
-              <p class="screen-sub">Pasirinkite, ko reikia. Kaimynai atsiųs savo kainas.</p>
-              <div class="mini-tiles">
-                {AREAS.map((a, k) => (
-                  <div class:list={['mini-tile', a.tone]} style={`--k:${k}`}>
-                    <span class="chip-icon"><Icon name={a.icon} size={18} /></span>
-                    <b>{CATEGORIES[a.key].name}</b>
-                  </div>
-                ))}
-              </div>
-              <div class="mini-else" style="--k:4">Kažkas kita? <Icon name="caret-right" size={16} /></div>
-            </div>
-
-            <!-- helper side -->
-            <div class="screen screen-earn">
-              <p class="screen-hello">Darbai netoliese</p>
-              <p class="screen-title">Darbai visame Vilniuje</p>
-              <div class="map-card" style="height:300px;border-radius:20px">
-                <svg viewBox="0 0 280 300" preserveAspectRatio="xMidYMid slice">
-                  <rect width="280" height="300" fill="var(--map-land)" />
-                  <path d="M-10 70 C 60 40, 110 130, 170 110 S 250 40, 300 80" stroke="var(--map-water)" stroke-width="22" fill="none" stroke-linecap="round" />
-                  <ellipse cx="70" cy="210" rx="56" ry="38" fill="var(--map-park)" />
-                  <path d="M0 170 H280 M140 0 V300 M0 250 L280 200 M40 0 L90 300" stroke="var(--map-street)" stroke-width="5" fill="none" />
-                </svg>
-                {JOBS.slice(0, 5).map((j, k) => (
-                  <span class:list={['job-dot', j.tone]} style={`left:${j.x}%;top:${j.y}%;--k:${k}`}>
-                    <Icon name={j.icon} size={12} weight="fill" />
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div class="tabbar">
-              <span class="on"><Icon name="house" size={18} weight="fill" /></span>
-              <span><Icon name="map-trifold" size={18} /></span>
-              <span><Icon name="chat-circle" size={18} /><i class="dot-badge num">2</i></span>
-              <span><Icon name="user-circle" size={18} /></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="float float-offer tone-green">
-          <p class="float-label"><span class="status-live">● Naujas pasiūlymas</span></p>
-          <div class="person">
-            <span class="avatar">R</span>
-            <div><b>Rūta</b><small>Žirmūnai · 0,8 km</small></div>
-            <span class="price">35 €</span>
-          </div>
-          <p class="offer-note">Galiu rytoj 10:00. Atsinešiu savo priemones.</p>
-          <div class="offer-actions"><span class="no">Atmesti</span><span class="yes">Priimti</span></div>
-        </div>
-
-        <div class="float float-booked tone-blue">
-          <p class="float-label status-good"><Icon name="check-circle" size={16} weight="fill" /> Sutarta</p>
-          <div class="person">
-            <span class="avatar"><Icon name="truck" size={18} /></span>
-            <div><b>Pagalba kraustantis</b><small>Šeštadienį, 11:00</small></div>
+            <Image
+              src={homeScreen}
+              alt="Verko programėlės pradžios ekranas: vietos pasirinkimas, paslaugų tipai ir ankstesni užsakymai"
+              width={600}
+              height={1207}
+              format="webp"
+              quality={75}
+              loading="eager"
+              fetchpriority="high"
+              class="phone-shot"
+            />
           </div>
         </div>
       </div>
@@ -323,7 +273,7 @@ const JOBS = [
             </div>
             <ul role="list">
               {SERVICES.filter((s) => s.category === a.key).map((s) => (
-                <li><a href={servicePath(s, city)}>{s.name} <Icon name="caret-right" size={14} /></a></li>
+                <li><a href={appServiceUrl(s.key)}>{s.name} <Icon name="caret-right" size={14} /></a></li>
               ))}
             </ul>
           </li>
@@ -424,20 +374,17 @@ const JOBS = [
             <h3 class="h-card">Matote, kas atvyks</h3>
             <p class="sub">Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir atliktų darbų nuotraukas.</p>
           </div>
-          <div class="bento-visual" aria-hidden="true">
-            <div class="profile tone-green">
-              <div class="person">
-                <span class="avatar">R</span>
-                <div><b>Rūta</b><small>Žirmūnai</small></div>
-                <span class="profile-ok"><Icon name="seal-check" size={20} weight="fill" /></span>
-              </div>
-              <div class="profile-photos">
-                <span class="tone-green" style="--k:0"><Icon name="broom" size={20} /></span>
-                <span class="tone-blue" style="--k:1"><Icon name="sparkle" size={20} /></span>
-                <span class="tone-lime" style="--k:2"><Icon name="leaf" size={20} /></span>
-              </div>
-              <p class="profile-review">„Virtuvė blizga, labai tvarkingai.“<small>Atsiliepimas po darbo</small></p>
-            </div>
+          <div class="bento-visual shot-frame">
+            <Image
+              src={reviewsShot}
+              alt="Verko programėlės atsiliepimų kortelė: žvaigždučių įvertinimai ir komentarai po atlikto darbo"
+              width={720}
+              height={344}
+              format="webp"
+              quality={75}
+              loading="lazy"
+              class="shot"
+            />
           </div>
         </article>
 
@@ -516,7 +463,7 @@ const JOBS = [
       <div class="faq-side reveal">
         <p class="eyebrow">DUK</p>
         <h2 class="h-section" id="duk-h">Dažni klausimai</h2>
-        <p class="sub">Neradote atsakymo? Parašykite <a href="mailto:hello@verko.lt">hello@verko.lt</a> arba užsukite į <a href="/pagalba">pagalbos puslapį</a>.</p>
+        <p class="sub">Neradote atsakymo? Parašykite <a href="mailto:hello@verko.lt">hello@verko.lt</a> arba užsukite į <a href={APP.support}>pagalbos puslapį</a>.</p>
       </div>
       <div class="card faq-list reveal">
         {FAQ.map((f) => (

@@ -1,10 +1,11 @@
+import { APP } from '../config';
+
 /**
  * ONE data file for every service page.
  *
- * - Add a service: add an object to SERVICES. A page is generated for it in
- *   every city in CITIES at /paslaugos/<key>-<city.slug>.
+ * - Add a service: add an object to SERVICES. The homepage and footer link it
+ *   to the live app via appServiceUrl (this site does not emit /paslaugos/* pages).
  * - Add a city: add an object to CITIES (only when Verko really works there).
- *   Every service then gets a page for that city, e.g. /paslaugos/buto-valymas-kaune.
  *
  * City tokens, replaced per city in every string below:
  *   {mieste}  locative   (Vilniuje)
@@ -624,6 +625,19 @@ export const fill = (s: string, c: City) =>
 
 export const serviceSlug = (s: Service, c: City) => `${s.key}-${c.slug}`;
 export const servicePath = (s: Service, c: City) => `/paslaugos/${serviceSlug(s, c)}`;
+
+/** Matching page on the live app. Daiktų išvežimas has no own page, so it opens the post form. */
+const APP_SERVICE_PAGE: Record<string, string> = {
+  'buto-valymas': 'https://home.verko.lt/paslaugos/namu-valymas-vilniuje',
+  'langu-valymas': 'https://home.verko.lt/paslaugos/langu-valymas-vilniuje',
+  'lapu-grebimas': 'https://home.verko.lt/paslaugos/lapu-grebimas-vilniuje',
+  'sniego-valymas': 'https://home.verko.lt/paslaugos/sniego-valymas-vilniuje',
+  'zoles-pjovimas': 'https://home.verko.lt/paslaugos/zoles-pjovimas-vilniuje',
+  'baldu-surinkimas': 'https://home.verko.lt/paslaugos/baldu-surinkimas-vilniuje',
+  'pakabinimas-ir-montavimas': 'https://home.verko.lt/paslaugos/pakabinimas-vilniuje',
+  'pagalba-kraustantis': 'https://home.verko.lt/paslaugos/kraustymas-ir-nesimas-vilniuje',
+};
+export const appServiceUrl = (key: string) => APP_SERVICE_PAGE[key] ?? APP.post;
 export const getService = (key: string) => {
   const s = SERVICES.find((x) => x.key === key);
   if (!s) throw new Error(`Unknown service "${key}" in services.ts`);

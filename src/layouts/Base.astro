@@ -13,11 +13,10 @@ import Seo from '../components/Seo.astro';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import { APP, IOS_URL, LEGAL, EMAIL, DISCLAIMER } from '../config';
-import { SERVICES, CITIES, servicePath } from '../content/services';
+import { SERVICES, appServiceUrl } from '../content/services';
 
 type Props = ComponentProps<typeof Seo>;
 const props = Astro.props;
-const city = CITIES[0];
 const isHome = props.path === '/';
 const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 const year = new Date().getFullYear();
@@ -86,17 +85,16 @@ const MENU = [
           <div>
             <h2>Paslaugos</h2>
             <ul role="list">
-              {SERVICES.map((s) => <li><a href={servicePath(s, city)}>{s.name}</a></li>)}
+              {SERVICES.map((s) => <li><a href={appServiceUrl(s.key)}>{s.name}</a></li>)}
             </ul>
           </div>
           <div>
             <h2>Verko</h2>
             <ul role="list">
               <li><a href={anchor('kaip')}>Kaip tai veikia</a></li>
-              <li><a href="/kainos">Kainos</a></li>
-              <li><a href="/padejejams">Padėjėjams</a></li>
+              <li><a href={anchor('padejejams')}>Padėjėjams</a></li>
               <li><a href="/apie-mus">Apie mus</a></li>
-              <li><a href="/pagalba">Pagalba</a></li>
+              <li><a href={APP.support}>Pagalba</a></li>
               <li><a href={APP.web}>Atidaryti programėlę</a></li>
             </ul>
           </div>

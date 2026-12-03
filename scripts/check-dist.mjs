@@ -19,8 +19,11 @@ const text = (html) => decode(html.replace(/<script[\s\S]*?<\/script>/g, ' ').re
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
 const urlFor = (f) => {
-  const rel = relative(dist, f).split(sep).join('/').replace(/\.html$/, '');
-  return rel === 'index' ? `${SITE}/` : `${SITE}/${rel}`;
+  const rel = relative(dist, f).split(sep).join('/');
+  if (rel === 'index.html') return `${SITE}/`;
+  // Historical URL, kept as the canonical (file is served at /terms.html).
+  if (rel === 'terms.html') return `${SITE}/terms.html`;
+  return `${SITE}/${rel.replace(/\.html$/, '')}`;
 };
 
 const titles = new Map();

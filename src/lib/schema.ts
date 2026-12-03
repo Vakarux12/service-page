@@ -15,7 +15,7 @@ export interface Crumb {
 
 export function organization() {
   return {
-    '@type': 'Organization',
+    '@type': ['Organization', 'LocalBusiness'],
     '@id': ORG_ID,
     name: SITE_NAME,
     alternateName: SITE_SHORT,
@@ -30,6 +30,11 @@ export function organization() {
     },
     image: { '@id': `${SITE_URL}/#logo` },
     email: EMAIL.hello,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Vilnius',
+      addressCountry: 'LT',
+    },
     contactPoint: [
       { '@type': 'ContactPoint', contactType: 'customer support', email: EMAIL.hello, availableLanguage: ['lt'], areaServed: 'LT' },
       { '@type': 'ContactPoint', contactType: 'legal', email: EMAIL.legal, availableLanguage: ['lt'] },

@@ -29,7 +29,7 @@ export const IOS_URL = APP.appStore || APP.web;
 
 export const LEGAL = {
   privacy: 'https://home.verko.lt/legal/privacy',
-  terms: 'https://home.verko.lt/legal/terms',
+  terms: '/terms.html',
   childSafety: 'https://home.verko.lt/child-safety',
   deleteAccount: 'https://home.verko.lt/delete-account',
 } as const;
@@ -86,7 +86,7 @@ export const FOUNDERS = [
  * Date the content was last changed, used for <lastmod> in the sitemap.
  * Bump it when you edit a page (or set `updated` on a service in services.ts).
  */
-export const CONTENT_UPDATED = '2026-11-29';
+export const CONTENT_UPDATED = '2026-12-03';
 
 /** "Atnaujinta: …" line on /kainos. */
 export const PRICES_UPDATED = '[MĖNUO METAI, pvz. 2026 m. gruodis]';

@@ -24,9 +24,7 @@ Pagrindiniai faktai:
 
 ${other.map(line).join('\n')}
 
-## Paslaugos
-
-${services.map(line).join('\n')}
+${services.length ? `## Paslaugos\n\n${services.map(line).join('\n')}\n` : ''}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

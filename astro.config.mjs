@@ -9,6 +9,8 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'file',
+    // `assets/` not `_astro/`: GitHub Pages' legacy Jekyll publish skips `_` folders.
+    assets: 'assets',
     // One small stylesheet per page, inlined: no render-blocking CSS request.
     inlineStylesheets: 'always',
   },

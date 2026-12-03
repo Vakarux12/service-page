@@ -1,0 +1,577 @@
+---
+/**
+ * Home page. Section order follows a classic app landing page:
+ * hero (with the two-way switch and a phone) → how it works → areas → trust bento
+ * → helpers band (dark) → FAQ → closing CTA.
+ *
+ * Copy rules: plain, factual. Trust claims only state what is true by design.
+ * The offer prices and names inside the phone / card mock-ups are illustrations.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { APP, IOS_URL } from '../config';
+import { SERVICES, CITIES, CATEGORIES, servicePath, type Category, type Faq } from '../content/services';
+import { mobileApp } from '../lib/schema';
+
+const city = CITIES[0];
+
+const AREAS: { key: Category; tone: string; icon: string }[] = [
+  { key: 'valymas', tone: 'tone-green', icon: 'broom' },
+  { key: 'lauko', tone: 'tone-lime', icon: 'leaf' },
+  { key: 'meistro', tone: 'tone-amber', icon: 'wrench' },
+  { key: 'nesimas', tone: 'tone-blue', icon: 'truck' },
+];
+
+const EXAMPLES = [
+  { text: 'Surinkti IKEA spintą', tone: 'tone-amber', icon: 'wrench' },
+  { text: 'Nukasti sniegą nuo takelio', tone: 'tone-lime', icon: 'snowflake' },
+  { text: 'Išplauti langus po remonto', tone: 'tone-green', icon: 'broom' },
+  { text: 'Užnešti sofą į penktą aukštą', tone: 'tone-blue', icon: 'truck' },
+  { text: 'Pakabinti televizorių', tone: 'tone-amber', icon: 'hammer' },
+  { text: 'Sugrėbti lapus kieme', tone: 'tone-lime', icon: 'leaf' },
+  { text: 'Išvežti seną šaldytuvą', tone: 'tone-blue', icon: 'package' },
+  { text: 'Generalinis buto valymas', tone: 'tone-green', icon: 'sparkle' },
+];
+
+const FAQ: Faq[] = [
+  {
+    q: 'Ar Verko nemokamas?',
+    a: 'Taip. Skelbti darbą, gauti pasiūlymus, siūlyti savo kainą ir susirašinėti nemokama abiem pusėms.',
+  },
+  {
+    q: 'Kas atlieka darbus?',
+    a: 'Netoliese gyvenantys žmonės, kurie nori papildomai uždirbti padėdami kaimynams. Verko gali naudotis tik pilnamečiai, nuo 18 metų. Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir darbų nuotraukas.',
+  },
+  {
+    q: 'Kaip atsiskaitoma?',
+    a: 'Su padėjėju atsiskaitote tiesiogiai, tokiu būdu, kokiu susitarsite. Verko jūsų pinigų nelaiko.',
+  },
+  {
+    q: 'Ar mano adresą matys visi?',
+    a: 'Ne. Skelbime kiti mato tik rajoną. Tikslus adresas ir įėjimo detalės saugomi užšifruoti ir parodomi tik tam, kurio pasiūlymą priimate.',
+  },
+  {
+    q: 'Kokių darbų negalima skelbti?',
+    a: 'Darbų, kuriems reikia licencijos ar atestato, pavyzdžiui, elektros ar dujų instaliacijos, taip pat sniego valymo nuo stogų ir medžių pjovimo.',
+  },
+  {
+    q: 'Kur veikia Verko?',
+    a: 'Kol kas tik Vilniuje. Verko veikia naršyklėje ir kaip „Android“ programėlė.',
+  },
+];
+
+// A QR code look-alike for the arrival card (decorative, not scannable).
+const QR_N = 21;
+const finder = (x: number, y: number) => {
+  for (const [ox, oy] of [[0, 0], [14, 0], [0, 14]]) {
+    const dx = x - ox, dy = y - oy;
+    if (dx >= 0 && dx < 7 && dy >= 0 && dy < 7) {
+      return dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4) ? 1 : 0;
+    }
+  }
+  return -1;
+};
+let seed = 7;
+const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+const qrCells: [number, number][] = [];
+for (let y = 0; y < QR_N; y++) {
+  for (let x = 0; x < QR_N; x++) {
+    const f = finder(x, y);
+    const near = finder(x - 1, y) !== -1 || finder(x, y - 1) !== -1 || finder(x + 1, y) !== -1 || finder(x, y + 1) !== -1;
+    if (f === 1 || (f === -1 && !near && rnd() < 0.48)) qrCells.push([x, y]);
+  }
+}
+
+// Job dots on the helper map (positions in %).
+const JOBS = [
+  { x: 30, y: 30, tone: 'tone-green', icon: 'broom' },
+  { x: 62, y: 22, tone: 'tone-lime', icon: 'leaf' },
+  { x: 74, y: 52, tone: 'tone-blue', icon: 'truck' },
+  { x: 22, y: 64, tone: 'tone-lime', icon: 'snowflake' },
+  { x: 56, y: 72, tone: 'tone-green', icon: 'broom' },
+  { x: 84, y: 30, tone: 'tone-amber', icon: 'hammer' },
+];
+---
+<Base
+  title="Valymas, kraustymas ir meistrai Vilniuje | Home by Verko"
+  description="Paskelbkite namų darbą nemokamai: valymas, lauko darbai, meistro darbai ar kraustymas Vilniuje. Kaimynai pasiūlo kainą, o mokate tiesiogiai."
+  path="/"
+  crumbs={[{ name: 'Pradžia', path: '/' }]}
+  faq={FAQ}
+  schema={[mobileApp()]}
+  adsense
+>
+  <!-- ============================================================ HERO -->
+  <header class="hero" data-side="need" id="pradzia">
+    <div class="hero-blob a" aria-hidden="true"></div>
+    <div class="hero-blob b" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="switch rise" role="group" aria-label="Ką norite daryti?" style="--i:0">
+          <span class="switch-pill" aria-hidden="true"></span>
+          <button type="button" data-set="need" aria-pressed="true">Man reikia pagalbos</button>
+          <button type="button" data-set="earn" aria-pressed="false">Noriu uždirbti</button>
+        </div>
+
+        <p class="pill-eyebrow rise" style="--i:1"><i aria-hidden="true"></i>Kaimynų skelbimų lenta Vilniuje</p>
+
+        <h1 class="h-display rise" style="--i:2">
+          <span data-only="need">Valymas, kraustymas ir meistrai Vilniuje</span>
+          <span data-only="earn">Darbai visame Vilniuje</span>
+        </h1>
+
+        <p class="lead rise" style="--i:3">
+          <span data-only="need">Pasirinkite, ko reikia. <strong>Kaimynai atsiųs savo kainas.</strong></span>
+          <span data-only="earn">Darbus matote žemėlapyje ir <strong>siūlote savo kainą.</strong></span>
+        </p>
+
+        <div class="cta-row rise" style="--i:4">
+          <a class="btn btn-primary" href={APP.post} data-only="need">
+            Paskelbti darbą <Icon name="arrow-right" size={18} class="icon-go" />
+          </a>
+          <a class="btn btn-ghost" href="#padejejams" data-only="need">Noriu padėti kaimynams</a>
+          <a class="btn btn-primary" href={APP.helpers} data-only="earn">
+            Pradėti uždirbti nemokamai <Icon name="arrow-right" size={18} class="icon-go" />
+          </a>
+          <a class="btn btn-ghost" href="#padejejams" data-only="earn">Kaip tai veikia padėjėjams</a>
+        </div>
+      </div>
+
+      <div class="stage rise" style="--i:5" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="screen-status"><span class="num">9:41</span><span>●●●</span></div>
+
+            <!-- customer side -->
+            <div class="screen screen-need">
+              <p class="screen-hello">Labas, Žirmūnai</p>
+              <p class="screen-title">Raskite pagalbą namuose Vilniuje</p>
+              <p class="screen-sub">Pasirinkite, ko reikia. Kaimynai atsiųs savo kainas.</p>
+              <div class="mini-tiles">
+                {AREAS.map((a, k) => (
+                  <div class:list={['mini-tile', a.tone]} style={`--k:${k}`}>
+                    <span class="chip-icon"><Icon name={a.icon} size={18} /></span>
+                    <b>{CATEGORIES[a.key].name}</b>
+                  </div>
+                ))}
+              </div>
+              <div class="mini-else" style="--k:4">Kažkas kita? <Icon name="caret-right" size={16} /></div>
+            </div>
+
+            <!-- helper side -->
+            <div class="screen screen-earn">
+              <p class="screen-hello">Darbai netoliese</p>
+              <p class="screen-title">Darbai visame Vilniuje</p>
+              <div class="map-card" style="height:300px;border-radius:20px">
+                <svg viewBox="0 0 280 300" preserveAspectRatio="xMidYMid slice">
+                  <rect width="280" height="300" fill="var(--map-land)" />
+                  <path d="M-10 70 C 60 40, 110 130, 170 110 S 250 40, 300 80" stroke="var(--map-water)" stroke-width="22" fill="none" stroke-linecap="round" />
+                  <ellipse cx="70" cy="210" rx="56" ry="38" fill="var(--map-park)" />
+                  <path d="M0 170 H280 M140 0 V300 M0 250 L280 200 M40 0 L90 300" stroke="var(--map-street)" stroke-width="5" fill="none" />
+                </svg>
+                {JOBS.slice(0, 5).map((j, k) => (
+                  <span class:list={['job-dot', j.tone]} style={`left:${j.x}%;top:${j.y}%;--k:${k}`}>
+                    <Icon name={j.icon} size={12} weight="fill" />
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="tabbar">
+              <span class="on"><Icon name="house" size={18} weight="fill" /></span>
+              <span><Icon name="map-trifold" size={18} /></span>
+              <span><Icon name="chat-circle" size={18} /><i class="dot-badge num">2</i></span>
+              <span><Icon name="user-circle" size={18} /></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="float float-offer tone-green">
+          <p class="float-label"><span class="status-live">● Naujas pasiūlymas</span></p>
+          <div class="person">
+            <span class="avatar">R</span>
+            <div><b>Rūta</b><small>Žirmūnai · 0,8 km</small></div>
+            <span class="price">35 €</span>
+          </div>
+          <p class="offer-note">Galiu rytoj 10:00. Atsinešiu savo priemones.</p>
+          <div class="offer-actions"><span class="no">Atmesti</span><span class="yes">Priimti</span></div>
+        </div>
+
+        <div class="float float-booked tone-blue">
+          <p class="float-label status-good"><Icon name="check-circle" size={16} weight="fill" /> Sutarta</p>
+          <div class="person">
+            <span class="avatar"><Icon name="truck" size={18} /></span>
+            <div><b>Pagalba kraustantis</b><small>Šeštadienį, 11:00</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap hero-trust">
+      <ul class="trust" aria-label="Svarbiausia">
+        <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Nemokama</li>
+        <li style="--k:1"><Icon name="check" size={16} weight="bold" /> Mokate tiesiogiai</li>
+        <li style="--k:2"><Icon name="check" size={16} weight="bold" /> Tik nuo 18 metų</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============================================================ HOW IT WORKS -->
+  <section class="section" id="kaip" aria-labelledby="kaip-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Kaip tai veikia</p>
+        <h2 class="h-section" id="kaip-h">Trys žingsniai iki sutvarkytų namų</h2>
+      </div>
+
+      <div class="steps-rail reveal" aria-hidden="true">
+        <span>1. Paskelbkite</span><i></i><span>2. Palyginkite</span><i></i><span>3. Sutarkite</span>
+      </div>
+
+      <ol class="steps" role="list">
+        <li class="card step reveal">
+          <div class="step-copy">
+            <h3 class="h-card"><span class="step-n">1. </span>Paskelbkite darbą</h3>
+            <p class="sub">Aprašykite, ko reikia. Kiti mato rajoną, ne tikslų adresą.</p>
+          </div>
+          <div class="step-visual" aria-hidden="true">
+            <div class="chips">
+              <span class="sel" style="--k:0"><Icon name="broom" size={15} /> Valymas</span>
+              <span style="--k:1">Lauko darbai</span>
+              <span style="--k:2">Meistro</span>
+            </div>
+            <div class="field"><small>Ko reikia?</small><span class="type">Generalinis buto valymas, 2 kambariai</span></div>
+            <div class="field where">
+              <b><Icon name="map-pin" size={16} /> Žirmūnai</b>
+              <em><Icon name="lock-simple" size={13} /> Adresas paslėptas</em>
+            </div>
+          </div>
+        </li>
+
+        <li class="card step reveal">
+          <div class="step-copy">
+            <h3 class="h-card"><span class="step-n">2. </span>Gaukite pasiūlymus</h3>
+            <p class="sub">Kaimynai atsiunčia kainą, žinutę ir kada gali atvykti.</p>
+          </div>
+          <div class="step-visual" aria-hidden="true">
+            <div class="offer-row tone-green">
+              <div class="person">
+                <span class="avatar">R</span>
+                <div><b>Rūta</b><small>Rytoj, 10:00</small></div>
+                <span class="price">35 €</span>
+              </div>
+              <p class="offer-note">Atsinešiu savo priemones.</p>
+            </div>
+            <div class="offer-row tone-blue">
+              <div class="person">
+                <span class="avatar">T</span>
+                <div><b>Tomas</b><small>Šeštadienį, po pietų</small></div>
+                <span class="price">40 €</span>
+              </div>
+              <p class="offer-note">Galiu ir langus išplauti.</p>
+            </div>
+          </div>
+        </li>
+
+        <li class="card step reveal">
+          <div class="step-copy">
+            <h3 class="h-card"><span class="step-n">3. </span>Priimkite ir sutarkite</h3>
+            <p class="sub">Priimkite vieną pasiūlymą. Darbą ir atsiskaitymą sutariate tiesiogiai.</p>
+          </div>
+          <div class="step-visual" aria-hidden="true">
+            <div class="done">
+              <p class="done-head">
+                <span class="check-wrap">
+                  <Icon name="check-circle" size={22} weight="fill" />
+                  <span class="burst">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <i style={`--a:${a}deg`}></i>)}</span>
+                </span>
+                Sutarta su Rūta
+              </p>
+              <p>Rūta atvyks rytoj 10:00. Adresą ji mato tik dabar.</p>
+              <div class="done-meta">
+                <span style="--k:0"><Icon name="currency-eur" size={13} /> Mokate tiesiogiai</span>
+                <span style="--k:1"><Icon name="qr-code" size={13} /> Atvykimas su QR</span>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="center-cta reveal">
+        <a class="btn btn-primary" href={APP.post}>Paskelbti darbą <Icon name="arrow-right" size={18} class="icon-go" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ AREAS -->
+  <section class="section" id="sritys" aria-labelledby="sritys-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="badge-tile tone-green" aria-hidden="true"><span><Icon name="house" size={24} /></span></div>
+        <h2 class="h-section" id="sritys-h">Keturios sritys namuose</h2>
+        <p class="lead">Smulkūs darbai, su kuriais padeda kaimynai. Kainą kiekvienas pasiūlo pats.</p>
+      </div>
+
+      <ul class="tiles" role="list">
+        {AREAS.map((a) => (
+          <li class:list={['tile', a.tone, 'reveal']}>
+            <span class="chip-icon"><Icon name={a.icon} /></span>
+            <div>
+              <h3>{CATEGORIES[a.key].name}</h3>
+              <p>{CATEGORIES[a.key].text}</p>
+            </div>
+            <ul role="list">
+              {SERVICES.filter((s) => s.category === a.key).map((s) => (
+                <li><a href={servicePath(s, city)}>{s.name} <Icon name="caret-right" size={14} /></a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+
+      <a class="else-row reveal" href={APP.post}>
+        <span class="chip-icon"><Icon name="plus" /></span>
+        <span><b>Kažkas kita?</b><small>Aprašykite darbą savais žodžiais.</small></span>
+        <Icon name="caret-right" class="chev" />
+      </a>
+      <p class="excl">Neskelbiami darbai, kuriems reikia licencijos, sniego valymas nuo stogų ir medžių pjovimas.</p>
+
+      <div class="ticker reveal">
+        <p class="eyebrow ticker-label">Pavyzdžiai, ką galima paskelbti</p>
+        <div class="ticker-view">
+          <div class="ticker-track">
+            <ul role="list">
+              {EXAMPLES.map((e) => (
+                <li class={e.tone}><span class="chip-icon"><Icon name={e.icon} size={16} /></span>{e.text}</li>
+              ))}
+            </ul>
+            <ul role="list" aria-hidden="true">
+              {EXAMPLES.map((e) => (
+                <li class={e.tone}><span class="chip-icon"><Icon name={e.icon} size={16} /></span>{e.text}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TRUST BENTO -->
+  <section class="section" id="funkcijos" aria-labelledby="funkcijos-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="badge-tile tone-blue" aria-hidden="true"><span><Icon name="shield-check" size={24} /></span></div>
+        <h2 class="h-section" id="funkcijos-h">Sukurta taip, kad būtų ramu</h2>
+        <p class="lead">Jūsų adresas, pinigai ir laikas lieka jūsų rankose.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card wide reveal">
+          <div class="bento-copy">
+            <h3 class="h-card">Adresas paslėptas, kol nepriimate pasiūlymo</h3>
+            <p class="sub">Skelbime matomas tik rajonas. Tikslus adresas ir įėjimo detalės saugomi užšifruoti ir parodomi tik tam, kurio pasiūlymą priimate.</p>
+          </div>
+          <div class="bento-visual" aria-hidden="true" style="padding:0;background:none">
+            <div class="addr-map">
+              <svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice">
+                <path d="M-20 60 C 80 20, 160 140, 260 110 S 420 30, 520 70" stroke="var(--map-water)" stroke-width="30" fill="none" stroke-linecap="round" />
+                <ellipse cx="400" cy="190" rx="90" ry="50" fill="var(--map-park)" />
+                <path d="M0 160 H480 M120 0 V240 M330 0 L300 240 M0 210 L480 140" stroke="var(--map-street)" stroke-width="7" fill="none" />
+              </svg>
+              <div class="addr-zone"><b>Žirmūnai</b></div>
+              <div class="addr-lock">
+                <Icon name="lock-simple" size={18} />
+                <span><b>Tikslus adresas paslėptas.</b> Jis atsiras priėmus pasiūlymą.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="bento-copy">
+            <h3 class="h-card">Kiekvieną darbą peržiūri žmogus</h3>
+            <p class="sub">Prieš darbui pasirodant kitiems, jį peržiūri Verko komanda.</p>
+          </div>
+          <div class="bento-visual" aria-hidden="true">
+            <ol class="timeline" role="list">
+              <li style="--k:0"><Icon name="check-circle" size={18} weight="fill" /> Paskelbta <time class="num">09:12</time></li>
+              <li style="--k:1"><Icon name="check-circle" size={18} weight="fill" /> Peržiūrėta <time class="num">09:20</time></li>
+              <li class="live" style="--k:2"><Icon name="bell" size={18} weight="fill" /> Matoma kaimynams <time class="num">dabar</time></li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="bento-copy">
+            <h3 class="h-card">Atvykimas patvirtinamas QR kodu</h3>
+            <p class="sub">Atvykęs padėjėjas nuskenuoja kodą, todėl abu žinote, kad darbas prasidėjo.</p>
+          </div>
+          <div class="bento-visual" aria-hidden="true">
+            <div class="qr-card">
+              <div class="qr-wrap">
+                <svg class="qr" viewBox={`0 0 ${QR_N} ${QR_N}`} shape-rendering="crispEdges">
+                  {qrCells.map(([x, y]) => <rect x={x} y={y} width="1" height="1" />)}
+                </svg>
+              </div>
+              <p><Icon name="check-circle" size={16} weight="fill" /> Darbas prasidėjo · <span class="num">10:02</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="bento-copy">
+            <h3 class="h-card">Matote, kas atvyks</h3>
+            <p class="sub">Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir atliktų darbų nuotraukas.</p>
+          </div>
+          <div class="bento-visual" aria-hidden="true">
+            <div class="profile tone-green">
+              <div class="person">
+                <span class="avatar">R</span>
+                <div><b>Rūta</b><small>Žirmūnai</small></div>
+                <span class="profile-ok"><Icon name="seal-check" size={20} weight="fill" /></span>
+              </div>
+              <div class="profile-photos">
+                <span class="tone-green" style="--k:0"><Icon name="broom" size={20} /></span>
+                <span class="tone-blue" style="--k:1"><Icon name="sparkle" size={20} /></span>
+                <span class="tone-lime" style="--k:2"><Icon name="leaf" size={20} /></span>
+              </div>
+              <p class="profile-review">„Virtuvė blizga, labai tvarkingai.“<small>Atsiliepimas po darbo</small></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="bento-copy">
+            <h3 class="h-card">Viskas aptariama pokalbyje</h3>
+            <p class="sub">Klausimus, nuotraukas ir atvykimo laiką derinate pokalbyje programėlėje.</p>
+          </div>
+          <div class="bento-visual" aria-hidden="true">
+            <div class="chat">
+              <p class="bubble them" style="--k:0">Ar spinta jau bute, ar reikės užnešti?</p>
+              <p class="bubble me" style="--k:1">Jau bute. Štai pakuotė:</p>
+              <p class="bubble me photo" style="--k:2"><Icon name="package" size={32} /></p>
+              <p class="bubble them" style="--k:3">Puiku, atsinešiu suktuvą.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ HELPERS (dark band) -->
+  <section class="section band theme-dark" id="padejejams" aria-labelledby="padejejams-h">
+    <div class="wrap band-grid">
+      <div class="band-copy reveal">
+        <p class="eyebrow">Padėjėjams</p>
+        <h2 class="h-section" id="padejejams-h">Pasirinkite darbą ir pasiūlykite savo kainą</h2>
+        <p class="lead">Papildomas uždarbis šalia namų. Dirbate, kada norite, ir tik tai, kas jums tinka.</p>
+        <ul class="points" role="list">
+          <li class="reveal">
+            <span class="chip-icon tone-green"><Icon name="map-trifold" /></span>
+            <div><b>Darbai žemėlapyje</b><p>Matote, kas reikalinga netoliese, ir renkatės patys.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="chip-icon tone-lime"><Icon name="tag" /></span>
+            <div><b>Jūsų kaina</b><p>Pasiūlote kainą, žinutę ir kada galite atvykti.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="chip-icon tone-amber"><Icon name="bell" /></span>
+            <div><b>Pranešimai</b><p>Sužinote, kai šalia atsiranda naujas darbas.</p></div>
+          </li>
+        </ul>
+        <a class="btn btn-primary" href={APP.helpers}>Pradėti uždirbti nemokamai <Icon name="arrow-right" size={18} class="icon-go" /></a>
+      </div>
+
+      <div class="map-card reveal" aria-hidden="true">
+        <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice">
+          <rect width="520" height="460" fill="var(--map-land)" />
+          <path d="M-20 120 C 90 60, 170 230, 280 190 S 440 70, 560 140" stroke="var(--map-water)" stroke-width="34" fill="none" stroke-linecap="round" />
+          <ellipse cx="110" cy="360" rx="110" ry="60" fill="var(--map-park)" />
+          <ellipse cx="450" cy="40" rx="90" ry="50" fill="var(--map-park)" />
+          <path d="M0 300 H520 M200 0 V460 M380 0 L350 460 M0 410 L520 330 M60 0 L140 460" stroke="var(--map-street)" stroke-width="8" fill="none" />
+        </svg>
+        <span class="map-label" style="left:8%;top:14%">Šnipiškės</span>
+        <span class="map-label" style="left:58%;top:8%">Žirmūnai</span>
+        <span class="map-label" style="left:70%;top:66%">Antakalnis</span>
+        <span class="map-label" style="left:10%;top:52%">Naujamiestis</span>
+        {JOBS.map((j, i) => (
+          <span class:list={['job-dot', j.tone, i === 2 && 'sel']} style={`left:${j.x}%;top:${j.y}%;--k:${i}`}>
+            <Icon name={j.icon} size={i === 2 ? 16 : 12} weight="fill" />
+          </span>
+        ))}
+        <div class="job-pop" style={`left:${JOBS[2].x}%;top:${JOBS[2].y}%`}>
+          <b>Užnešti sofą į 5 aukštą</b>
+          <small>Antakalnis · šiandien vakare</small>
+          <span class="status-live"><Icon name="clock" size={13} weight="fill" /> Laukia pasiūlymų</span>
+        </div>
+        <a class="btn btn-primary btn-sm map-cta" href={APP.helpers} tabindex="-1">Rodyti darbus netoliese</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FAQ -->
+  <section class="section" id="duk" aria-labelledby="duk-h">
+    <div class="wrap faq-grid">
+      <div class="faq-side reveal">
+        <p class="eyebrow">DUK</p>
+        <h2 class="h-section" id="duk-h">Dažni klausimai</h2>
+        <p class="sub">Neradote atsakymo? Parašykite <a href="mailto:hello@verko.lt">hello@verko.lt</a> arba užsukite į <a href="/pagalba">pagalbos puslapį</a>.</p>
+      </div>
+      <div class="card faq-list reveal">
+        {FAQ.map((f) => (
+          <details class="faq">
+            <summary>{f.q}<Icon name="plus" size={20} /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ DOWNLOAD -->
+  <section class="section final" id="atsisiusti" aria-labelledby="final-h">
+    <div class="final-glow" aria-hidden="true"></div>
+    <div class="wrap final-inner reveal">
+      <img class="app-icon" src="/logo.svg" width="88" height="88" alt="" />
+      <h2 class="h-display" id="final-h">Ko reikia namuose?</h2>
+      <p class="lead">Atsisiųskite programėlę arba atidarykite ją naršyklėje. Paskelbti darbą užtrunka minutę.</p>
+      <ul class="stores" role="list">
+        <li style="--k:0">
+          <a class="store" href={APP.play}>
+            <Icon name="google-play-logo" size={26} weight="fill" />
+            <span><small>Atsisiųsti iš</small>Google Play</span>
+          </a>
+        </li>
+        <li style="--k:1">
+          <a class="store" href={IOS_URL}>
+            <Icon name="apple-logo" size={26} weight="fill" />
+            {APP.appStore
+              ? <span><small>Atsisiųsti iš</small>App Store</span>
+              : <span><small>„iPhone“</small>Naršyklėje</span>}
+          </a>
+        </li>
+        <li style="--k:2">
+          <a class="store store-ghost" href={APP.web}>
+            <Icon name="desktop" size={26} />
+            <span><small>Kompiuteryje</small>home.verko.lt</span>
+          </a>
+        </li>
+      </ul>
+      <a class="text-cta" href={APP.post}>Arba iškart paskelbkite darbą <Icon name="arrow-right" size={16} /></a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Two-way switch: "Man reikia pagalbos" / "Noriu uždirbti".
+  // Without JS the page shows the customer side.
+  const hero = document.querySelector<HTMLElement>('.hero');
+  hero?.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const side = btn.dataset.set!;
+      hero.dataset.side = side;
+      hero.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+</script>

@@ -1,0 +1,268 @@
+---
+/**
+ * /apie-mus: who builds Home by Verko, how it started, what we believe.
+ *
+ * Facts only. The story and the four principles come from the first verko.lt
+ * about page; founders come from FOUNDERS in src/config.ts; the timeline uses
+ * only dates we can stand behind (FOUNDING_DATE). Add real milestones to
+ * MILESTONES below as they happen.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/about.css';
+import { APP, EMAIL, FOUNDERS, isPlaceholder } from '../config';
+import { ORG_ID } from '../lib/schema';
+
+const TONES = ['tone-green', 'tone-blue'];
+const FOCUS: Record<string, string[]> = {
+  'Adas Verikas': ['Produktas', 'Dizainas', 'Kaimynų bendruomenė'],
+  'Vakaris Stanevičius': ['Programėlė', 'Serveriai', 'Saugumas'],
+};
+
+const MILESTONES = [
+  {
+    when: 'Pradžia',
+    title: 'Kaimynas šalia',
+    text: 'Pastebėjome, kad patikimiausia pagalba namuose dažniausiai ateina per kaimyną, pažįstamą ar rekomendaciją.',
+    icon: 'lightbulb',
+    state: 'done',
+  },
+  {
+    when: '2026 m. balandis',
+    title: 'Pirmoji verko.lt svetainė',
+    text: 'Užrašėme idėją ir pradėjome kurti Home by Verko: kaimynų pagalbą namuose, kurią lengva rasti ir paprasta susitarti.',
+    icon: 'flag',
+    state: 'done',
+  },
+  {
+    when: 'Šiandien',
+    title: 'Veikiame Vilniuje',
+    text: 'Home by Verko veikia naršyklėje ir kaip „Android“ programėlė: valymas, lauko darbai, meistro darbai ir kraustymas.',
+    icon: 'map-pin-area',
+    state: 'now',
+  },
+  {
+    when: 'Toliau',
+    title: 'Daugiau kaimynysčių',
+    text: '„iPhone“ programėlė ir kiti miestai. Į naują miestą eisime tik tada, kai ten tikrai galėsime padėti.',
+    icon: 'rocket-launch',
+    state: 'next',
+  },
+];
+
+const VALUES = [
+  {
+    icon: 'hand-coins',
+    tone: 'tone-green',
+    title: 'Kainą siūlo kaimynas',
+    text: 'Kainą pasiūlo pats padėjėjas, o sutariate jūs abu. Verko neapdoroja mokėjimų.',
+  },
+  {
+    icon: 'handshake',
+    tone: 'tone-lime',
+    title: 'Susitariama tiesiogiai',
+    text: 'Jokių paslėptų taisyklių ar automatinio suvedimo. Abu matote tą pačią informaciją ir sutariate patys.',
+  },
+  {
+    icon: 'seal-check',
+    tone: 'tone-blue',
+    title: 'Darbai svarbiau nei reklama',
+    text: 'Atsiliepimai kaupiasi po tikrų darbų. Geriausi padėjėjai išsiskiria tuo, kaip dirba, o ne reklamos biudžetu.',
+  },
+  {
+    icon: 'quotes',
+    tone: 'tone-amber',
+    title: 'Tik tai, kas tiesa',
+    text: 'Nerodome įvertinimų ar skaičių, kurių negalime pagrįsti. Rašome tik tai, kas iš tikrųjų veikia.',
+  },
+];
+
+const people = FOUNDERS.map((f) => ({
+  '@type': 'Person',
+  name: f.name,
+  jobTitle: f.jobTitle,
+  worksFor: { '@id': ORG_ID },
+  sameAs: f.links.map((l) => l.url).filter((u) => !isPlaceholder(u)),
+}));
+---
+<Base
+  title="Apie mus: kas kuria Home by Verko"
+  description="Kas kuria Home by Verko, kaip gimė idėja ir kuo tikime: kaimynų pagalba namuose Vilniuje, kurią lengva rasti ir paprasta susitarti."
+  path="/apie-mus"
+  crumbs={[{ name: 'Pradžia', path: '/' }, { name: 'Apie mus', path: '/apie-mus' }]}
+  pageType="AboutPage"
+  schema={people}
+>
+  <!-- ============================================================ HERO -->
+  <header class="hero about-hero">
+    <div class="hero-blob a" aria-hidden="true"></div>
+    <div class="hero-blob b" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="pill-eyebrow rise" style="--i:0"><i aria-hidden="true"></i>Apie mus</p>
+        <h1 class="h-display rise" style="--i:1">Kaimynystė, tik skaitmeninė.</h1>
+        <p class="lead rise" style="--i:2">
+          Home by Verko sujungia žmones, kuriems reikia pagalbos namuose, su kaimynais, kurie gali padėti.
+          <strong>Paprastai, kaip tarp kaimynų.</strong>
+        </p>
+      </div>
+
+      <figure class="card quote-card rise" style="--i:3">
+        <span class="quote-mark" aria-hidden="true"><Icon name="quotes" size={28} weight="fill" /></span>
+        <blockquote>Geriausią pagalbą namuose dažniausiai randame per kaimyną, kuris gyvena visai šalia.</blockquote>
+        <figcaption>
+          <span class="stack" aria-hidden="true">
+            {FOUNDERS.map((f, k) => <span class:list={['avatar', TONES[k % TONES.length]]}>{f.initial}</span>)}
+          </span>
+          <span>Mintis, nuo kurios prasidėjo Verko<small>{FOUNDERS.map((f) => f.name.split(' ')[0]).join(' ir ')}, kūrėjai</small></span>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- ============================================================ STORY -->
+  <section class="section" aria-labelledby="istorija-h">
+    <div class="wrap split">
+      <div class="split-side reveal">
+        <p class="eyebrow">Istorija</p>
+        <h2 class="h-section" id="istorija-h">Kaip viskas prasidėjo</h2>
+      </div>
+      <div class="story">
+        <p class="story-lead reveal">
+          Idėja gimė iš paprasto pastebėjimo: geriausią pagalbą namuose dažniausiai randame per kaimyną, pažįstamą ar rekomendaciją. Per žmogų, kuris gyvena šalia ir kuriuo galima pasitikėti.
+        </p>
+        <p class="reveal">
+          Home by Verko tai perkelia į telefoną. Paskelbiate, ko reikia, o netoliese gyvenantys žmonės patys pasiūlo pagalbą ir savo kainą.
+        </p>
+        <p class="reveal">
+          Sąmoningai nusprendėme neliesti pinigų ir nenustatinėti kainų. Kainą, laiką ir atsiskaitymą sutariate tiesiogiai jūs ir kaimynas. Verko tik padeda vieniems kitus susirasti, saugiai susirašinėti ir pasitikrinti, su kuo kalbatės.
+        </p>
+        <p class="reveal">
+          Esame iš Lietuvos ir kuriame pirmiausia lietuviškoms bendruomenėms, pradėdami nuo Vilniaus.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TIMELINE -->
+  <section class="section" aria-labelledby="kelias-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="badge-tile tone-lime" aria-hidden="true"><span><Icon name="signpost" size={24} /></span></div>
+        <h2 class="h-section" id="kelias-h">Kaip čia atsidūrėme</h2>
+        <p class="lead">Nuo vieno pastebėjimo iki programėlės, kuria naudojasi kaimynai Vilniuje.</p>
+      </div>
+
+      <ol class="tl" role="list">
+        <li class="tl-line" role="presentation" aria-hidden="true"><span></span></li>
+        {MILESTONES.map((m) => (
+          <li class:list={['tl-item', 'reveal', `is-${m.state}`]}>
+            <span class="tl-dot" aria-hidden="true"><Icon name={m.icon} size={16} weight={m.state === 'next' ? 'regular' : 'fill'} /></span>
+            <div class="card tl-card">
+              <p class="tl-when">{m.when}</p>
+              <h3 class="h-card">{m.title}</h3>
+              <p class="sub">{m.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ FOUNDERS -->
+  <section class="section" aria-labelledby="komanda-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="badge-tile tone-green" aria-hidden="true"><span><Icon name="users-three" size={24} /></span></div>
+        <h2 class="h-section" id="komanda-h">Kas kuria Verko</h2>
+        <p class="lead">Maža komanda, todėl į laiškus atsakome patys.</p>
+      </div>
+
+      <ul class="founders" role="list">
+        {FOUNDERS.map((f, k) => {
+          const links = f.links.filter((l) => !isPlaceholder(l.url));
+          return (
+            <li class:list={['card', 'founder', 'reveal', TONES[k % TONES.length]]}>
+              <span class="founder-avatar" aria-hidden="true">{f.initial}</span>
+              <div class="founder-head">
+                <h3>{f.name}</h3>
+                <p class="meta">{f.role}</p>
+              </div>
+              <p class="founder-bio">{f.bio}</p>
+              <ul class="focus" role="list" aria-label="Sritys">
+                {(FOCUS[f.name] ?? []).map((x) => <li>{x}</li>)}
+              </ul>
+              {links.length > 0 && (
+                <ul class="founder-links" role="list">
+                  {links.map((l) => (
+                    <li>
+                      <a href={l.url} aria-label={`${f.name}: ${l.label}`} rel="me noopener" target="_blank">
+                        <Icon name={`${l.icon}-logo`} size={20} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ VALUES -->
+  <section class="section" aria-labelledby="vertybes-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Kuo tikime</p>
+        <h2 class="h-section" id="vertybes-h">Keturios taisyklės, kurių laikomės</h2>
+      </div>
+
+      <ol class="values" role="list">
+        {VALUES.map((v, i) => (
+          <li class:list={['card', 'value', 'reveal', v.tone]}>
+            <div class="value-top">
+              <span class="chip-icon"><Icon name={v.icon} /></span>
+              <span class="value-n num" aria-hidden="true">0{i + 1}</span>
+            </div>
+            <h3 class="h-card">{v.title}</h3>
+            <p class="sub">{v.text}</p>
+          </li>
+        ))}
+      </ol>
+
+      <dl class="card facts reveal">
+        <div>
+          <dt>Paslaugų sritys</dt>
+          <dd><span data-count data-from="0">4</span></dd>
+        </div>
+        <div>
+          <dt>Naudotis galima nuo</dt>
+          <dd><span data-count data-from="0">18</span>&nbsp;m.</dd>
+        </div>
+        <div>
+          <dt>Įkurta</dt>
+          <dd><span data-count data-from="2016">2026</span></dd>
+        </div>
+        <div>
+          <dt>Miestas</dt>
+          <dd>Vilnius</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================ CONTACT -->
+  <section class="section final" aria-labelledby="labas-h">
+    <div class="final-glow" aria-hidden="true"></div>
+    <div class="wrap final-inner reveal">
+      <img class="app-icon" src="/logo.svg" width="88" height="88" alt="" />
+      <h2 class="h-section" id="labas-h">Turite klausimų ar norite pasakyti „labas“?</h2>
+      <p class="lead">Rašykite tiesiai mums. Teisiniais klausimais: <a class="inline-link" href={`mailto:${EMAIL.legal}`}>{EMAIL.legal}</a>.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={`mailto:${EMAIL.hello}`}><Icon name="envelope-simple" size={18} /> {EMAIL.hello}</a>
+        <a class="btn btn-ghost" href={APP.post}>Paskelbti darbą</a>
+      </div>
+    </div>
+  </section>
+</Base>

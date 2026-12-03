@@ -1,0 +1,41 @@
+---
+/**
+ * Home by Verko lockup: the "h"-house mark, then "home." with "by Verko" under it.
+ * Pole and roof take the text colour; the door (and the dot) keep the gradient
+ * on light and dark. `mono` paints the door in the text colour too.
+ * Do not restyle: the mark and wordmark are fixed brand assets.
+ */
+interface Props {
+  /** Base size of "home." in px (the lockup scales from it). */
+  size?: number;
+  markOnly?: boolean;
+  mono?: boolean;
+  class?: string;
+}
+
+const { size = 24, markOnly = false, mono = false, class: cls } = Astro.props;
+// Unique gradient id per instance, so several logos on one page don't collide.
+const id = `door-${Math.random().toString(36).slice(2, 8)}`;
+---
+<span class:list={['logo', cls]} style={`--logo-size:${size}px`}>
+  <svg class="logo-mark" viewBox="12 12 78 86" aria-hidden="true" focusable="false">
+    {!mono && (
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d4f27a" />
+          <stop offset=".5" stop-color="#7be3a8" />
+          <stop offset="1" stop-color="#46c7c2" />
+        </linearGradient>
+      </defs>
+    )}
+    <path d="M27 82V24" stroke="currentColor" stroke-width="15" stroke-linecap="round" fill="none" />
+    <path d="M27 54 51 34l24 20v28" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <rect x="44" y="62" width="14" height="27" rx="7" fill={mono ? 'currentColor' : `url(#${id})`} />
+  </svg>
+  {!markOnly && (
+    <span class="logo-text">
+      <span class="logo-word">home<span class="logo-dot">.</span></span>
+      <span class="logo-by">by Verko</span>
+    </span>
+  )}
+</span>

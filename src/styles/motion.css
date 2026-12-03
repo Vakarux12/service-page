@@ -1,0 +1,727 @@
+/*
+ * Motion. Same curves as the app:
+ *   --ease-out  sheets and page pushes
+ *   --spring    presses and pops
+ *   --expo      things rising into place
+ *
+ * Rules:
+ *  - Everything here is decoration. Without JS the page is complete and static
+ *    (hidden start states are gated behind html.js).
+ *  - prefers-reduced-motion turns all of it off (see the end of global.css + here).
+ *  - Transforms are split across `transform`, `translate` and `scale` so an
+ *    entrance, a loop and a hover never fight over the same property.
+ */
+
+/* ------------------------------------------------------------------ interactions (always on) */
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.4s var(--spring),
+    translate 0.3s var(--expo),
+    box-shadow 0.3s ease,
+    background-color 0.2s ease;
+}
+.btn:hover {
+  translate: 0 -1px;
+}
+.btn-primary:hover {
+  box-shadow: 0 10px 22px -12px rgba(16, 20, 14, 0.55);
+}
+/* a soft shine that sweeps across the primary pill on hover */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in srgb, var(--on-ink) 22%, transparent) 50%,
+    transparent 65%
+  );
+  translate: -120% 0;
+  transition: translate 0s;
+}
+.btn-primary:hover::after {
+  translate: 120% 0;
+  transition: translate 0.8s var(--expo);
+}
+
+.switch button {
+  transition:
+    color 0.3s var(--ease-out),
+    scale 0.4s var(--spring);
+}
+.switch button:active {
+  scale: 0.95;
+}
+
+/* Cards lift a little under the pointer */
+@media (hover: hover) {
+  .step,
+  .bento > article,
+  .founder,
+  .value {
+    transition:
+      translate 0.5s var(--expo),
+      box-shadow 0.5s var(--expo);
+  }
+  .step:hover,
+  .bento > article:hover,
+  .founder:hover,
+  .value:hover {
+    translate: 0 -4px;
+    box-shadow:
+      var(--lift),
+      0 24px 48px -28px rgba(16, 20, 14, 0.35);
+  }
+}
+
+.tile {
+  transition:
+    translate 0.5s var(--expo),
+    scale 0.4s var(--spring),
+    box-shadow 0.5s var(--expo);
+}
+@media (hover: hover) {
+  .tile:hover {
+    translate: 0 -4px;
+    box-shadow: var(--shadow);
+  }
+  .tile:hover > .chip-icon {
+    animation: wiggle 0.7s var(--spring);
+  }
+}
+.tile:active {
+  scale: 0.97;
+}
+
+.else-row .chev,
+.tile ul .icon {
+  transition: translate 0.4s var(--spring);
+}
+.else-row:hover .chev,
+.tile ul a:hover .icon {
+  translate: 4px 0;
+}
+
+/* Nav: hides when you scroll down, comes back when you scroll up */
+.nav-wrap {
+  transition: translate 0.5s var(--ease-out);
+}
+.nav-wrap.away {
+  translate: 0 calc(-100% - 24px);
+}
+.nav {
+  transition:
+    width 0.6s var(--expo),
+    box-shadow 0.4s ease,
+    padding 0.6s var(--expo);
+}
+.menu.open li,
+.menu.open > .btn {
+  animation: rise 0.5s var(--expo) backwards;
+  animation-delay: calc(80ms + var(--k, 0) * 45ms);
+}
+.nav-links {
+  position: relative;
+}
+.nav-links li {
+  position: relative;
+  z-index: 1;
+}
+.nav-links .nav-ind {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: var(--higher);
+  opacity: 0;
+  transition:
+    translate 0.55s var(--spring),
+    width 0.55s var(--spring),
+    opacity 0.3s ease;
+}
+.nav-links .nav-ind.on {
+  opacity: 1;
+}
+.nav-links a[aria-current] {
+  color: var(--t-primary);
+}
+.nav-links a:hover {
+  background: none;
+}
+
+/* FAQ opens smoothly where the browser can animate to height:auto */
+.faq::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.5s var(--ease-out),
+    content-visibility 0.5s allow-discrete;
+}
+.faq[open]::details-content {
+  block-size: auto;
+}
+
+/* ------------------------------------------------------------------ choreography */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page-to-page: the nav stays put, the page underneath glides */
+  @view-transition {
+    navigation: auto;
+  }
+  .nav {
+    view-transition-name: nav;
+  }
+  ::view-transition-old(root) {
+    animation: vt-out 0.28s var(--ease-out) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.6s var(--expo) both;
+  }
+
+  /* ---------- entrances */
+
+  .rise {
+    animation: rise 0.9s var(--expo) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  }
+
+  .js .reveal:not(.in) {
+    opacity: 0;
+  }
+  .js .reveal.in {
+    animation: rise 0.9s var(--expo) var(--d, 0ms) backwards;
+  }
+
+  /* ---------- hero */
+
+  .hero [data-only] {
+    animation: swap-in 0.6s var(--expo) backwards;
+  }
+
+  .hero-blob {
+    position: absolute;
+    z-index: 0;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.7;
+    pointer-events: none;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .hero-blob.a {
+    left: calc(50% - 560px);
+    top: 80px;
+    background: var(--green-bg);
+  }
+  .hero-blob.b {
+    left: calc(50% + 160px);
+    top: 260px;
+    background: var(--lime-bg);
+    animation-duration: 22s;
+    animation-direction: alternate-reverse;
+  }
+  .hero > .wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .stage {
+    perspective: 1400px;
+  }
+  .phone {
+    transform-origin: 50% 100%;
+    animation: phone-in 1.2s var(--expo) 0.4s backwards;
+  }
+  .screen-need .mini-tile,
+  .screen-need .mini-else {
+    animation: pop-in 0.6s var(--spring) backwards;
+    animation-delay: calc(0.8s + var(--k, 0) * 70ms);
+  }
+  .float {
+    animation:
+      float-in 0.9s var(--spring) backwards,
+      bob 7s ease-in-out infinite;
+  }
+  .float-offer {
+    animation-delay: 1.15s, 2s;
+    transform-origin: 100% 50%;
+  }
+  .float-booked {
+    animation-delay: 1.45s, 2.3s;
+    transform-origin: 0 50%;
+  }
+  .float-offer .yes {
+    animation: nudge 3.6s var(--spring) 2.6s infinite;
+  }
+  .dot-badge {
+    animation:
+      pop-in 0.5s var(--spring) 1.9s backwards,
+      badge 3.6s var(--spring) 3s infinite;
+  }
+  .hero-trust li {
+    animation: rise 0.8s var(--expo) backwards;
+    animation-delay: calc(1.1s + var(--k, 0) * 80ms);
+  }
+  .screen-earn .job-dot {
+    animation: dot-drop 0.6s var(--spring) backwards;
+    animation-delay: calc(var(--k, 0) * 90ms + 0.1s);
+  }
+
+  /* ---------- how it works */
+
+  .js .steps-rail i::after {
+    transform: scaleX(0);
+  }
+  .steps-rail.in i:nth-of-type(1)::after {
+    animation: fill-x 0.9s var(--expo) 0.35s forwards;
+  }
+  .steps-rail.in i:nth-of-type(2)::after {
+    animation: fill-x 0.9s var(--expo) 1.35s forwards;
+  }
+  .steps-rail.in span:nth-of-type(2) {
+    animation: step-on 0.6s var(--spring) 1.1s forwards;
+  }
+  .steps-rail.in span:nth-of-type(3) {
+    animation: step-on 0.6s var(--spring) 2.1s forwards;
+  }
+
+  .js .step .chips .sel {
+    scale: 0.9;
+  }
+  .step.in .chips span {
+    animation: pop-in 0.5s var(--spring) backwards;
+    animation-delay: calc(0.35s + var(--k, 0) * 70ms);
+  }
+  .step.in .chips .sel {
+    animation: select 0.55s var(--spring) 0.7s forwards;
+  }
+  .js .step .type {
+    clip-path: inset(0 100% 0 0);
+  }
+  .step.in .type {
+    animation: type 1.3s steps(34, end) 0.95s forwards;
+  }
+  .js .step .where em {
+    opacity: 0;
+  }
+  .step.in .where em {
+    animation: pop-in-keep 0.6s var(--spring) 2.3s forwards;
+  }
+
+  .step.in .offer-row {
+    animation: slide-up 0.7s var(--spring) backwards;
+  }
+  .step.in .offer-row:nth-child(1) {
+    animation-delay: 0.4s;
+  }
+  .step.in .offer-row:nth-child(2) {
+    animation-delay: 0.75s;
+  }
+
+  .step.in .done {
+    animation: pop-in 0.8s var(--spring) 0.45s backwards;
+  }
+  .step.in .done-head .icon {
+    animation: check-pop 0.7s var(--spring) 0.95s backwards;
+  }
+  .step.in .done-meta span {
+    animation: rise 0.6s var(--expo) backwards;
+    animation-delay: calc(1.2s + var(--k, 0) * 90ms);
+  }
+  .step.in .burst i {
+    animation: burst 0.9s var(--expo) 1.05s forwards;
+  }
+
+  /* ---------- trust bento */
+
+  .bento .in .addr-zone {
+    animation: zone-in 0.9s var(--spring) 0.3s backwards;
+  }
+  .bento .in .addr-lock {
+    animation: slide-up 0.7s var(--spring) 0.75s backwards;
+  }
+  .bento .in .addr-lock .icon {
+    animation: shake 0.6s var(--spring) 1.35s;
+  }
+
+  .bento .in .timeline li {
+    animation: slide-in 0.6s var(--spring) backwards;
+    animation-delay: calc(0.3s + var(--k, 0) * 260ms);
+  }
+  .timeline .live .icon {
+    transform-origin: 50% 15%;
+    animation: ring 3s ease-in-out 1.6s infinite;
+  }
+
+  .qr-wrap::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--moss);
+    box-shadow: 0 0 14px 3px color-mix(in srgb, var(--moss) 60%, transparent);
+    animation: scan 2.8s var(--ease-out) infinite;
+  }
+  .js .bento .qr-card p {
+    opacity: 0;
+  }
+  .bento .in .qr-card p {
+    animation: pop-in-keep 0.6s var(--spring) 1.5s forwards;
+  }
+
+  .bento .in .profile-photos span {
+    animation: pop-in 0.6s var(--spring) backwards;
+    animation-delay: calc(0.35s + var(--k, 0) * 90ms);
+  }
+  .bento .in .profile-ok {
+    animation: check-pop 0.7s var(--spring) 0.3s backwards;
+  }
+  .bento .in .profile-review {
+    animation: slide-up 0.7s var(--spring) 0.75s backwards;
+  }
+
+  .bento .in .bubble {
+    animation: bubble 0.55s var(--spring) backwards;
+    animation-delay: calc(0.3s + var(--k, 0) * 450ms);
+  }
+  .bubble.them {
+    transform-origin: 0 100%;
+  }
+  .bubble.me {
+    transform-origin: 100% 100%;
+  }
+
+  /* ---------- helpers map */
+
+  .map-card.in .job-dot {
+    animation: dot-drop 0.6s var(--spring) backwards;
+    animation-delay: calc(0.3s + var(--k, 0) * 100ms);
+  }
+  .job-dot.sel::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--ti);
+    animation: ping 2.2s var(--expo) 1.5s infinite;
+  }
+  .map-card.in .job-pop {
+    transform-origin: 50% 100%;
+    animation: pop-in 0.7s var(--spring) 1.05s backwards;
+  }
+  .map-card.in .map-cta {
+    animation: rise 0.8s var(--expo) 1.3s backwards;
+  }
+
+  /* ---------- FAQ + closing */
+
+  .faq[open] p {
+    animation: rise 0.6s var(--expo) 0.05s backwards;
+  }
+
+  .final-glow {
+    animation: breathe 9s ease-in-out infinite;
+  }
+  .final-inner.in .stores li {
+    animation: pop-in 0.6s var(--spring) backwards;
+    animation-delay: calc(0.35s + var(--k, 0) * 90ms);
+  }
+  .final-inner.in .app-icon {
+    animation:
+      icon-in 0.9s var(--spring) 0.15s backwards,
+      bob 6s ease-in-out 1.2s infinite;
+  }
+}
+
+/* ------------------------------------------------------------------ keyframes */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.995);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate(60px, 40px) scale(1.15);
+  }
+}
+@keyframes phone-in {
+  from {
+    opacity: 0;
+    transform: translateY(80px) rotateX(22deg) scale(0.94);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+@keyframes pop-in-keep {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes float-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+@keyframes fill-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes step-on {
+  0% {
+    scale: 1;
+  }
+  45% {
+    scale: 1.08;
+  }
+  100% {
+    scale: 1;
+    background: var(--ink);
+    color: var(--on-ink);
+    box-shadow: none;
+  }
+}
+@keyframes select {
+  0% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes check-pop {
+  from {
+    scale: 0;
+    rotate: -60deg;
+  }
+}
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-30px) scale(0.4);
+  }
+}
+@keyframes wiggle {
+  30% {
+    rotate: -10deg;
+    scale: 1.08;
+  }
+  60% {
+    rotate: 6deg;
+  }
+}
+@keyframes nudge {
+  0%,
+  80%,
+  100% {
+    scale: 1;
+  }
+  86% {
+    scale: 0.93;
+  }
+  92% {
+    scale: 1.04;
+  }
+}
+@keyframes badge {
+  0%,
+  85%,
+  100% {
+    scale: 1;
+  }
+  90% {
+    scale: 1.3;
+  }
+}
+@keyframes dot-drop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+@keyframes zone-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes shake {
+  20% {
+    rotate: -14deg;
+  }
+  45% {
+    rotate: 10deg;
+  }
+  70% {
+    rotate: -5deg;
+  }
+}
+@keyframes ring {
+  0%,
+  70%,
+  100% {
+    rotate: 0deg;
+  }
+  76% {
+    rotate: 16deg;
+  }
+  82% {
+    rotate: -14deg;
+  }
+  88% {
+    rotate: 8deg;
+  }
+  94% {
+    rotate: -4deg;
+  }
+}
+@keyframes scan {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  50% {
+    translate: 0 112px;
+  }
+}
+@keyframes bubble {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes breathe {
+  50% {
+    scale: 1.18;
+    opacity: 0.5;
+  }
+}
+@keyframes icon-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+    rotate: -12deg;
+  }
+}
+
+/* ------------------------------------------------------------------ burst (step 3 celebration) */
+
+.done-head {
+  position: relative;
+}
+.check-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: #0f120e;
+  opacity: 0;
+}
+
+.qr-wrap {
+  position: relative;
+}
+
+/* ------------------------------------------------------------------ reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .nav-wrap.away {
+    translate: none;
+  }
+  .hero-blob {
+    display: none;
+  }
+}

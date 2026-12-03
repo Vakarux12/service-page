@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { APP } from '../config';
+---
+<Base
+  title="Puslapis nerastas | Home by Verko"
+  description="Tokio puslapio nėra. Grįžkite į pradžią arba paskelbkite darbą Home by Verko."
+  path="/404"
+  crumbs={[{ name: 'Pradžia', path: '/' }]}
+  noindex
+>
+  <section class="hero" style="min-height:70vh">
+    <div class="wrap hero-copy">
+      <p class="pill-eyebrow"><i aria-hidden="true"></i>404</p>
+      <h1 class="h-display">Šio puslapio nėra</h1>
+      <p class="lead">Galbūt nuoroda pasikeitė. Pradėkite iš naujo.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/">Į pradžią</a>
+        <a class="btn btn-ghost" href={APP.post}>Paskelbti darbą</a>
+      </div>
+    </div>
+  </section>
+</Base>

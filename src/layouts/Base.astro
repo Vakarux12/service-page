@@ -1,0 +1,127 @@
+---
+/**
+ * Page shell: <head> (via Seo), the floating glass nav, <main>, footer.
+ * Every page passes its Seo props straight through.
+ */
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '../styles/global.css';
+import '../styles/motion.css';
+
+import type { ComponentProps } from 'astro/types';
+import Seo from '../components/Seo.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import { APP, LEGAL, EMAIL, DISCLAIMER } from '../config';
+import { SERVICES, CITIES, servicePath } from '../content/services';
+
+type Props = ComponentProps<typeof Seo>;
+const props = Astro.props;
+const city = CITIES[0];
+const isHome = props.path === '/';
+const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+const year = new Date().getFullYear();
+
+/** The whole main menu: keep it this short. */
+const MENU = [
+  { label: 'Kaip tai veikia', href: anchor('kaip') },
+  { label: 'Funkcijos', href: anchor('funkcijos') },
+  { label: 'Apie mus', href: '/apie-mus', page: true },
+];
+---
+<!doctype html>
+<html lang="lt">
+  <head>
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <Seo {...props} />
+    <meta name="theme-color" content="#f4f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d0b" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <a class="skip" href="#turinys">Pereiti prie turinio</a>
+
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Pagrindinis meniu">
+        <a class="nav-home" href="/" aria-label="Home by Verko, pradžia">
+          <Logo size={22} />
+        </a>
+        <ul class="nav-links" role="list">
+          <li class="nav-ind" role="presentation" aria-hidden="true"></li>
+          {MENU.map((m) => <li><a href={m.href} data-page={m.page}>{m.label}</a></li>)}
+        </ul>
+        <div class="nav-end">
+          <a class="btn btn-primary btn-sm" href={anchor('atsisiusti')}>
+            <Icon name="download-simple" size={16} /> Atsisiųsti
+          </a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="meniu" aria-label="Meniu">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+      <div class="menu" id="meniu" hidden>
+        <ul role="list">
+          {MENU.map((m, k) => (
+            <li style={`--k:${k}`}>
+              <a href={m.href}>{m.label} <Icon name="caret-right" size={18} /></a>
+            </li>
+          ))}
+        </ul>
+        <a class="btn btn-primary" href={anchor('atsisiusti')} style={`--k:${MENU.length}`}>
+          <Icon name="download-simple" size={18} /> Atsisiųsti programėlę
+        </a>
+      </div>
+    </div>
+
+    <main id="turinys">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <Logo size={24} />
+            <p>Kaimynų skelbimų lenta pagalbai namuose Vilniuje. Nemokama, atsiskaitote tiesiogiai. Tik nuo 18 metų.</p>
+          </div>
+          <div>
+            <h2>Paslaugos</h2>
+            <ul role="list">
+              {SERVICES.map((s) => <li><a href={servicePath(s, city)}>{s.name}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2>Verko</h2>
+            <ul role="list">
+              <li><a href={anchor('kaip')}>Kaip tai veikia</a></li>
+              <li><a href="/kainos">Kainos</a></li>
+              <li><a href="/padejejams">Padėjėjams</a></li>
+              <li><a href="/apie-mus">Apie mus</a></li>
+              <li><a href="/pagalba">Pagalba</a></li>
+              <li><a href={APP.web}>Atidaryti programėlę</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Teisinė informacija</h2>
+            <ul role="list">
+              <li><a href={LEGAL.privacy}>Privatumo politika</a></li>
+              <li><a href={LEGAL.terms}>Naudojimo sąlygos</a></li>
+              <li><a href={LEGAL.childSafety}>Vaikų sauga</a></li>
+              <li><a href={LEGAL.deleteAccount}>Paskyros ištrynimas</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>{DISCLAIMER}</p>
+          <p>
+            © {year} Home by Verko. Home by Verko valdo fizinis asmuo Adas Verikas, tai nėra registruota įmonė.
+            Kontaktai: <a href={`mailto:${EMAIL.legal}`}>{EMAIL.legal}</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

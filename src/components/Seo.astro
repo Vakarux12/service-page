@@ -1,0 +1,81 @@
+---
+/**
+ * Everything crawlers read in <head>: title, description, canonical, Open Graph,
+ * icons, AdSense verification and one JSON-LD @graph. No styling.
+ * Put it inside <head> of every page's layout.
+ */
+import { SITE_NAME, ADSENSE_ACCOUNT } from '../config';
+import { organization, website, breadcrumbList, faqEntities, WEBSITE_ID, ORG_ID, abs, type Crumb } from '../lib/schema';
+import type { Faq } from '../content/services';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Site path, e.g. "/" or "/paslaugos/buto-valymas-vilniuje" */
+  path: string;
+  crumbs: Crumb[];
+  /** Absolute or site path of the 1200×630 share image. */
+  image?: string;
+  /** schema.org type of the page node */
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'FAQPage';
+  /** Visible FAQ on the page: becomes FAQPage.mainEntity (must match the HTML exactly) */
+  faq?: Faq[];
+  /** Extra JSON-LD nodes (Service, MobileApplication, …) */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  adsense?: boolean;
+}
+
+const {
+  title, description, path, crumbs, image = '/logo-512.png', pageType = 'WebPage', faq, schema = [],
+  noindex = false, adsense = false,
+} = Astro.props;
+
+// SEO guards: fail the build instead of shipping a bad title/description.
+if (title.length > 60) throw new Error(`<title> is ${title.length} chars (max 60) on ${path}: "${title}"`);
+if (description.length > 155) throw new Error(`meta description is ${description.length} chars (max 155) on ${path}`);
+
+const url = abs(path);
+const ogImage = abs(image);
+
+const pageNode: Record<string, unknown> = {
+  '@type': faq?.length ? 'FAQPage' : pageType,
+  '@id': `${url}#webpage`,
+  url,
+  name: title,
+  description,
+  inLanguage: 'lt-LT',
+  isPartOf: { '@id': WEBSITE_ID },
+  about: { '@id': ORG_ID },
+  breadcrumb: { '@id': `${url}#breadcrumb` },
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+};
+if (faq?.length) pageNode.mainEntity = faqEntities(faq);
+
+const graph = noindex
+  ? null
+  : { '@context': 'https://schema.org', '@graph': [organization(), website(), pageNode, breadcrumbList(url, crumbs), ...schema] };
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content="lt_LT" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={title} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{adsense && <meta name="google-adsense-account" content={ADSENSE_ACCOUNT} />}
+{graph && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}

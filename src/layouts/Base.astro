@@ -12,7 +12,7 @@ import type { ComponentProps } from 'astro/types';
 import Seo from '../components/Seo.astro';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
-import { APP, LEGAL, EMAIL, DISCLAIMER } from '../config';
+import { APP, IOS_URL, LEGAL, EMAIL, DISCLAIMER } from '../config';
 import { SERVICES, CITIES, servicePath } from '../content/services';
 
 type Props = ComponentProps<typeof Seo>;
@@ -50,7 +50,7 @@ const MENU = [
           {MENU.map((m) => <li><a href={m.href} data-page={m.page}>{m.label}</a></li>)}
         </ul>
         <div class="nav-end">
-          <a class="btn btn-primary btn-sm" href={anchor('atsisiusti')}>
+          <a class="btn btn-primary btn-sm" href={anchor('atsisiusti')} data-install data-android={APP.play} data-ios={IOS_URL}>
             <Icon name="download-simple" size={16} /> Atsisiųsti
           </a>
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="meniu" aria-label="Meniu">
@@ -66,7 +66,7 @@ const MENU = [
             </li>
           ))}
         </ul>
-        <a class="btn btn-primary" href={anchor('atsisiusti')} style={`--k:${MENU.length}`}>
+        <a class="btn btn-primary" href={anchor('atsisiusti')} data-install data-android={APP.play} data-ios={IOS_URL} style={`--k:${MENU.length}`}>
           <Icon name="download-simple" size={18} /> Atsisiųsti programėlę
         </a>
       </div>
@@ -122,6 +122,20 @@ const MENU = [
 
     <script>
       import '../scripts/motion.ts';
+
+      // "Atsisiųsti" buttons: phones go straight to their store; desktop keeps
+      // the default (scroll to the download section). Without JS the anchor works.
+      const ua = navigator.userAgent;
+      const isAndroid = /Android/i.test(ua);
+      // iPadOS reports itself as a Mac, so tell it apart by touch support.
+      const isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      const target = (el: HTMLElement) => (isAndroid ? el.dataset.android : isIos ? el.dataset.ios : undefined);
+      document.querySelectorAll<HTMLAnchorElement>('a[data-install]').forEach((a) => {
+        const url = target(a);
+        if (!url) return;
+        a.href = url;
+        if (/^https?:/.test(url) && !url.startsWith(location.origin)) a.rel = 'noopener';
+      });
     </script>
   </body>
 </html>

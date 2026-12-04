@@ -5,15 +5,18 @@
  * → helpers band (dark) → FAQ → closing CTA.
  *
  * Copy rules: plain, factual. Trust claims only state what is true by design.
- * The phone and the reviews card are real app screenshots. Step and bento
- * diagrams (maps, chat, QR) are illustrations, not captured UI.
+ * Phone, offers, chat, map and profile are current app screenshots.
+ * Address, review timeline and QR blocks stay illustrated.
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { APP, IOS_URL } from '../config';
 import { Image } from 'astro:assets';
-import homeScreen from '../assets/screenshots/home-screen.png';
-import reviewsShot from '../assets/screenshots/reviews.png';
+import phoneHome from '../assets/screenshots/phone-home.jpg';
+import phoneOffers from '../assets/screenshots/phone-offers.jpg';
+import phoneChat from '../assets/screenshots/phone-chat.jpg';
+import phoneMap from '../assets/screenshots/phone-map.jpg';
+import phoneProfile from '../assets/screenshots/phone-profile.jpg';
 import { SERVICES, CATEGORIES, appServiceUrl, type Category, type Faq } from '../content/services';
 import { mobileApp } from '../lib/schema';
 
@@ -84,15 +87,6 @@ for (let y = 0; y < QR_N; y++) {
   }
 }
 
-// Job dots on the helper map (positions in %).
-const JOBS = [
-  { x: 30, y: 30, tone: 'tone-green', icon: 'broom' },
-  { x: 62, y: 22, tone: 'tone-lime', icon: 'leaf' },
-  { x: 74, y: 52, tone: 'tone-blue', icon: 'truck' },
-  { x: 22, y: 64, tone: 'tone-lime', icon: 'snowflake' },
-  { x: 56, y: 72, tone: 'tone-green', icon: 'broom' },
-  { x: 84, y: 30, tone: 'tone-amber', icon: 'hammer' },
-];
 ---
 <Base
   title="Valymas, kraustymas ir meistrai Vilniuje | Home by Verko"
@@ -143,12 +137,12 @@ const JOBS = [
         <div class="phone">
           <div class="phone-screen">
             <Image
-              src={homeScreen}
-              alt="Verko programėlės pradžios ekranas: vietos pasirinkimas, paslaugų tipai ir ankstesni užsakymai"
-              width={600}
-              height={1207}
+              src={phoneHome}
+              alt="Verko pradžios ekranas: „Ko šiandien reikia namuose?“, valymo, lauko, meistro ir kraustymo kortelės"
+              width={640}
+              height={1392}
               format="webp"
-              quality={75}
+              quality={80}
               loading="eager"
               fetchpriority="high"
               class="phone-shot"
@@ -204,23 +198,17 @@ const JOBS = [
             <h3 class="h-card"><span class="step-n">2. </span>Gaukite pasiūlymus</h3>
             <p class="sub">Kaimynai atsiunčia kainą, žinutę ir kada gali atvykti.</p>
           </div>
-          <div class="step-visual" aria-hidden="true">
-            <div class="offer-row tone-green">
-              <div class="person">
-                <span class="avatar">R</span>
-                <div><b>Rūta</b><small>Rytoj, 10:00</small></div>
-                <span class="price">35 €</span>
-              </div>
-              <p class="offer-note">Atsinešiu savo priemones.</p>
-            </div>
-            <div class="offer-row tone-blue">
-              <div class="person">
-                <span class="avatar">T</span>
-                <div><b>Tomas</b><small>Šeštadienį, po pietų</small></div>
-                <span class="price">40 €</span>
-              </div>
-              <p class="offer-note">Galiu ir langus išplauti.</p>
-            </div>
+          <div class="step-visual">
+            <Image
+              src={phoneOffers}
+              alt="Pasiūlymai darbui „Generalinis buto valymas“: Mantas už 45 € ir Eglė už 50 €, su atvykimo laiku ir mygtuku Priimti"
+              width={640}
+              height={1392}
+              format="webp"
+              quality={80}
+              loading="lazy"
+              class="shot-phone shot-offers"
+            />
           </div>
         </li>
 
@@ -376,14 +364,14 @@ const JOBS = [
           </div>
           <div class="bento-visual shot-frame">
             <Image
-              src={reviewsShot}
-              alt="Verko programėlės atsiliepimų kortelė: žvaigždučių įvertinimai ir komentarai po atlikto darbo"
-              width={720}
-              height={344}
+              src={phoneProfile}
+              alt="Padėjėjo profilis: @mantas.k, įvertinimas 4,9, patirtis, darbų nuotraukos ir atsiliepimai"
+              width={640}
+              height={1392}
               format="webp"
-              quality={75}
+              quality={80}
               loading="lazy"
-              class="shot"
+              class="shot-phone"
             />
           </div>
         </article>
@@ -393,13 +381,17 @@ const JOBS = [
             <h3 class="h-card">Viskas aptariama pokalbyje</h3>
             <p class="sub">Klausimus, nuotraukas ir atvykimo laiką derinate pokalbyje programėlėje.</p>
           </div>
-          <div class="bento-visual" aria-hidden="true">
-            <div class="chat">
-              <p class="bubble them" style="--k:0">Ar spinta jau bute, ar reikės užnešti?</p>
-              <p class="bubble me" style="--k:1">Jau bute. Štai pakuotė:</p>
-              <p class="bubble me photo" style="--k:2"><Icon name="package" size={32} /></p>
-              <p class="bubble them" style="--k:3">Puiku, atsinešiu suktuvą.</p>
-            </div>
+          <div class="bento-visual shot-frame">
+            <Image
+              src={phoneChat}
+              alt="Pokalbis su padėjėju @mantas.k: derinamas laikas, priemonės ir susitarimas dėl generalinio valymo"
+              width={640}
+              height={1392}
+              format="webp"
+              quality={80}
+              loading="lazy"
+              class="shot-phone"
+            />
           </div>
         </article>
       </div>
@@ -430,29 +422,18 @@ const JOBS = [
         <a class="btn btn-primary" href={APP.helpers}>Pradėti uždirbti nemokamai <Icon name="arrow-right" size={18} class="icon-go" /></a>
       </div>
 
-      <div class="map-card reveal" aria-hidden="true">
-        <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice">
-          <rect width="520" height="460" fill="var(--map-land)" />
-          <path d="M-20 120 C 90 60, 170 230, 280 190 S 440 70, 560 140" stroke="var(--map-water)" stroke-width="34" fill="none" stroke-linecap="round" />
-          <ellipse cx="110" cy="360" rx="110" ry="60" fill="var(--map-park)" />
-          <ellipse cx="450" cy="40" rx="90" ry="50" fill="var(--map-park)" />
-          <path d="M0 300 H520 M200 0 V460 M380 0 L350 460 M0 410 L520 330 M60 0 L140 460" stroke="var(--map-street)" stroke-width="8" fill="none" />
-        </svg>
-        <span class="map-label" style="left:8%;top:14%">Šnipiškės</span>
-        <span class="map-label" style="left:58%;top:8%">Žirmūnai</span>
-        <span class="map-label" style="left:70%;top:66%">Antakalnis</span>
-        <span class="map-label" style="left:10%;top:52%">Naujamiestis</span>
-        {JOBS.map((j, i) => (
-          <span class:list={['job-dot', j.tone, i === 2 && 'sel']} style={`left:${j.x}%;top:${j.y}%;--k:${i}`}>
-            <Icon name={j.icon} size={i === 2 ? 16 : 12} weight="fill" />
-          </span>
-        ))}
-        <div class="job-pop" style={`left:${JOBS[2].x}%;top:${JOBS[2].y}%`}>
-          <b>Užnešti sofą į 5 aukštą</b>
-          <small>Antakalnis · šiandien vakare</small>
-          <span class="status-live"><Icon name="clock" size={13} weight="fill" /> Laukia pasiūlymų</span>
-        </div>
-        <a class="btn btn-primary btn-sm map-cta" href={APP.helpers} tabindex="-1">Rodyti darbus netoliese</a>
+      <div class="map-card reveal">
+        <Image
+          src={phoneMap}
+          alt="Darbų žemėlapis Vilniuje: kainų žymekliai rajonuose ir sąrašas darbų netoliese"
+          width={640}
+          height={1392}
+          format="webp"
+          quality={80}
+          loading="lazy"
+          class="map-shot"
+        />
+        <a class="btn btn-primary btn-sm map-cta" href={APP.helpers}>Rodyti darbus netoliese</a>
       </div>
     </div>
   </section>

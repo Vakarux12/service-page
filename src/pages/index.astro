@@ -10,6 +10,9 @@
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import VersluiBoard from '../components/VersluiBoard.astro';
+import VersluiFloats from '../components/VersluiFloats.astro';
+import VersluiPitch from '../components/VersluiPitch.astro';
 import { APP, IOS_URL } from '../config';
 import { Image } from 'astro:assets';
 import phoneHome from '../assets/screenshots/phone-home.jpg';
@@ -63,6 +66,10 @@ const FAQ: Faq[] = [
     q: 'Kur veikia Verko?',
     a: 'Kol kas tik Vilniuje. Verko veikia naršyklėje ir kaip „Android“ programėlė.',
   },
+  {
+    q: 'Kaip Verko tinka namų administratoriams ir DNSB?',
+    a: 'Administratoriai ir bendrijos gali skelbti smulkius daugiabučių priežiūros darbus (sniego valymą, laiptinių stiklus, smulkų ūkio remontą, daiktų išvežimą), matyti vietinių padėjėjų pasiūlymus ir gauti QR atvykimo žymą bei nuotrauką po darbo.',
+  },
 ];
 
 // A QR code look-alike for the arrival card (decorative, not scannable).
@@ -105,20 +112,27 @@ for (let y = 0; y < QR_N; y++) {
       <div class="hero-copy">
         <div class="switch rise" role="group" aria-label="Ką norite daryti?" style="--i:0">
           <span class="switch-pill" aria-hidden="true"></span>
-          <button type="button" data-set="need" aria-pressed="true">Man reikia pagalbos</button>
+          <button type="button" data-set="need" aria-pressed="true">Pagalba namams</button>
           <button type="button" data-set="earn" aria-pressed="false">Noriu uždirbti</button>
+          <button type="button" data-set="business" aria-pressed="false">Verslui</button>
         </div>
 
-        <p class="pill-eyebrow rise" style="--i:1"><i aria-hidden="true"></i>Kaimynų skelbimų lenta Vilniuje</p>
+        <p class="pill-eyebrow rise" style="--i:1">
+          <i aria-hidden="true"></i>
+          <span data-only="need earn">Kaimynų skelbimų lenta Vilniuje</span>
+          <span data-only="business">Namų administratoriams ir bendrijoms Vilniuje</span>
+        </p>
 
         <h1 class="h-display rise" style="--i:2">
           <span data-only="need">Valymas, kraustymas ir meistrai Vilniuje</span>
           <span data-only="earn">Darbai visame Vilniuje</span>
+          <span data-only="business">Smulkūs namo darbai – be ilgo derinimo</span>
         </h1>
 
         <p class="lead rise" style="--i:3">
           <span data-only="need">Pasirinkite, ko reikia. <strong>Kaimynai atsiųs savo kainas.</strong></span>
           <span data-only="earn">Darbus matote žemėlapyje ir <strong>siūlote savo kainą.</strong></span>
+          <span data-only="business">Paskelbkite užduotis prižiūrimiems daugiabučiams vienoje vietoje. <strong>Netoliese gyvenantys padėjėjai</strong> atsiunčia kainą, o atvykimą patvirtina QR kodu.</span>
         </p>
 
         <div class="cta-row rise" style="--i:4">
@@ -130,10 +144,14 @@ for (let y = 0; y < QR_N; y++) {
             Pradėti uždirbti nemokamai <Icon name="arrow-right" size={18} class="icon-go" />
           </a>
           <a class="btn btn-ghost" href="#padejejams" data-only="earn">Kaip tai veikia padėjėjams</a>
+          <a class="btn btn-primary" href="#verslui-pilotas" data-only="business">
+            Aptarti pilotą namams <Icon name="arrow-right" size={18} class="icon-go" />
+          </a>
+          <a class="btn btn-ghost" href="#verslui" data-only="business">Kaip tai veikia administratoriams</a>
         </div>
       </div>
 
-      <div class="stage rise" style="--i:5">
+      <div class="stage stage-biz rise" style="--i:5">
         <div class="phone">
           <div class="phone-screen">
             <Image
@@ -146,17 +164,36 @@ for (let y = 0; y < QR_N; y++) {
               loading="eager"
               fetchpriority="high"
               class="phone-shot"
+              data-only="need"
             />
+            <Image
+              src={phoneMap}
+              alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“"
+              width={640}
+              height={653}
+              format="webp"
+              quality={80}
+              loading="lazy"
+              class="phone-shot"
+              data-only="earn"
+            />
+            <VersluiBoard onlyBusiness />
           </div>
         </div>
+        <VersluiFloats onlyBusiness />
       </div>
     </div>
 
     <div class="wrap hero-trust">
-      <ul class="trust" aria-label="Svarbiausia">
+      <ul class="trust" aria-label="Svarbiausia" data-only="need earn">
         <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Nemokama</li>
         <li style="--k:1"><Icon name="check" size={16} weight="bold" /> Mokate tiesiogiai</li>
         <li style="--k:2"><Icon name="check" size={16} weight="bold" /> Tik nuo 18 metų</li>
+      </ul>
+      <ul class="trust" aria-label="Svarbiausia verslui" data-only="business">
+        <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Pilotas be mėnesinio mokesčio</li>
+        <li style="--k:1"><Icon name="check" size={16} weight="bold" /> QR atvykimo patvirtinimas</li>
+        <li style="--k:2"><Icon name="check" size={16} weight="bold" /> Nuotrauka prieš ir po darbo</li>
       </ul>
     </div>
   </header>
@@ -438,6 +475,9 @@ for (let y = 0; y < QR_N; y++) {
     </div>
   </section>
 
+  <!-- ============================================================ VERSLUI (house administrator pitch) -->
+  <VersluiPitch />
+
   <!-- ============================================================ FAQ -->
   <section class="section" id="duk" aria-labelledby="duk-h">
     <div class="wrap faq-grid">
@@ -492,14 +532,29 @@ for (let y = 0; y < QR_N; y++) {
 </Base>
 
 <script>
-  // Two-way switch: "Man reikia pagalbos" / "Noriu uždirbti".
+  // Three-way switch: "Pagalba namams" / "Noriu uždirbti" / "Verslui".
   // Without JS the page shows the customer side.
   const hero = document.querySelector<HTMLElement>('.hero');
-  hero?.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const side = btn.dataset.set!;
-      hero.dataset.side = side;
-      hero.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    });
-  });
+  const sw = hero?.querySelector<HTMLElement>('.switch');
+  const btns = [...(sw?.querySelectorAll<HTMLButtonElement>('[data-set]') ?? [])];
+
+  function setSide(side: string) {
+    if (!hero || !sw) return;
+    const active = btns.find((b) => b.dataset.set === side) ?? btns[0];
+    if (!active) return;
+    hero.dataset.side = active.dataset.set!;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
+    const swRect = sw.getBoundingClientRect();
+    const bRect = active.getBoundingClientRect();
+    if (bRect.width > 0) {
+      sw.style.setProperty('--pill-w', `${bRect.width}px`);
+      sw.style.setProperty('--pill-x', `${bRect.left - swRect.left - 4}px`);
+    }
+  }
+
+  const initialSide = new URLSearchParams(location.search).get('side') || hero?.dataset.side || 'need';
+  requestAnimationFrame(() => setSide(initialSide));
+  document.fonts?.ready.then(() => hero?.dataset.side && setSide(hero.dataset.side));
+  addEventListener('resize', () => hero?.dataset.side && setSide(hero.dataset.side));
+  btns.forEach((btn) => btn.addEventListener('click', () => setSide(btn.dataset.set!)));
 </script>

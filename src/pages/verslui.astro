@@ -1,0 +1,78 @@
+---
+/**
+ * /verslui — Shareable pitch page for house administrators, building managers, and HOAs (DNSB).
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import VersluiBoard from '../components/VersluiBoard.astro';
+import VersluiFloats from '../components/VersluiFloats.astro';
+import VersluiPitch from '../components/VersluiPitch.astro';
+import { EMAIL } from '../config';
+import { BUSINESS_FAQ } from '../content/business';
+---
+<Base
+  title="Verko verslui: pagalba namų administratoriams | Verko"
+  description="Smulkūs daugiabučių priežiūros darbai Vilniuje namų administratoriams ir DNSB: sniegas, laiptinės, QR atvykimas ir foto įrodymas."
+  path="/verslui"
+  crumbs={[{ name: 'Pradžia', path: '/' }, { name: 'Verslui', path: '/verslui' }]}
+  faq={BUSINESS_FAQ}
+>
+  <!-- ============================================================ HERO -->
+  <header class="hero verslui-hero" data-side="business" id="pradzia">
+    <div class="hero-blob a" aria-hidden="true"></div>
+    <div class="hero-blob b" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="pill-eyebrow rise" style="--i:0"><i aria-hidden="true"></i>Namų administratoriams ir bendrijoms Vilniuje</p>
+        <h1 class="h-display rise" style="--i:1">Smulkūs namo darbai – be ilgo derinimo</h1>
+        <p class="lead rise" style="--i:2">
+          Paskelbkite užduotis prižiūrimiems daugiabučiams vienoje vietoje. <strong>Netoliese gyvenantys padėjėjai</strong> atsiunčia kainą, o atvykimą patvirtina QR kodu.
+        </p>
+        <div class="cta-row rise" style="--i:3">
+          <a class="btn btn-primary" href="#verslui-pilotas">
+            Aptarti pilotą namams <Icon name="arrow-right" size={18} class="icon-go" />
+          </a>
+          <a class="btn btn-ghost" href="#verslui">Kaip tai veikia administratoriams</a>
+        </div>
+      </div>
+
+      <div class="stage stage-biz rise" style="--i:4">
+        <div class="phone">
+          <div class="phone-screen">
+            <VersluiBoard />
+          </div>
+        </div>
+        <VersluiFloats />
+      </div>
+    </div>
+
+    <div class="wrap hero-trust">
+      <ul class="trust" aria-label="Svarbiausia verslui">
+        <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Pilotas be mėnesinio mokesčio</li>
+        <li style="--k:1"><Icon name="check" size={16} weight="bold" /> QR atvykimo patvirtinimas</li>
+        <li style="--k:2"><Icon name="check" size={16} weight="bold" /> Nuotrauka prieš ir po darbo</li>
+      </ul>
+    </div>
+  </header>
+
+  <VersluiPitch showFullLink={false} />
+
+  <!-- ============================================================ BUSINESS FAQ -->
+  <section class="section" id="verslui-duk" aria-labelledby="verslui-duk-h">
+    <div class="wrap faq-grid">
+      <div class="faq-side reveal">
+        <p class="eyebrow">DUK administratoriams</p>
+        <h2 class="h-section" id="verslui-duk-h">Dažni klausimai apie pilotą</h2>
+        <p class="sub">Norite aptarti konkretų namą ar rajoną? Parašykite <a href={`mailto:${EMAIL.hello}`}>{EMAIL.hello}</a>.</p>
+      </div>
+      <div class="card faq-list reveal">
+        {BUSINESS_FAQ.map((f) => (
+          <details class="faq">
+            <summary>{f.q}<Icon name="plus" size={20} /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

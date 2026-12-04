@@ -1,0 +1,274 @@
+---
+/**
+ * House administrator / DNSB pitch section (#verslui):
+ * 3-step workflow, 4 building task categories, and an interactive pilot request builder.
+ */
+import Icon from './Icon.astro';
+import { EMAIL } from '../config';
+import { BUSINESS_TILES, PILOT_COUNTS, PILOT_TASKS, PILOT_AREAS } from '../content/business';
+
+interface Props {
+  showFullLink?: boolean;
+}
+const { showFullLink = true } = Astro.props;
+---
+<section class="section biz-band" id="verslui" aria-labelledby="verslui-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="badge-tile tone-blue" aria-hidden="true"><span><Icon name="buildings" size={24} /></span></div>
+      <p class="eyebrow">Verslui · Namų administratoriams ir DNSB</p>
+      <h2 class="h-section" id="verslui-h">Kasdieniai namo darbai – be brangaus rangovo iškvietimo</h2>
+      <p class="lead">
+        Dideliems darbams turite nuolatinius rangovus. Smulkioms užduotims prie daugiabučių padeda
+        <strong>netoliese gyvenantys žmonės</strong>, kurie atvyksta greičiau ir už aiškią kainą.
+      </p>
+    </div>
+
+    <div class="steps-rail reveal" aria-hidden="true">
+      <span>1. Užduotis namui</span><i></i><span>2. Pasiūlymai iš rajono</span><i></i><span>3. QR ir nuotrauka</span>
+    </div>
+
+    <ol class="steps" role="list">
+      <li class="card step reveal">
+        <div class="step-copy">
+          <h3 class="h-card"><span class="step-n">1. </span>Įkelkite darbus keliems namams</h3>
+          <p class="sub">Nurodykite gatvę, laiptinę ir terminą. Įėjimo kodai ar raktų perdavimas matomi tik patvirtinus vykdytoją.</p>
+        </div>
+        <div class="step-visual" aria-hidden="true">
+          <div class="chips">
+            <span class="sel" style="--k:0"><Icon name="building-apartment" size={15} /> Minties g. 18</span>
+            <span style="--k:1">Žirmūnų g. 42</span>
+            <span style="--k:2">Verkių g. 29</span>
+          </div>
+          <div class="field"><small>Užduotis namui</small><span class="type">Nukasti sniegą prie 3 laiptinių iki 07:30</span></div>
+          <div class="field where">
+            <b><Icon name="map-pin" size={16} /> Žirmūnai</b>
+            <em><Icon name="lock-simple" size={13} /> Durų kodas paslėptas</em>
+          </div>
+        </div>
+      </li>
+
+      <li class="card step reveal">
+        <div class="step-copy">
+          <h3 class="h-card"><span class="step-n">2. </span>Palyginkite vietinių pasiūlymus</h3>
+          <p class="sub">Gretimuose namuose ar gatvėse esantys padėjėjai atsiunčia savo kainą ir tikslų atvykimo laiką.</p>
+        </div>
+        <div class="step-visual" aria-hidden="true">
+          <div class="offer-row tone-lime">
+            <div class="person">
+              <span class="avatar">M</span>
+              <div><b>Mantas · 0,3 km</b><small>Rytoj, 06:45</small></div>
+              <span class="price">45 €</span>
+            </div>
+            <p class="offer-note">Turiu savo kastuvą ir smėlio takeliams.</p>
+          </div>
+          <div class="offer-row tone-green">
+            <div class="person">
+              <span class="avatar">R</span>
+              <div><b>Rūta · 0,6 km</b><small>Šiandien, 18:00</small></div>
+              <span class="price">30 €</span>
+            </div>
+            <p class="offer-note">Išvalysiu pirmo aukšto stiklus ir liftą.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="card step reveal">
+        <div class="step-copy">
+          <h3 class="h-card"><span class="step-n">3. </span>QR atvykimas ir foto įrodymas</h3>
+          <p class="sub">Vykdytojas nuskenuoja kodą atvykęs ir įkelia nuotrauką baigęs – turite aiškų įrodymą namo bylai.</p>
+        </div>
+        <div class="step-visual" aria-hidden="true">
+          <div class="done">
+            <p class="done-head">
+              <span class="check-wrap">
+                <Icon name="check-circle" size={22} weight="fill" />
+                <span class="burst">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <i style={`--a:${a}deg`}></i>)}</span>
+              </span>
+              Atlikta · Minties g. 18
+            </p>
+            <p>Mantas užfiksavo atvykimą 06:48 ir įkėlė sutvarkytų įėjimų nuotrauką.</p>
+            <div class="done-meta">
+              <span style="--k:0"><Icon name="qr-code" size={13} /> QR laiko žyma</span>
+              <span style="--k:1"><Icon name="camera" size={13} /> Nuotrauka prieš / po</span>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="biz-subhead reveal">
+      <h3>Kokius darbus administratoriai gali perduoti per Verko</h3>
+      <p>Vienkartiniai iškvietimai be papildomo etato ar ilgų sutarčių</p>
+    </div>
+
+    <ul class="tiles" role="list">
+      {BUSINESS_TILES.map((t) => (
+        <li class:list={['tile', t.tone, 'reveal']}>
+          <span class="chip-icon"><Icon name={t.icon} /></span>
+          <div>
+            <h3>{t.title}</h3>
+            <p>{t.sub}</p>
+          </div>
+          <ul class="biz-checklist" role="list">
+            {t.items.map((item) => (
+              <li><Icon name="check" size={13} weight="bold" /><span>{item}</span></li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+
+    <div class="pilot-bento reveal" id="verslui-pilotas">
+      <article class="card pilot-copy">
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px">Pasiūlymas bandomajam projektui</p>
+          <h3 class="h-section" style="font-size:clamp(1.5rem,3vw,2.15rem)">Išbandykite su keliais namais viename rajone</h3>
+          <p class="sub" style="margin-top:10px">
+            Siūlome paprastą pilotą: atsirenkate 1–5 probleminius ar sezoninius objektus, o mes padedame paleisti pirmąsias užduotis be mėnesinio mokesčio.
+          </p>
+          <ul class="pilot-points" role="list">
+            <li>
+              <span class="chip-icon tone-green"><Icon name="shield-check" /></span>
+              <div>
+                <b>Kiekvieną skelbimą peržiūri žmogus</b>
+                <p>Prieš užduočiai pasirodant žemėlapyje, Verko komanda patikrina aprašymą ir saugumą.</p>
+              </div>
+            </li>
+            <li>
+              <span class="chip-icon tone-blue"><Icon name="lock-simple" /></span>
+              <div>
+                <b>Laiptinės kodai saugomi užšifruoti</b>
+                <p>Skelbime kaimynai mato tik gatvės atkarpą ar rajoną – tikslios detalės atsiranda tik patvirtinus.</p>
+              </div>
+            </li>
+            <li>
+              <span class="chip-icon tone-amber"><Icon name="clock" /></span>
+              <div>
+                <b>Pagalba piko metu – po snygio ar vėtros</b>
+                <p>Kai etatinės komandos nespėja per visą miestą, darbus greitai perima vietiniai gyventojai.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        {showFullLink && (
+          <div>
+            <a class="text-cta" href="/verslui">Atsidaryti atskirą pristatymo puslapį administratoriams <Icon name="arrow-right" size={16} /></a>
+          </div>
+        )}
+      </article>
+
+      <article class="card pilot-card">
+        <div class="pilot-panel" data-pilot-builder data-email={EMAIL.hello}>
+          <div class="pilot-group">
+            <span class="pilot-label">1. Kiek namų norite išbandyti pilotui?</span>
+            <div class="pilot-pills" data-pilot-group="count" role="group" aria-label="Namų skaičius">
+              {PILOT_COUNTS.map((c, idx) => (
+                <button type="button" class="pilot-pill" aria-pressed={idx === 0 ? 'true' : 'false'} data-val={c}>{c}</button>
+              ))}
+            </div>
+          </div>
+
+          <div class="pilot-group">
+            <span class="pilot-label">2. Aktualiausi darbai</span>
+            <div class="pilot-pills" data-pilot-group="tasks" role="group" aria-label="Aktualiausi darbai">
+              {PILOT_TASKS.map((task, idx) => (
+                <button type="button" class="pilot-pill" aria-pressed={idx < 2 ? 'true' : 'false'} data-val={task}>{task}</button>
+              ))}
+            </div>
+          </div>
+
+          <div class="pilot-group">
+            <span class="pilot-label">3. Pirminis rajonas Vilniuje</span>
+            <div class="pilot-pills" data-pilot-group="area" role="group" aria-label="Pirminis rajonas">
+              {PILOT_AREAS.map((area, idx) => (
+                <button type="button" class="pilot-pill" aria-pressed={idx === 0 ? 'true' : 'false'} data-val={area}>{area}</button>
+              ))}
+            </div>
+          </div>
+
+          <div class="pilot-summary">
+            <div class="pilot-summary-head">
+              <span>Paruoštas piloto pasiūlymas</span>
+              <span class="num">0 € starto mokestis</span>
+            </div>
+            <p data-pilot-summary>
+              Bandomasis paleidimas: <strong>1–5 namai</strong> (Žirmūnai) · darbai: <strong>Sniego valymas, Laiptinių valymas</strong>. Tiesioginis arba sąskaitos modelis derinamas individualiai.
+            </p>
+          </div>
+
+          <div class="pilot-actions">
+            <a class="btn btn-primary" data-pilot-mailto href={`mailto:${EMAIL.hello}?subject=${encodeURIComponent('Verko pilotas namų administratoriui (1–5 namai, Žirmūnai)')}`}>
+              <Icon name="envelope-simple" size={18} /> Siųsti piloto užklausą
+            </a>
+            <span class="pilot-note">Atsakome per 1 d. d. · {EMAIL.hello}</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pilot-builder]').forEach((root) => {
+    const email = root.dataset.email || 'hello@verko.lt';
+    const summaryEl = root.querySelector<HTMLElement>('[data-pilot-summary]');
+    const mailtoEl = root.querySelector<HTMLAnchorElement>('[data-pilot-mailto]');
+
+    const selected = (group: string) =>
+      [...root.querySelectorAll<HTMLButtonElement>(`[data-pilot-group="${group}"] button[aria-pressed="true"]`)]
+        .map((b) => b.dataset.val || b.textContent || '')
+        .filter(Boolean);
+
+    function sync() {
+      const count = selected('count')[0] || '1–5 namai';
+      const area = selected('area')[0] || 'Žirmūnai';
+      const tasks = selected('tasks');
+      const taskText = tasks.length ? tasks.join(', ') : 'bendri namo priežiūros darbai';
+
+      if (summaryEl) {
+        summaryEl.replaceChildren();
+        summaryEl.append('Bandomasis paleidimas: ');
+        const sCount = document.createElement('strong');
+        sCount.textContent = count;
+        summaryEl.append(sCount, ` (${area}) · darbai: `);
+        const sTasks = document.createElement('strong');
+        sTasks.textContent = taskText;
+        summaryEl.append(sTasks, '. Tiesioginis arba sąskaitos modelis derinamas individualiai.');
+      }
+      if (mailtoEl) {
+        const subject = `Verko pilotas namų administratoriui (${count}, ${area})`;
+        const body = [
+          'Sveiki,',
+          '',
+          'Norėtume aptarti Verko pilotinį paleidimą mūsų prižiūrimiems namams:',
+          `- Namų skaičius: ${count}`,
+          `- Pirminis rajonas: ${area}`,
+          `- Aktualūs darbai: ${taskText}`,
+          '',
+          'Įmonė / bendrija:',
+          'Kontaktinis telefonas:',
+        ].join('\n');
+        mailtoEl.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-pilot-group] button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.closest<HTMLElement>('[data-pilot-group]')?.dataset.pilotGroup;
+        if (!group) return;
+        if (group === 'tasks') {
+          const next = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(next));
+        } else {
+          root
+            .querySelectorAll<HTMLButtonElement>(`[data-pilot-group="${group}"] button`)
+            .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        }
+        sync();
+      });
+    });
+
+    sync();
+  });
+</script>

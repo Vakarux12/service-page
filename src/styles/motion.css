@@ -67,6 +67,7 @@
 @media (hover: hover) {
   .step,
   .bento > article,
+  .pilot-bento > article,
   .founder,
   .value {
     transition:
@@ -75,6 +76,7 @@
   }
   .step:hover,
   .bento > article:hover,
+  .pilot-bento > article:hover,
   .founder:hover,
   .value:hover {
     translate: 0 -4px;

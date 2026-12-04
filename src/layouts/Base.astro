@@ -25,6 +25,7 @@ const year = new Date().getFullYear();
 const MENU = [
   { label: 'Kaip tai veikia', href: anchor('kaip') },
   { label: 'Funkcijos', href: anchor('funkcijos') },
+  { label: 'Verslui', href: props.path === '/verslui' ? '/verslui' : anchor('verslui'), page: props.path === '/verslui' },
   { label: 'Apie mus', href: '/apie-mus', page: true },
 ];
 ---
@@ -46,7 +47,7 @@ const MENU = [
         </a>
         <ul class="nav-links" role="list">
           <li class="nav-ind" role="presentation" aria-hidden="true"></li>
-          {MENU.map((m) => <li><a href={m.href} data-page={m.page}>{m.label}</a></li>)}
+          {MENU.map((m) => <li><a href={m.href} data-page={m.page ? true : undefined}>{m.label}</a></li>)}
         </ul>
         <div class="nav-end">
           <a class="btn btn-primary btn-sm" href={anchor('atsisiusti')} data-install data-android={APP.play} data-ios={IOS_URL}>
@@ -93,6 +94,7 @@ const MENU = [
             <ul role="list">
               <li><a href={anchor('kaip')}>Kaip tai veikia</a></li>
               <li><a href={anchor('padejejams')}>Padėjėjams</a></li>
+              <li><a href="/verslui">Verslui ir administratoriams</a></li>
               <li><a href="/apie-mus">Apie mus</a></li>
               <li><a href={APP.support}>Pagalba</a></li>
               <li><a href={APP.web}>Atidaryti programėlę</a></li>

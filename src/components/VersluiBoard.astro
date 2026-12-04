@@ -1,0 +1,39 @@
+---
+/**
+ * Phone UI preview for "Verslui" mode (house administrators & DNSB).
+ * Reused inside the hero phone on `/` (when `Verslui` is active) and `/verslui`.
+ */
+interface Props {
+  onlyBusiness?: boolean;
+}
+const { onlyBusiness = false } = Astro.props;
+---
+<div class="phone-biz" data-only={onlyBusiness ? 'business' : undefined}>
+  <div class="phone-biz-status"><span class="num">9:41</span><span>●●●</span></div>
+  <p class="phone-biz-hello">Labas, Administratoriau</p>
+  <p class="phone-biz-title">Namo darbų lenta</p>
+  <p class="phone-biz-sub">Žirmūnai · aktyvūs daugiabučių objektai</p>
+  <div class="biz-list">
+    <div class="biz-item">
+      <div class="biz-item-top">
+        <span>Minties g. 18 · 3 laiptinės</span>
+        <span class="biz-tag live">● 3 pasiūlymai</span>
+      </div>
+      <b>Sniego nukasimas prie įėjimų</b>
+    </div>
+    <div class="biz-item">
+      <div class="biz-item-top">
+        <span>Žirmūnų g. 42</span>
+        <span class="biz-tag ok">✓ QR 08:14</span>
+      </div>
+      <b>Laiptinės stiklų ir durų valymas</b>
+    </div>
+    <div class="biz-item">
+      <div class="biz-item-top">
+        <span>Apkasų g. 10</span>
+        <span class="biz-tag wait">Paskelbta</span>
+      </div>
+      <b>Išvežti sofą prie konteinerių</b>
+    </div>
+  </div>
+</div>

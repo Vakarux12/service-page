@@ -757,11 +757,12 @@ button {
   gap: 10px;
 }
 
-/* Two-way switch */
+/* Three-way switch */
 .switch {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  gap: 2px;
   padding: 4px;
   border-radius: 999px;
   background: var(--glass);
@@ -775,7 +776,7 @@ button {
   position: relative;
   z-index: 1;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 16px;
   border: 0;
   border-radius: 999px;
   background: none;
@@ -786,24 +787,38 @@ button {
   transition: color 0.3s var(--ease-out);
   white-space: nowrap;
 }
+@media (max-width: 440px) {
+  .switch button {
+    padding: 0 11px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+}
 .switch button[aria-pressed='true'] {
   color: var(--on-ink);
 }
 .switch-pill {
   position: absolute;
   inset: 4px auto 4px 4px;
-  width: calc(50% - 4px);
+  width: var(--pill-w, calc(33.333% - 4px));
   border-radius: 999px;
   background: var(--ink);
-  transition: transform 0.5s var(--spring);
+  transform: translateX(var(--pill-x, 0px));
+  transition:
+    transform 0.5s var(--spring),
+    width 0.5s var(--spring);
 }
 .hero[data-side='earn'] .switch-pill {
-  transform: translateX(100%);
+  transform: translateX(var(--pill-x, 100%));
+}
+.hero[data-side='business'] .switch-pill {
+  transform: translateX(var(--pill-x, 200%));
 }
 
 /* Side-specific copy: no JS shows the "need" side. */
-.hero[data-side='need'] [data-only='earn'],
-.hero[data-side='earn'] [data-only='need'] {
+.hero[data-side='need'] [data-only]:not([data-only~='need']),
+.hero[data-side='earn'] [data-only]:not([data-only~='earn']),
+.hero[data-side='business'] [data-only]:not([data-only~='business']) {
   display: none;
 }
 
@@ -1100,6 +1115,8 @@ button {
 }
 .price {
   margin-left: auto;
+  flex: none;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 22px;
@@ -2233,4 +2250,295 @@ button {
 .footer-legal a {
   color: var(--t-secondary);
 }
+
+/* ------------------------------------------------------------------ business phone + float positions */
+
+.phone-biz {
+  padding: 20px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  line-height: 1.4;
+  text-align: left;
+  background: var(--bg);
+}
+.phone-biz-status {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--t-primary);
+  margin-bottom: 2px;
+}
+.phone-biz-hello {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t-meta);
+}
+.phone-biz-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--t-primary);
+}
+.phone-biz-sub {
+  font-size: 12px;
+  color: var(--t-secondary);
+}
+.biz-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 2px;
+}
+.biz-item {
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-border),
+    var(--lift);
+  display: grid;
+  gap: 4px;
+}
+.biz-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t-meta);
+}
+.biz-item b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t-primary);
+  line-height: 1.25;
+}
+.biz-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.biz-tag.live {
+  background: var(--amber-bg);
+  color: var(--amber-text);
+}
+.biz-tag.ok {
+  background: var(--green-bg);
+  color: var(--green-ink);
+}
+.biz-tag.wait {
+  background: var(--blue-bg);
+  color: var(--blue-ink);
+}
+
+.stage-biz .float-offer {
+  display: none;
+}
+@media (min-width: 760px) {
+  .stage-biz .float-offer {
+    display: block;
+    top: 46px;
+    right: calc(50% + 148px);
+  }
+  .stage-biz .float-booked {
+    display: block;
+    top: 190px;
+    left: calc(50% + 148px);
+  }
+}
+
+/* ------------------------------------------------------------------ verslui (house administrator pitch) */
+
+.biz-band {
+  border-top: 1px solid var(--card-border);
+  background:
+    radial-gradient(60% 45% at 50% 0%, var(--higher) 0%, transparent 72%),
+    var(--bg);
+}
+.biz-subhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin: 64px 0 20px;
+}
+.biz-subhead h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  letter-spacing: -0.03em;
+  color: var(--t-primary);
+}
+.biz-subhead p {
+  font-size: 14px;
+  color: var(--t-secondary);
+}
+
+.biz-checklist {
+  margin-top: auto;
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.biz-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1.35;
+  color: var(--t-primary);
+}
+.biz-checklist .icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--t-meta);
+}
+
+.pilot-bento {
+  margin-top: 40px;
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 860px) {
+  .pilot-bento {
+    grid-template-columns: 1fr 1.12fr;
+  }
+}
+.pilot-copy {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.pilot-points {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+}
+.pilot-points li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.pilot-points b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t-primary);
+  margin-bottom: 2px;
+}
+.pilot-points p {
+  font-size: 14px;
+  color: var(--t-secondary);
+  line-height: 1.45;
+}
+.pilot-card {
+  padding: 20px;
+  display: grid;
+}
+.pilot-panel {
+  border-radius: 18px;
+  background: var(--higher);
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.pilot-group {
+  display: grid;
+  gap: 8px;
+}
+.pilot-label {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--t-meta);
+}
+.pilot-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pilot-pill {
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-border);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--t-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    transform 0.3s var(--spring),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.pilot-pill:active {
+  transform: scale(0.96);
+}
+.pilot-pill[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: none;
+}
+.pilot-summary {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-border),
+    var(--lift);
+  display: grid;
+  gap: 6px;
+}
+.pilot-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--moss);
+}
+.pilot-summary p {
+  font-size: 14px;
+  color: var(--t-body);
+  line-height: 1.45;
+}
+.pilot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pilot-note {
+  font-size: 12.5px;
+  color: var(--t-meta);
+}
+.verslui-hero {
+  padding-bottom: 56px;
+}
+
 

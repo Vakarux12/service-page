@@ -1,0 +1,29 @@
+---
+/**
+ * Floating offer + QR arrival proof cards around the business hero phone.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  onlyBusiness?: boolean;
+}
+const { onlyBusiness = false } = Astro.props;
+---
+<div class="float float-offer tone-lime" data-only={onlyBusiness ? 'business' : undefined} aria-hidden="true">
+  <p class="float-label"><span class="status-live">● Pasiūlymas · 0,3 km nuo namo</span></p>
+  <div class="person">
+    <span class="avatar">M</span>
+    <div><b>Mantas</b><small>Žirmūnai · 0,3 km</small></div>
+    <span class="price">45 €</span>
+  </div>
+  <p class="offer-note">Nukasiu 3 laiptinių įėjimus ir pabarstysiu takelį iki 07:30.</p>
+  <div class="offer-actions"><span class="no">Atmesti</span><span class="yes">Patvirtinti</span></div>
+</div>
+
+<div class="float float-booked tone-green" data-only={onlyBusiness ? 'business' : undefined} aria-hidden="true">
+  <p class="float-label status-good"><Icon name="qr-code" size={16} weight="fill" /> QR atvykimas užfiksuotas</p>
+  <div class="person">
+    <span class="avatar"><Icon name="camera" size={18} /></span>
+    <div><b>Verkių g. 29 · 2 laiptinė</b><small>07:18 · Nuotrauka įkelta</small></div>
+  </div>
+</div>

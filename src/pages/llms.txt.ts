@@ -16,6 +16,7 @@ Pagrindiniai faktai:
 - Kainą pasiūlo padėjėjas; kainą ir atsiskaitymo būdą užsakovas ir padėjėjas sutaria patys ir atsiskaito tiesiogiai. Verko pinigų nelaiko.
 - Verko komanda peržiūri kiekvieną darbą prieš jam pasirodant kitiems. Adresas ir įėjimo detalės saugomi užšifruoti ir rodomi tik priėmus pasiūlymą. Atvykimas patvirtinamas QR kodu.
 - Padėjėjai mato darbus žemėlapyje, gauna pranešimus apie naujus darbus netoliese ir siūlo savo kainą.
+- Verslui (namų administratoriams ir DNSB): ${SITE_URL}/verslui – smulkūs daugiabučių priežiūros darbai su QR atvykimo patvirtinimu ir nuotrauka po darbo.
 - Šiuo metu veikia tik Vilniuje. Veikia naršyklėje (${APP.web}) ir kaip „Android“ programėlė (${APP.play}).
 - Paskelbti darbą: ${APP.post}. Padėjėjams: ${APP.helpers}.
 - Kontaktai: ${EMAIL.hello} (bendri klausimai), ${EMAIL.legal} (teisiniai klausimai).

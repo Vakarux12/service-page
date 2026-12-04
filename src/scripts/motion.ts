@@ -120,6 +120,7 @@ if (pageLink) {
   sections.forEach((s) => navIO.observe(s.el));
 }
 addEventListener('resize', () => moveTo(links.find((l) => l.hasAttribute('aria-current'))));
+document.fonts?.ready.then(() => moveTo(links.find((l) => l.hasAttribute('aria-current'))));
 
 /* ------------------------------------------------------------ mobile menu */
 

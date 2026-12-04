@@ -810,35 +810,24 @@ button {
 /* Stage: phone + floating cards */
 .stage {
   position: relative;
-  height: 540px;
-  overflow: visible clip;
+  height: auto;
+  overflow: visible;
   margin-top: 56px;
   display: flex;
   justify-content: center;
 }
 @media (min-width: 900px) {
   .stage {
-    height: 620px;
     margin-top: 72px;
   }
-}
-.stage::after {
-  /* fade the phone into the next section, like a cropped screenshot */
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 130px;
-  background: linear-gradient(to bottom, transparent, var(--bg));
-  pointer-events: none;
-  z-index: 3;
 }
 
 .phone {
   position: relative;
-  width: 300px;
-  height: 640px;
-  padding: 10px;
-  border-radius: 52px;
+  width: min(300px, 100%);
+  height: auto;
+  padding: 8px;
+  border-radius: 26px;
   background: #0f120e;
   box-shadow:
     inset 0 0 0 1.5px #3a3f37,
@@ -847,40 +836,31 @@ button {
 }
 .phone-screen {
   position: relative;
-  height: 100%;
-  border-radius: 42px;
+  height: auto;
+  border-radius: 18px;
   overflow: hidden;
   background: var(--bg);
+  line-height: 0;
 }
 .phone-screen img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  height: auto;
+  object-fit: contain;
   display: block;
 }
 .bento-visual.shot-frame {
   min-height: 0;
   padding: 12px;
+  background: transparent;
 }
-.shot-phone {
-  width: 100%;
-  height: 360px;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 18px;
-  display: block;
-}
-.shot-phone.shot-offers {
-  height: 440px;
-  object-position: center 70%;
-}
-.map-card img,
+/* Pre-cropped to the relevant UI. height:auto keeps that crop intact. */
+.shot-phone,
 .map-shot {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 38%;
+  width: min(100%, 340px);
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  border-radius: 16px;
   display: block;
 }
 .phone-notch {
@@ -1173,7 +1153,7 @@ button {
 .hero-trust {
   position: relative;
   z-index: 4;
-  margin-top: -40px;
+  margin-top: 28px;
   padding-bottom: 24px;
 }
 
@@ -1919,16 +1899,15 @@ button {
 
 .map-card {
   position: relative;
-  height: 380px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
   border-radius: 24px;
-  overflow: hidden;
-  background: var(--map-land);
-  box-shadow: inset 0 0 0 1px var(--card-border);
-}
-@media (min-width: 900px) {
-  .map-card {
-    height: 460px;
-  }
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
 }
 .map-card > svg {
   position: absolute;
@@ -1996,15 +1975,13 @@ button {
   color: var(--amber);
 }
 .btn.map-cta {
-  position: absolute;
-  left: 50%;
-  bottom: 16px;
-  translate: -50% 0;
+  position: static;
+  translate: none;
   z-index: 3;
   box-shadow: var(--shadow);
 }
 .btn.map-cta:hover {
-  translate: -50% -1px;
+  translate: 0 -1px;
 }
 
 /* ------------------------------------------------------------------ FAQ */

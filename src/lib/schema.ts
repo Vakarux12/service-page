@@ -19,6 +19,8 @@ export function organization() {
     '@id': ORG_ID,
     name: SITE_NAME,
     alternateName: SITE_SHORT,
+    legalName: 'MB VERKO',
+    identifier: '308201862',
     url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
@@ -32,6 +34,8 @@ export function organization() {
     email: EMAIL.hello,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: 'Žalgirio g. 137-52',
+      postalCode: 'LT-08217',
       addressLocality: 'Vilnius',
       addressCountry: 'LT',
     },

@@ -17,7 +17,8 @@ Pagrindiniai faktai:
 - Verko komanda peržiūri kiekvieną darbą prieš jam pasirodant kitiems. Adresas ir įėjimo detalės saugomi užšifruoti ir rodomi tik priėmus pasiūlymą. Atvykimas patvirtinamas QR kodu.
 - Padėjėjai mato darbus žemėlapyje, gauna pranešimus apie naujus darbus netoliese ir siūlo savo kainą.
 - Verslui (namų administratoriams ir DNSB): ${SITE_URL}/verslui – smulkūs daugiabučių priežiūros darbai su QR atvykimo patvirtinimu ir nuotrauka po darbo.
-- Šiuo metu veikia tik Vilniuje. Veikia naršyklėje (${APP.web}) ir kaip „Android“ programėlė (${APP.play}).
+- Darbus skelbia pilnamečiai (18+); 14–17 m. paaugliai gali prisijungti tik per „Smart-ID“ su tėvų sutikimu.
+- Šiuo metu veikia tik Vilniuje. Veikia naršyklėje (${APP.web}, taip pat „iPhone“) ir kaip „Android“ programėlė (${APP.play}).
 - Paskelbti darbą: ${APP.post}. Padėjėjams: ${APP.helpers}.
 - Kontaktai: ${EMAIL.hello} (bendri klausimai), ${EMAIL.legal} (teisiniai klausimai).
 

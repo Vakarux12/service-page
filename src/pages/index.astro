@@ -48,7 +48,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Kas atlieka darbus?',
-    a: 'Netoliese gyvenantys žmonės, kurie nori papildomai uždirbti padėdami kaimynams. Verko gali naudotis tik pilnamečiai, nuo 18 metų. Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir darbų nuotraukas.',
+    a: 'Netoliese gyvenantys žmonės, kurie nori papildomai uždirbti padėdami kaimynams. Darbus skelbia pilnamečiai (nuo 18 m.), o padėti gali ir 14–17 m. paaugliai per „Smart-ID“ su tėvų sutikimu. Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir darbų nuotraukas.',
   },
   {
     q: 'Kaip atsiskaitoma?',
@@ -64,7 +64,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Kur veikia Verko?',
-    a: 'Kol kas tik Vilniuje. Verko veikia naršyklėje ir kaip „Android“ programėlė.',
+    a: 'Kol kas tik Vilniuje. Verko veikia naršyklėje (taip pat „iPhone“ telefonuose) ir kaip „Android“ programėlė.',
   },
   {
     q: 'Kaip Verko tinka namų administratoriams ir DNSB?',
@@ -96,8 +96,8 @@ for (let y = 0; y < QR_N; y++) {
 
 ---
 <Base
-  title="Valymas, kraustymas ir meistrai Vilniuje | Home by Verko"
-  description="Paskelbkite namų darbą nemokamai: valymas, lauko darbai, meistro darbai ar kraustymas Vilniuje. Kaimynai pasiūlo kainą, o mokate tiesiogiai."
+  title="Home by Verko – kaimynų pagalba namuose Vilniuje"
+  description="Verko – nemokama kaimynų pagalbos platforma Vilniuje: raskite padėjėją namams arba uždirbkite patys. Be komisinių, atsiskaitote tiesiogiai."
   path="/"
   crumbs={[{ name: 'Pradžia', path: '/' }]}
   faq={FAQ}
@@ -188,7 +188,7 @@ for (let y = 0; y < QR_N; y++) {
       <ul class="trust" aria-label="Svarbiausia" data-only="need earn">
         <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Nemokama</li>
         <li style="--k:1"><Icon name="check" size={16} weight="bold" /> Mokate tiesiogiai</li>
-        <li style="--k:2"><Icon name="check" size={16} weight="bold" /> Tik nuo 18 metų</li>
+        <li style="--k:2"><Icon name="check" size={16} weight="bold" /> Iki 18 m. tik su tėvų sutikimu</li>
       </ul>
       <ul class="trust" aria-label="Svarbiausia verslui" data-only="business">
         <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Pilotas be mėnesinio mokesčio</li>

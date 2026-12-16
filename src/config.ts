@@ -86,7 +86,7 @@ export const FOUNDERS = [
  * Date the content was last changed, used for <lastmod> in the sitemap.
  * Bump it when you edit a page (or set `updated` on a service in services.ts).
  */
-export const CONTENT_UPDATED = '2026-12-03';
+export const CONTENT_UPDATED = '2026-12-16';
 
 /** "Atnaujinta: …" line on /kainos. */
 export const PRICES_UPDATED = '[MĖNUO METAI, pvz. 2026 m. gruodis]';

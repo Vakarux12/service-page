@@ -47,7 +47,7 @@ export const FOUNDING_DATE = '2026-04';
  * as plain (non-link) chips until a real URL is filled in.
  */
 export const SOCIAL = {
-  instagram: '[INSTAGRAM_URL]',
+  instagram: 'https://www.instagram.com/homebyverko',
   tiktok: '[TIKTOK_URL]',
   facebook: '[FACEBOOK_URL]',
   linkedin: '[LINKEDIN_URL]',

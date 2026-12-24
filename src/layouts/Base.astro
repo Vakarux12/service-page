@@ -12,7 +12,7 @@ import type { ComponentProps } from 'astro/types';
 import Seo from '../components/Seo.astro';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
-import { APP, IOS_URL, LEGAL, EMAIL, DISCLAIMER } from '../config';
+import { APP, IOS_URL, LEGAL, EMAIL, DISCLAIMER, SOCIAL } from '../config';
 import { SERVICES, appServiceUrl } from '../content/services';
 
 type Props = ComponentProps<typeof Seo>;
@@ -98,6 +98,7 @@ const MENU = [
               <li><a href="/apie-mus">Apie mus</a></li>
               <li><a href={APP.support}>Pagalba</a></li>
               <li><a href={APP.web}>Atidaryti programėlę</a></li>
+              <li><a href={SOCIAL.instagram} rel="me">Instagram</a></li>
             </ul>
           </div>
           <div>

@@ -1,0 +1,11 @@
+---
+/**
+ * Wording and icon of an install button, by phone. Base.astro sets data-os on <html>;
+ * global.css shows the matching part. iPhone says "open" until the App Store page exists.
+ */
+import Icon from './Icon.astro';
+import { APP } from '../config';
+---
+<span class="os os-any"><Icon name="device-mobile" size={22} weight="fill" /> Atidaryti programėlę</span>
+<span class="os os-android"><Icon name="google-play-logo" size={22} weight="fill" /> Atsisiųsti iš „Google Play“</span>
+<span class="os os-ios"><Icon name={APP.appStore ? 'apple-logo' : 'device-mobile'} size={22} weight="fill" /> {APP.appStore ? 'Atsisiųsti iš „App Store“' : 'Atidaryti programėlę'}</span>

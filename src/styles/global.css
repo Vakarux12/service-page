@@ -647,6 +647,96 @@ button {
   transform: rotate(-90deg);
 }
 
+/* Install wording by phone (InstallLabel.astro) */
+.os {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+:root:not([data-os]) .os-any,
+[data-os='android'] .os-android,
+[data-os='ios'] .os-ios {
+  display: inline-flex;
+}
+[data-os='android'] :is(.for-ios, .for-pc),
+[data-os='ios'] :is(.for-android, .for-pc) {
+  display: none;
+}
+
+/* One fixed button on phones */
+.app-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 9;
+  padding: 24px 16px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--bg) 35%, transparent);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 100%;
+  transition:
+    translate 0.5s var(--ease-out),
+    opacity 0.3s var(--ease-out),
+    visibility 0.5s;
+}
+.app-bar.on {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+}
+.app-bar .btn {
+  --h: 60px;
+  width: 100%;
+  font-size: 17px;
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+}
+@media (max-width: 719px) {
+  .nav-end > .btn {
+    display: none;
+  }
+}
+@media (min-width: 720px) {
+  .app-bar {
+    display: none;
+  }
+}
+
+/* Computer to phone */
+.qr-card {
+  display: none;
+}
+@media (min-width: 760px) {
+  :root:not([data-os]) .qr-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 25rem;
+    padding: 14px 24px 14px 14px;
+    border-radius: 26px;
+    background: var(--card);
+    box-shadow:
+      inset 0 0 0 1px var(--card-border),
+      var(--lift);
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--t-secondary);
+  }
+}
+.qr-card img {
+  flex: none;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+}
+.qr-card b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 18px;
+  color: var(--t-primary);
+}
+
 /* Mobile menu panel */
 .menu {
   pointer-events: auto;

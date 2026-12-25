@@ -12,6 +12,9 @@
  */
 import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
+import jobClean from '../assets/jobs/buto_valymas.jpg';
+import jobMove from '../assets/jobs/pagalba_kraustantis.jpg';
+import jobFix from '../assets/jobs/pakabinimas_montavimas.jpg';
 import SafetyBento from '../components/SafetyBento.astro';
 import AppSearch from '../components/AppSearch.astro';
 import Icon from '../components/Icon.astro';
@@ -43,6 +46,12 @@ const EXAMPLES = [
   { text: 'Sugrėbti lapus kieme', tone: 'tone-lime', icon: 'leaf' },
   { text: 'Išvežti seną šaldytuvą', tone: 'tone-blue', icon: 'package' },
   { text: 'Generalinis buto valymas', tone: 'tone-green', icon: 'sparkle' },
+];
+
+const HERO_JOBS = [
+  { word: 'Valymas,', img: jobClean },
+  { word: 'kraustymas', img: jobMove },
+  { word: 'ir meistrai', img: jobFix },
 ];
 
 const SAFE_FACTS = [
@@ -122,7 +131,12 @@ const FAQ: Faq[] = [
         </p>
 
         <h1 class="h-display rise" style="--i:2">
-          <span data-only="need">Valymas, kraustymas ir meistrai Vilniuje</span>
+          <span class="h-photos" data-only="need">
+            {HERO_JOBS.map(({ word, img }, k) => (
+              <><span class="hp">{word} <Image src={img} alt="" width={200} height={240} loading="eager" style={`--k:${k}`} /></span>{' '}</>
+            ))}
+            <span class="hp"><mark>iš kaimynystės</mark></span> Vilniuje
+          </span>
           <span data-only="earn">Darbai visame Vilniuje</span>
           <span data-only="business">Smulkūs namo darbai – be ilgo derinimo</span>
         </h1>

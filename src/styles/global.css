@@ -1834,10 +1834,6 @@ button {
   font-weight: 600;
   color: var(--t-primary);
 }
-.pill-shield {
-  display: inline-flex;
-  color: var(--moss);
-}
 /* two safety notes beside the hero phone, only where there is room */
 .float.float-safe {
   display: none;

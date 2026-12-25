@@ -212,6 +212,14 @@
     animation: swap-in 0.6s var(--expo) backwards;
   }
 
+  /* photos open one after another, then the gradient is drawn behind the words */
+  .h-photos img {
+    animation: photo-open 0.9s var(--expo) calc(0.45s + var(--k) * 0.16s) backwards;
+  }
+  .h-photos mark {
+    animation: mark-draw 0.8s var(--ease-out) 1.05s backwards;
+  }
+
   .hero-blob {
     position: absolute;
     z-index: 0;
@@ -473,6 +481,24 @@
 @keyframes drift {
   to {
     transform: translate(60px, 40px) scale(1.15);
+  }
+}
+@keyframes photo-open {
+  from {
+    opacity: 0;
+    clip-path: inset(0 50% round 0.42em);
+    transform: scale(0.9);
+  }
+}
+@keyframes mark-draw {
+  from {
+    color: var(--t-primary);
+    background-size: 0 100%;
+    background-repeat: no-repeat;
+  }
+  to {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
   }
 }
 @keyframes shield-in {

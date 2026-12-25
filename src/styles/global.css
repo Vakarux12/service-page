@@ -735,6 +735,47 @@ button {
 .hero h1 {
   max-width: 13em;
 }
+/* Main title: photos of the jobs sit inside the sentence */
+.hero h1:has(.h-photos:not([hidden])) {
+  max-width: none;
+}
+.h-photos {
+  display: block;
+  max-width: 12.6em;
+  margin-inline: auto;
+  font-size: clamp(2.3rem, 6.6vw, 3.6rem);
+  line-height: 1.2;
+}
+@media (min-width: 1040px) {
+  /* two lines, wider than the column of text below it */
+  .h-photos {
+    width: 980px;
+    max-width: none;
+    margin-inline: -138px;
+    font-size: 3.5rem;
+    line-height: 1.24;
+  }
+}
+.h-photos .hp {
+  white-space: nowrap;
+}
+.h-photos img {
+  display: inline-block;
+  width: 1.45em;
+  height: 0.84em;
+  margin: 0 0.04em;
+  border-radius: 0.42em;
+  object-fit: cover;
+  object-position: 50% 28%;
+  vertical-align: -0.08em;
+  box-shadow: 0 0 0 3px var(--card), var(--lift);
+}
+.h-photos mark {
+  padding: 0 0.22em 0.05em;
+  border-radius: 0.34em;
+  background: var(--grad);
+  color: #0f120e;
+}
 .hero .lead {
   max-width: 30em;
 }

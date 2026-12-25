@@ -19,6 +19,7 @@ import qrApp from '../assets/qr-app.svg';
 import SafetyBento from '../components/SafetyBento.astro';
 import AppSearch from '../components/AppSearch.astro';
 import Icon from '../components/Icon.astro';
+import StoreLogo from '../components/StoreLogo.astro';
 import Iphone from '../components/Iphone.astro';
 import VersluiPitch from '../components/VersluiPitch.astro';
 import { APP, IOS_URL, OPEN_APP } from '../config';
@@ -382,13 +383,13 @@ const FAQ: Faq[] = [
       <ul class="stores" role="list">
         <li class="for-android" style="--k:0">
           <a class="store" href={APP.play}>
-            <Icon name="google-play-logo" size={26} weight="fill" />
+            <StoreLogo store="play" />
             <span><small>Atsisiųsti iš</small>Google Play</span>
           </a>
         </li>
         <li class="for-ios" style="--k:1">
           <a class="store" href={IOS_URL}>
-            <Icon name="apple-logo" size={26} weight="fill" />
+            {APP.appStore ? <StoreLogo store="apple" /> : <Icon name="apple-logo" size={26} weight="fill" />}
             {APP.appStore
               ? <span><small>Atsisiųsti iš</small>App Store</span>
               : <span><small>„iPhone“</small>Naršyklėje</span>}

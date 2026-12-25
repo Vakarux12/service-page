@@ -257,7 +257,7 @@ const FAQ: Faq[] = [
       </ol>
 
       <div class="center-cta reveal">
-        <a class="btn btn-primary" {...OPEN_APP}>Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" /></a>
+        <a class="btn btn-primary pc-only" {...OPEN_APP}>Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" /></a>
       </div>
     </div>
   </section>
@@ -410,7 +410,7 @@ const FAQ: Faq[] = [
   </section>
 
   <!-- phones: one button under the thumb between the search bar and the download section -->
-  <div class="app-bar"><a class="btn btn-primary" {...OPEN_APP}><InstallLabel /></a></div>
+  <div class="app-bar"><a class="glass" {...OPEN_APP}><InstallLabel /><Icon name="arrow-right" size={20} weight="bold" class="glass-go" /></a></div>
 </Base>
 
 <script>
@@ -423,6 +423,16 @@ const FAQ: Faq[] = [
       bar.classList.toggle('on', from.getBoundingClientRect().bottom < 0 && until.getBoundingClientRect().top > innerHeight));
     io.observe(from);
     io.observe(until);
+    // over the dark section the glass turns dark too
+    const dark = document.querySelector('#padejejams');
+    if (dark) new IntersectionObserver(([e]) => bar.classList.toggle('dim', e.isIntersecting), { rootMargin: '-92% 0px -7% 0px' }).observe(dark);
+    // light gathers under the finger
+    bar.addEventListener('pointerdown', (e) => {
+      const g = bar.firstElementChild as HTMLElement;
+      const r = g.getBoundingClientRect();
+      g.style.setProperty('--x', `${(e as PointerEvent).clientX - r.left}px`);
+      g.style.setProperty('--y', `${(e as PointerEvent).clientY - r.top}px`);
+    });
   }
 
   // Main title: each job melts into the next. With reduced motion the first one stays.

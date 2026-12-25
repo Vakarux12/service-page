@@ -48,13 +48,13 @@ const jobPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/jobs/*
 
 // Main title: "<job> iš kaimynystės", one job after another. Short names, so each fits a phone's width.
 const HERO_JOBS = [
-  { word: 'Buto valymas', key: 'buto_valymas' },
-  { word: 'Langų valymas', key: 'langu_valymas' },
-  { word: 'Kraustymas', key: 'pagalba_kraustantis' },
-  { word: 'Baldų surinkimas', key: 'baldu_surinkimas' },
-  { word: 'Sniego valymas', key: 'sniego_valymas' },
-  { word: 'Smulkus remontas', key: 'smulkus_taisymai' },
-  { word: 'Daiktų nešimas', key: 'daiktu_nesimas' },
+  { word: 'Buto valymas', key: 'buto_valymas', y: '34%' },
+  { word: 'Langų valymas', key: 'langu_valymas', y: '58%' },
+  { word: 'Kraustymas', key: 'pagalba_kraustantis', y: '42%' },
+  { word: 'Baldų surinkimas', key: 'baldu_surinkimas', y: '52%' },
+  { word: 'Sniego valymas', key: 'sniego_valymas', y: '38%' },
+  { word: 'Smulkus remontas', key: 'smulkus_taisymai', y: '55%' },
+  { word: 'Daiktų nešimas', key: 'daiktu_nesimas', y: '40%' },
 ];
 
 const SAFE_FACTS = [
@@ -140,8 +140,8 @@ const FAQ: Faq[] = [
           <span class="sr-only">Valymas, kraustymas ir meistrai iš kaimynystės</span>
           <span class="h-photos" aria-hidden="true">
             <span class="h-words">
-              {HERO_JOBS.map(({ word, key }, k) => (
-                <span class:list={['hp', k === 0 && 'on']}>{word} <Image src={jobPhotos[`../assets/jobs/${key}.jpg`].default} alt="" width={200} height={240} loading="eager" /></span>
+              {HERO_JOBS.map(({ word, key, y }, k) => (
+                <span class:list={['hp', k === 0 && 'on']}>{word} <Image src={jobPhotos[`../assets/jobs/${key}.jpg`].default} alt="" width={200} height={240} loading="eager" style={`object-position:50% ${y}`} /></span>
               ))}
             </span>
             <mark>iš kaimynystės</mark>

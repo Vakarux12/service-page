@@ -763,9 +763,16 @@ button {
   margin: 0 0.04em;
   border-radius: 0.42em;
   object-fit: cover;
-  object-position: 50% 28%;
   vertical-align: -0.08em;
   box-shadow: 0 0 0 3px var(--card), var(--lift);
+}
+@media (min-width: 760px) {
+  .h-photos img {
+    width: 1.8em;
+    height: 1em;
+    border-radius: 0.5em;
+    vertical-align: -0.16em;
+  }
 }
 .h-photos mark {
   padding: 0 0.22em 0.05em;

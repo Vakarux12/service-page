@@ -341,14 +341,6 @@ button {
   box-shadow: inset 0 0 0 1.5px var(--t-meta);
 }
 
-/* the one button the page is about */
-.btn-lg {
-  --h: 68px;
-  gap: 12px;
-  padding: 0 38px;
-  font-size: 20px;
-}
-
 .btn-sm {
   --h: 44px;
   padding: 0 18px;

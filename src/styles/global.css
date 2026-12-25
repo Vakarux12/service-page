@@ -716,7 +716,15 @@ button {
     padding-top: 160px;
   }
 }
+/* the search panel opens over the phone below */
+.find-slot {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
 .hero-copy {
+  position: relative;
+  z-index: 5;
   display: grid;
   justify-items: center;
   gap: 20px;

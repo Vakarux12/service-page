@@ -10,6 +10,7 @@
  */
 import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
+import AppSearch from '../components/AppSearch.astro';
 import Icon from '../components/Icon.astro';
 import Iphone from '../components/Iphone.astro';
 import VersluiBoard from '../components/VersluiBoard.astro';
@@ -115,7 +116,9 @@ const FAQ: Faq[] = [
           <span data-only="business">Paskelbkite užduotis prižiūrimiems daugiabučiams vienoje vietoje. <strong>Netoliese gyvenantys padėjėjai</strong> atsiunčia kainą, o atvykimą patvirtina QR kodu.</span>
         </p>
 
-        <div class="cta-row rise" style="--i:4">
+        <div class="find-slot rise" style="--i:4" data-only="need"><AppSearch /></div>
+
+        <div class="cta-row rise" style="--i:5">
           <a class="btn btn-primary" {...OPEN_APP} data-only="need">
             Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" />
           </a>
@@ -131,7 +134,7 @@ const FAQ: Faq[] = [
         </div>
       </div>
 
-      <div class="stage stage-biz rise" style="--i:5">
+      <div class="stage stage-biz rise" style="--i:6">
         <Iphone>
             <Image
               src={phoneHome}

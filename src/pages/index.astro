@@ -15,7 +15,7 @@ import Iphone from '../components/Iphone.astro';
 import VersluiBoard from '../components/VersluiBoard.astro';
 import VersluiFloats from '../components/VersluiFloats.astro';
 import VersluiPitch from '../components/VersluiPitch.astro';
-import { APP, IOS_URL } from '../config';
+import { APP, IOS_URL, OPEN_APP } from '../config';
 import { Image } from 'astro:assets';
 import phoneHome from '../assets/screenshots/phone-home.jpg';
 import phoneOffers from '../assets/screenshots/phone-offers.jpg';
@@ -116,8 +116,8 @@ const FAQ: Faq[] = [
         </p>
 
         <div class="cta-row rise" style="--i:4">
-          <a class="btn btn-primary" href={APP.post} data-only="need">
-            Paskelbti darbą <Icon name="arrow-right" size={18} class="icon-go" />
+          <a class="btn btn-primary" {...OPEN_APP} data-only="need">
+            Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" />
           </a>
           <a class="btn btn-ghost" href="#padejejams" data-only="need">Noriu padėti kaimynams</a>
           <a class="btn btn-primary" href={APP.helpers} data-only="earn">
@@ -241,7 +241,7 @@ const FAQ: Faq[] = [
       </ol>
 
       <div class="center-cta reveal">
-        <a class="btn btn-primary" href={APP.post}>Paskelbti darbą <Icon name="arrow-right" size={18} class="icon-go" /></a>
+        <a class="btn btn-primary" {...OPEN_APP}>Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" /></a>
       </div>
     </div>
   </section>

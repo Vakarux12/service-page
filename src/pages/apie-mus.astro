@@ -10,7 +10,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import '../styles/about.css';
-import { APP, EMAIL, FOUNDERS, isPlaceholder } from '../config';
+import { OPEN_APP, EMAIL, FOUNDERS, isPlaceholder } from '../config';
 import { ORG_ID } from '../lib/schema';
 
 const TONES = ['tone-green', 'tone-blue'];
@@ -261,7 +261,7 @@ const people = FOUNDERS.map((f) => ({
       <p class="lead">Rašykite tiesiai mums. Teisiniais klausimais: <a class="inline-link" href={`mailto:${EMAIL.legal}`}>{EMAIL.legal}</a>.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href={`mailto:${EMAIL.hello}`}><Icon name="envelope-simple" size={18} /> {EMAIL.hello}</a>
-        <a class="btn btn-ghost" href={APP.post}>Paskelbti darbą</a>
+        <a class="btn btn-ghost" {...OPEN_APP}>Atidaryti programėlę</a>
       </div>
     </div>
   </section>

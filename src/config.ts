@@ -10,7 +10,7 @@ export const SITE_URL = 'https://verko.lt';
 export const SITE_NAME = 'Home by Verko';
 export const SITE_SHORT = 'Verko';
 
-/** The web app. Every "Paskelbti darbą" / "Atidaryti programėlę" link points here. */
+/** The web app and the stores. */
 export const APP = {
   web: 'https://home.verko.lt/',
   post: 'https://home.verko.lt/post',
@@ -26,6 +26,12 @@ export const APP = {
 
 /** iPhone links: the App Store once it exists, the web app until then. */
 export const IOS_URL = APP.appStore || APP.web;
+
+/**
+ * Attributes of an "Atidaryti programėlę" button: the web app on a computer,
+ * Google Play on Android, IOS_URL on iPhone and iPad (switched in Base.astro).
+ */
+export const OPEN_APP = { href: APP.web, 'data-install': true, 'data-android': APP.play, 'data-ios': IOS_URL } as const;
 
 export const LEGAL = {
   privacy: 'https://home.verko.lt/legal/privacy',

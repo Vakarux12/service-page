@@ -124,8 +124,8 @@ const MENU = [
     <script>
       import '../scripts/motion.ts';
 
-      // "Atsisiųsti" buttons: phones go straight to their store; desktop keeps
-      // the default (scroll to the download section). Without JS the anchor works.
+      // "Atsisiųsti" and "Atidaryti programėlę" buttons: phones go straight to their
+      // store; a computer keeps the plain href. Without JS the href works too.
       const ua = navigator.userAgent;
       const isAndroid = /Android/i.test(ua);
       // iPadOS reports itself as a Mac, so tell it apart by touch support.

@@ -348,14 +348,6 @@ button {
   padding: 0 38px;
   font-size: 20px;
 }
-.cta-row:has(.btn-lg) {
-  align-items: center;
-}
-@media (max-width: 520px) {
-  .btn-lg {
-    width: 100%;
-  }
-}
 
 .btn-sm {
   --h: 44px;
@@ -822,11 +814,11 @@ button {
   gap: 10px;
 }
 
-/* Two-way switch */
+/* Three-way switch */
 .switch {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, auto));
+  grid-template-columns: repeat(3, minmax(0, auto));
   gap: 2px;
   padding: 4px;
   border-radius: 999px;
@@ -865,7 +857,7 @@ button {
 .switch-pill {
   position: absolute;
   inset: 4px auto 4px 4px;
-  width: var(--pill-w, calc(50% - 4px));
+  width: var(--pill-w, calc(33.333% - 4px));
   border-radius: 999px;
   background: var(--ink);
   transform: translateX(var(--pill-x, 0px));
@@ -873,12 +865,16 @@ button {
     transform 0.5s var(--spring),
     width 0.5s var(--spring);
 }
-.hero[data-side='business'] .switch-pill {
+.hero[data-side='earn'] .switch-pill {
   transform: translateX(var(--pill-x, 100%));
+}
+.hero[data-side='business'] .switch-pill {
+  transform: translateX(var(--pill-x, 200%));
 }
 
 /* Side-specific copy: no JS shows the "need" side. */
 .hero[data-side='need'] [data-only]:not([data-only~='need']),
+.hero[data-side='earn'] [data-only]:not([data-only~='earn']),
 .hero[data-side='business'] [data-only]:not([data-only~='business']) {
   display: none;
 }
@@ -1044,6 +1040,12 @@ button {
     opacity 0.45s var(--ease-out),
     transform 0.6s var(--expo),
     visibility 0.45s;
+}
+.hero[data-side='need'] .screen-earn,
+.hero[data-side='earn'] .screen-need {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.985);
 }
 .screen-status {
   position: absolute;

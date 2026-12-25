@@ -1725,6 +1725,163 @@ button {
   flex: 1;
 }
 
+/* Safety section */
+.bento h4 {
+  margin: 0;
+}
+.shield {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+}
+.shield > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 26px;
+  background: var(--grad);
+  color: #0f120e;
+  box-shadow: 0 18px 36px -14px rgba(20, 130, 110, 0.55);
+}
+.shield > i {
+  position: absolute;
+  inset: 4px;
+  border-radius: 26px;
+  border: 2px solid #7be3a8;
+  opacity: 0;
+}
+.phase {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 4px;
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--t-primary);
+}
+.phase:first-child {
+  margin-top: 0;
+}
+.phase > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--green-bg);
+  color: var(--green-ink);
+}
+@media (min-width: 760px) {
+  .phase {
+    grid-column: 1 / -1;
+  }
+  .bento .help-card {
+    align-items: stretch;
+  }
+  .help-card .bento-copy {
+    align-content: center;
+  }
+  .help-card .phone-dock {
+    margin: -26px -26px -26px 0;
+  }
+}
+.help-list {
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.help-list li {
+  display: flex;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--t-secondary);
+}
+.help-list .icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--moss);
+}
+.help-list b {
+  font-weight: 600;
+  color: var(--t-primary);
+}
+.help-112 {
+  font-size: 14px;
+  color: var(--t-secondary);
+}
+.help-112 a {
+  font-weight: 650;
+  color: var(--t-primary);
+}
+.safe-facts {
+  display: grid;
+  gap: 20px 28px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 620px) {
+  .safe-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1040px) {
+  .safe-facts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.safe-facts li {
+  display: flex;
+  gap: 12px;
+}
+.safe-facts .chip-icon {
+  flex: none;
+}
+.safe-facts b {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t-primary);
+}
+.safe-facts p {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--t-secondary);
+}
+.pill-shield {
+  display: inline-flex;
+  color: var(--moss);
+}
+/* two safety notes beside the hero phone, only where there is room */
+.float.float-safe {
+  display: none;
+  width: auto;
+  padding: 12px 18px 12px 12px;
+}
+@media (min-width: 760px) {
+  .stage .float.float-safe {
+    display: block;
+  }
+  .stage .float-offer.float-safe {
+    top: 150px;
+    right: calc(50% + 128px);
+  }
+  .stage .float-booked.float-safe {
+    top: 330px;
+    left: calc(50% + 128px);
+  }
+  .hero:not([data-side='need']) .stage .float.float-safe {
+    display: none;
+  }
+}
+
 /* Address map */
 .addr-map {
   position: relative;

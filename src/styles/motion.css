@@ -368,6 +368,17 @@
     animation: ring 3s ease-in-out 1.6s infinite;
   }
 
+  /* the shield lands, then two soft rings leave it */
+  .js .section-head.in .shield > span {
+    animation: shield-in 0.9s var(--ease-out) backwards;
+  }
+  .js .section-head.in .shield > i {
+    animation: shield-ring 3.6s var(--ease-out) 0.7s infinite;
+  }
+  .js .section-head.in .shield > i:nth-child(2) {
+    animation-delay: 1.5s;
+  }
+
   .bento .in .profile-photos span {
     animation: pop-in 0.6s var(--spring) backwards;
     animation-delay: calc(0.35s + var(--k, 0) * 90ms);
@@ -462,6 +473,24 @@
 @keyframes drift {
   to {
     transform: translate(60px, 40px) scale(1.15);
+  }
+}
+@keyframes shield-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(16px) scale(0.86);
+  }
+}
+@keyframes shield-ring {
+  from {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  60%,
+  to {
+    opacity: 0;
+    transform: scale(1.7);
   }
 }
 @keyframes phone-in {

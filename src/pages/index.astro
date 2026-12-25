@@ -1,9 +1,11 @@
 ---
 /**
  * Home page. Section order follows a classic app landing page:
- * hero (with the two-way switch and a phone) → how it works → areas → trust bento
+ * hero (with the two-way switch and a phone) → how it works → safety → areas
  * → helpers band (dark) → FAQ → closing CTA.
  *
+ * Safety copy: only what the backend enforces today. Not claimed on purpose: verified identity
+ * (Smart-ID is switched off in the app), insurance, background checks, payment protection.
  * Copy rules: plain, factual. Trust claims only state what is true by design.
  * Phone, offers, chat, map, profile and arrival code are current app screenshots.
  * Address and review timeline blocks stay illustrated.
@@ -23,6 +25,7 @@ import phoneOffers from '../assets/screenshots/phone-offers.jpg';
 import phoneChat from '../assets/screenshots/phone-chat.jpg';
 import phoneMap from '../assets/screenshots/phone-map.jpg';
 import phoneCode from '../assets/screenshots/phone-code.jpg';
+import phoneReport from '../assets/screenshots/phone-report.jpg';
 import phoneProfile from '../assets/screenshots/phone-profile.jpg';
 import { SERVICES, CATEGORIES, appServiceUrl, type Category, type Faq } from '../content/services';
 import { mobileApp } from '../lib/schema';
@@ -45,6 +48,13 @@ const EXAMPLES = [
   { text: 'Generalinis buto valymas', tone: 'tone-green', icon: 'sparkle' },
 ];
 
+const SAFE_FACTS = [
+  { icon: 'device-mobile', tone: 'tone-green', title: 'Patvirtintas telefonas', text: 'Ženkliukas prie vardo rodo, kad numeris patvirtintas.' },
+  { icon: 'star', tone: 'tone-amber', title: 'Tikri atsiliepimai', text: 'Įvertinti galima tik po atlikto darbo.' },
+  { icon: 'identification-card', tone: 'tone-blue', title: 'Tik nuo 18 metų', text: 'Registruotis gali tik pilnamečiai.' },
+  { icon: 'key', tone: 'tone-lime', title: 'Užšifruotas durų kodas', text: 'Išsaugotas adresas ir laiptinės kodas saugomi užšifruoti.' },
+];
+
 const FAQ: Faq[] = [
   {
     q: 'Ar Verko nemokamas?',
@@ -52,7 +62,15 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Kas atlieka darbus?',
-    a: 'Netoliese gyvenantys žmonės, kurie nori papildomai uždirbti padėdami kaimynams. Darbus skelbia pilnamečiai (nuo 18 m.), o padėti gali ir 14–17 m. paaugliai per „Smart-ID“ su tėvų sutikimu. Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir darbų nuotraukas.',
+    a: 'Netoliese gyvenantys žmonės, kurie nori papildomai uždirbti padėdami kaimynams. Registruotis gali tik pilnamečiai (nuo 18 m.). Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir darbų nuotraukas.',
+  },
+  {
+    q: 'Kaip Verko rūpinasi saugumu?',
+    a: 'Kiekvieną darbą prieš jam pasirodant kitiems peržiūri žmogus. Tikslų adresą mato tik jūsų pasirinktas padėjėjas, o jo atvykimą patvirtinate QR kodu. Atsiliepimą galima palikti tik po atlikto darbo, o apie netinkamą elgesį galite pranešti ir žmogų užblokuoti.',
+  },
+  {
+    q: 'Ką verta patikrinti prieš priimant pasiūlymą?',
+    a: 'Verko yra skelbimų lenta, ne darbdavys, todėl padėjėją renkatės patys. Peržiūrėkite profilį, atsiliepimus ir ženkliuką prie vardo, kuris reiškia patvirtintą telefono numerį. Neaiškumus aptarkite pokalbyje, kol dar nepriėmėte pasiūlymo.',
   },
   {
     q: 'Kaip atsiskaitoma?',
@@ -78,7 +96,7 @@ const FAQ: Faq[] = [
 ---
 <Base
   title="Home by Verko – kaimynų pagalba namuose Vilniuje"
-  description="Verko – nemokama kaimynų pagalbos platforma Vilniuje: raskite padėjėją namams arba uždirbkite patys. Be komisinių, atsiskaitote tiesiogiai."
+  description="Verko – nemokama kaimynų pagalbos platforma Vilniuje: raskite padėjėją namams. Darbus peržiūri žmogus, adresas paslėptas, atvykimas su QR kodu."
   path="/"
   crumbs={[{ name: 'Pradžia', path: '/' }]}
   faq={FAQ}
@@ -99,8 +117,10 @@ const FAQ: Faq[] = [
         </div>
 
         <p class="pill-eyebrow rise" style="--i:1">
-          <i aria-hidden="true"></i>
-          <span data-only="need earn">Kaimynų skelbimų lenta Vilniuje</span>
+          <span class="pill-shield" data-only="need" aria-hidden="true"><Icon name="shield-check" size={17} weight="fill" /></span>
+          <i data-only="earn business" aria-hidden="true"></i>
+          <span data-only="need">Saugumas kiekviename žingsnyje</span>
+          <span data-only="earn">Kaimynų skelbimų lenta Vilniuje</span>
           <span data-only="business">Namų administratoriams ir bendrijoms Vilniuje</span>
         </p>
 
@@ -111,7 +131,7 @@ const FAQ: Faq[] = [
         </h1>
 
         <p class="lead rise" style="--i:3">
-          <span data-only="need">Pasirinkite, ko reikia. <strong>Kaimynai atsiųs savo kainas.</strong></span>
+          <span data-only="need">Kaimynai atsiunčia savo kainas, o <strong>tikslų adresą mato tik jūsų pasirinktas padėjėjas.</strong></span>
           <span data-only="earn">Darbus matote žemėlapyje ir <strong>siūlote savo kainą.</strong></span>
           <span data-only="business">Paskelbkite užduotis prižiūrimiems daugiabučiams vienoje vietoje. <strong>Netoliese gyvenantys padėjėjai</strong> atsiunčia kainą, o atvykimą patvirtina QR kodu.</span>
         </p>
@@ -160,14 +180,26 @@ const FAQ: Faq[] = [
             <VersluiBoard onlyBusiness />
         </Iphone>
         <VersluiFloats onlyBusiness />
+        <div class="float float-offer float-safe tone-green" data-only="need" aria-hidden="true">
+          <div class="person">
+            <span class="avatar"><Icon name="lock-simple" size={18} weight="fill" /></span>
+            <div><b>Adresas paslėptas</b><small>Kaimynai mato tik rajoną</small></div>
+          </div>
+        </div>
+        <div class="float float-booked float-safe tone-green" data-only="need" aria-hidden="true">
+          <div class="person">
+            <span class="avatar"><Icon name="qr-code" size={18} weight="fill" /></span>
+            <div><b>Atvykimas patvirtintas</b><small>Mantas · 10:02</small></div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="wrap hero-trust">
       <ul class="trust" aria-label="Svarbiausia" data-only="need earn">
-        <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Nemokama</li>
-        <li style="--k:1"><Icon name="check" size={16} weight="bold" /> Mokate tiesiogiai</li>
-        <li style="--k:2"><Icon name="check" size={16} weight="bold" /> Iki 18 m. tik su tėvų sutikimu</li>
+        <li style="--k:0"><Icon name="user-check" size={16} weight="bold" /> Darbus peržiūri žmogus</li>
+        <li style="--k:1"><Icon name="lock-simple" size={16} weight="bold" /> Adresas paslėptas</li>
+        <li style="--k:2"><Icon name="qr-code" size={16} weight="bold" /> Atvykimas su QR kodu</li>
       </ul>
       <ul class="trust" aria-label="Svarbiausia verslui" data-only="business">
         <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Pilotas be mėnesinio mokesčio</li>
@@ -249,6 +281,112 @@ const FAQ: Faq[] = [
     </div>
   </section>
 
+  <!-- ============================================================ SAFETY -->
+  <section class="section" id="saugumas" aria-labelledby="saugumas-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="shield" aria-hidden="true"><i></i><i></i><span><Icon name="shield-check" size={38} weight="fill" /></span></div>
+        <h2 class="h-section" id="saugumas-h">Saugumas kiekviename žingsnyje</h2>
+        <p class="lead">Nuo skelbimo iki atsiliepimo žinote, kas ateina, kada ir ką daryti, jei kas nors ne taip.</p>
+      </div>
+
+      <div class="bento">
+        <h3 class="phase reveal"><span><Icon name="eye" size={18} weight="fill" /></span>Prieš darbą</h3>
+        <article class="card wide reveal">
+          <div class="bento-copy">
+            <h4 class="h-card">Adresas paslėptas, kol nepriimate pasiūlymo</h4>
+            <p class="sub">Skelbime matomas tik rajonas. Tikslus adresas ir įėjimo detalės saugomi užšifruoti ir parodomi tik tam, kurio pasiūlymą priimate.</p>
+          </div>
+          <div class="bento-visual" aria-hidden="true" style="padding:0;background:none">
+            <div class="addr-map">
+              <svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice">
+                <path d="M-20 60 C 80 20, 160 140, 260 110 S 420 30, 520 70" stroke="var(--map-water)" stroke-width="30" fill="none" stroke-linecap="round" />
+                <ellipse cx="400" cy="190" rx="90" ry="50" fill="var(--map-park)" />
+                <path d="M0 160 H480 M120 0 V240 M330 0 L300 240 M0 210 L480 140" stroke="var(--map-street)" stroke-width="7" fill="none" />
+              </svg>
+              <div class="addr-zone"><b>Žirmūnai</b></div>
+              <div class="addr-lock">
+                <Icon name="lock-simple" size={18} />
+                <span><b>Tikslus adresas paslėptas.</b> Jis atsiras priėmus pasiūlymą.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="bento-copy">
+            <h4 class="h-card">Kiekvieną darbą peržiūri žmogus</h4>
+            <p class="sub">Prieš darbui pasirodant kitiems, jį peržiūri Verko komanda.</p>
+          </div>
+          <div class="bento-visual" aria-hidden="true">
+            <ol class="timeline" role="list">
+              <li style="--k:0"><Icon name="check-circle" size={18} weight="fill" /> Paskelbta <time class="num">09:12</time></li>
+              <li style="--k:1"><Icon name="check-circle" size={18} weight="fill" /> Peržiūrėta <time class="num">09:20</time></li>
+              <li class="live" style="--k:2"><Icon name="bell" size={18} weight="fill" /> Matoma kaimynams <time class="num">dabar</time></li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="bento-copy">
+            <h4 class="h-card">Matote, kas atvyks</h4>
+            <p class="sub">Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir atliktų darbų nuotraukas.</p>
+          </div>
+          <div class="phone-dock">
+            <AppPhone src={phoneProfile} alt="Padėjėjo Manto profilis: nuotrauka, įvertinimas 4,9, 38 atsiliepimai ir 52 atlikti darbai" />
+          </div>
+        </article>
+
+        <h3 class="phase reveal"><span><Icon name="house" size={18} weight="fill" /></span>Darbo dieną</h3>
+        <article class="card reveal">
+          <div class="bento-copy">
+            <h4 class="h-card">Atvykimas patvirtinamas QR kodu</h4>
+            <p class="sub">Atvykęs padėjėjas savo telefone parodo kodą, o jūs jį nuskenuojate. Kodas keičiasi kas 30 sekundžių, todėl senas netiks.</p>
+          </div>
+          <div class="phone-dock">
+            <AppPhone src={phoneCode} alt="Padėjėjo telefonas: „Parodykite šį kodą“, atvykimo QR kodas ir skaičiai 482 913" />
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="bento-copy">
+            <h4 class="h-card">Viskas aptariama pokalbyje</h4>
+            <p class="sub">Žinutės saugomos užšifruotos, o jūsų telefono numerį mato tik pasirinktas padėjėjas.</p>
+          </div>
+          <div class="phone-dock">
+            <AppPhone src={phoneChat} alt="Pokalbis su Mantu apie generalinį buto valymą: žinutės apie skelbimą, atvykimo laiką ir priemones" />
+          </div>
+        </article>
+
+        <h3 class="phase reveal"><span><Icon name="flag" size={18} weight="fill" /></span>Jei kas nors ne taip</h3>
+        <article class="card wide help-card reveal">
+          <div class="bento-copy">
+            <h4 class="h-card">Pranešti ar užblokuoti galite tiesiai iš profilio</h4>
+            <p class="sub">Pranešimai konfidencialūs, juos gauna Verko komanda.</p>
+            <ul class="help-list" role="list">
+              <li><Icon name="flag" size={18} weight="fill" /> <span><b>Praneškite apie žmogų ar skelbimą.</b> Pažeidėjų paskyras galime sustabdyti.</span></li>
+              <li><Icon name="prohibit" size={18} weight="bold" /> <span><b>Užblokuokite.</b> Nebegalėsite vienas kitam rašyti.</span></li>
+              <li><Icon name="camera" size={18} weight="fill" /> <span><b>Darbas atliktas ne taip?</b> Aprašykite problemą ir pridėkite nuotraukų, peržiūrės Verko žmogus.</span></li>
+            </ul>
+            <p class="help-112">Gresia pavojus? Pirmiausia skambinkite <a href="tel:112">112</a>.</p>
+          </div>
+          <div class="phone-dock">
+            <AppPhone src={phoneReport} alt="Padėjėjo profilio meniu su mygtukais „Pranešti apie žmogų“ ir „Blokuoti“" />
+          </div>
+        </article>
+      </div>
+
+      <ul class="safe-facts" role="list">
+        {SAFE_FACTS.map((f) => (
+          <li class:list={['reveal', f.tone]}>
+            <span class="chip-icon"><Icon name={f.icon} weight="fill" /></span>
+            <div><b>{f.title}</b><p>{f.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- ============================================================ AREAS -->
   <section class="section" id="sritys" aria-labelledby="sritys-h" style="padding-top:0">
     <div class="wrap">
@@ -298,84 +436,6 @@ const FAQ: Faq[] = [
             </ul>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ TRUST BENTO -->
-  <section class="section" id="funkcijos" aria-labelledby="funkcijos-h" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="badge-tile tone-blue" aria-hidden="true"><span><Icon name="shield-check" size={24} /></span></div>
-        <h2 class="h-section" id="funkcijos-h">Sukurta taip, kad būtų ramu</h2>
-        <p class="lead">Jūsų adresas, pinigai ir laikas lieka jūsų rankose.</p>
-      </div>
-
-      <div class="bento">
-        <article class="card wide reveal">
-          <div class="bento-copy">
-            <h3 class="h-card">Adresas paslėptas, kol nepriimate pasiūlymo</h3>
-            <p class="sub">Skelbime matomas tik rajonas. Tikslus adresas ir įėjimo detalės saugomi užšifruoti ir parodomi tik tam, kurio pasiūlymą priimate.</p>
-          </div>
-          <div class="bento-visual" aria-hidden="true" style="padding:0;background:none">
-            <div class="addr-map">
-              <svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice">
-                <path d="M-20 60 C 80 20, 160 140, 260 110 S 420 30, 520 70" stroke="var(--map-water)" stroke-width="30" fill="none" stroke-linecap="round" />
-                <ellipse cx="400" cy="190" rx="90" ry="50" fill="var(--map-park)" />
-                <path d="M0 160 H480 M120 0 V240 M330 0 L300 240 M0 210 L480 140" stroke="var(--map-street)" stroke-width="7" fill="none" />
-              </svg>
-              <div class="addr-zone"><b>Žirmūnai</b></div>
-              <div class="addr-lock">
-                <Icon name="lock-simple" size={18} />
-                <span><b>Tikslus adresas paslėptas.</b> Jis atsiras priėmus pasiūlymą.</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h3 class="h-card">Kiekvieną darbą peržiūri žmogus</h3>
-            <p class="sub">Prieš darbui pasirodant kitiems, jį peržiūri Verko komanda.</p>
-          </div>
-          <div class="bento-visual" aria-hidden="true">
-            <ol class="timeline" role="list">
-              <li style="--k:0"><Icon name="check-circle" size={18} weight="fill" /> Paskelbta <time class="num">09:12</time></li>
-              <li style="--k:1"><Icon name="check-circle" size={18} weight="fill" /> Peržiūrėta <time class="num">09:20</time></li>
-              <li class="live" style="--k:2"><Icon name="bell" size={18} weight="fill" /> Matoma kaimynams <time class="num">dabar</time></li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h3 class="h-card">Atvykimas patvirtinamas QR kodu</h3>
-            <p class="sub">Atvykęs padėjėjas savo telefone parodo kodą, o jūs jį nuskenuojate. Taip abu žinote, kad jis jau vietoje.</p>
-          </div>
-          <div class="phone-dock">
-            <AppPhone src={phoneCode} alt="Padėjėjo telefonas: „Parodykite šį kodą“, atvykimo QR kodas ir skaičiai 482 913" />
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h3 class="h-card">Matote, kas atvyks</h3>
-            <p class="sub">Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir atliktų darbų nuotraukas.</p>
-          </div>
-          <div class="phone-dock">
-            <AppPhone src={phoneProfile} alt="Padėjėjo Manto profilis: nuotrauka, įvertinimas 4,9, 38 atsiliepimai ir 52 atlikti darbai" />
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h3 class="h-card">Viskas aptariama pokalbyje</h3>
-            <p class="sub">Klausimus, nuotraukas ir atvykimo laiką derinate pokalbyje programėlėje.</p>
-          </div>
-          <div class="phone-dock">
-            <AppPhone src={phoneChat} alt="Pokalbis su Mantu apie generalinį buto valymą: žinutės apie skelbimą, atvykimo laiką ir priemones" />
-          </div>
-        </article>
       </div>
     </div>
   </section>

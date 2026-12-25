@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
 /** The whole main menu: keep it this short. */
 const MENU = [
   { label: 'Kaip tai veikia', href: anchor('kaip') },
-  { label: 'Funkcijos', href: anchor('funkcijos') },
+  { label: 'Saugumas', href: anchor('saugumas') },
   { label: 'Verslui', href: props.path === '/verslui' ? '/verslui' : anchor('verslui'), page: props.path === '/verslui' },
   { label: 'Apie mus', href: '/apie-mus', page: true },
 ];
@@ -81,7 +81,7 @@ const MENU = [
         <div class="footer-grid">
           <div class="footer-brand">
             <Logo size={24} />
-            <p>Kaimynų skelbimų lenta pagalbai namuose Vilniuje. Nemokama, atsiskaitote tiesiogiai. Iki 18 m. tik per „Smart-ID“ ir su tėvų sutikimu.</p>
+            <p>Kaimynų skelbimų lenta pagalbai namuose Vilniuje. Nemokama, atsiskaitote tiesiogiai. Registruotis gali tik pilnamečiai.</p>
           </div>
           <div>
             <h2>Paslaugos</h2>

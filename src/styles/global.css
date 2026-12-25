@@ -663,6 +663,36 @@ button {
   display: none;
 }
 
+.btn .os b {
+  font-weight: inherit;
+}
+/* the stores' own colours, in a round badge */
+.brand {
+  --b: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--b);
+  height: var(--b);
+  border-radius: 50%;
+}
+.brand-play {
+  background: #fff;
+}
+.brand-play svg {
+  width: 52%;
+  height: 52%;
+  margin-left: 6%;
+}
+.brand-apple {
+  background: linear-gradient(180deg, #1ac8fc, #1d72f2);
+  color: #fff;
+}
+.brand-apple .icon {
+  width: 64%;
+  height: 64%;
+}
+
 /*
  * One fixed button on phones, in glass. It rises as a drop, opens into a pill, then the words
  * come into focus; leaving runs the same way back, quicker.
@@ -766,18 +796,11 @@ button {
   min-width: 0;
   gap: 0;
 }
-.glass .os .icon {
-  flex: none;
-  box-sizing: border-box;
-  width: 50px;
-  height: 50px;
-  padding: 13px;
-  border-radius: 50%;
-  background: var(--grad);
-  color: #0f120e;
+.glass .brand {
+  --b: 50px;
   box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.7),
-    0 4px 10px -4px rgba(20, 130, 110, 0.6);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    0 4px 10px -4px rgba(16, 40, 60, 0.5);
 }
 .glass b {
   flex: 1;

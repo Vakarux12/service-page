@@ -1,7 +1,7 @@
 ---
 /**
  * Home page. Section order follows a classic app landing page:
- * hero (with the two-way switch and a phone) → how it works → safety → areas
+ * hero (with the need / business switch and a phone) → how it works → safety → areas
  * → helpers band (dark) → FAQ → closing CTA.
  *
  * Safety copy: only what the backend enforces today. Not claimed on purpose: verified identity
@@ -118,15 +118,13 @@ const FAQ: Faq[] = [
         <div class="switch rise" role="group" aria-label="Ką norite daryti?" style="--i:0">
           <span class="switch-pill" aria-hidden="true"></span>
           <button type="button" data-set="need" aria-pressed="true">Pagalba namams</button>
-          <button type="button" data-set="earn" aria-pressed="false">Noriu uždirbti</button>
           <button type="button" data-set="business" aria-pressed="false">Verslui</button>
         </div>
 
         <p class="pill-eyebrow rise" style="--i:1">
           <span class="pill-shield" data-only="need" aria-hidden="true"><Icon name="shield-check" size={17} weight="fill" /></span>
-          <i data-only="earn business" aria-hidden="true"></i>
+          <i data-only="business" aria-hidden="true"></i>
           <span data-only="need">Saugumas kiekviename žingsnyje</span>
-          <span data-only="earn">Kaimynų skelbimų lenta Vilniuje</span>
           <span data-only="business">Namų administratoriams ir bendrijoms Vilniuje</span>
         </p>
 
@@ -137,26 +135,20 @@ const FAQ: Faq[] = [
             ))}
             <span class="hp"><mark>iš kaimynystės</mark></span> Vilniuje
           </span>
-          <span data-only="earn">Darbai visame Vilniuje</span>
           <span data-only="business">Smulkūs namo darbai – be ilgo derinimo</span>
         </h1>
 
-        <p class="lead rise" style="--i:3" data-only="earn business">
-          <span data-only="earn">Darbus matote žemėlapyje ir <strong>siūlote savo kainą.</strong></span>
+        <p class="lead rise" style="--i:3" data-only="business">
           <span data-only="business">Paskelbkite užduotis prižiūrimiems daugiabučiams vienoje vietoje. <strong>Netoliese gyvenantys padėjėjai</strong> atsiunčia kainą, o atvykimą patvirtina QR kodu.</span>
         </p>
 
         <div class="find-slot rise" style="--i:4" data-only="need"><AppSearch /></div>
 
         <div class="cta-row rise" style="--i:5">
-          <a class="btn btn-primary" {...OPEN_APP} data-only="need">
-            Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" />
+          <a class="btn btn-primary btn-lg" {...OPEN_APP} data-only="need">
+            Atidaryti programėlę <Icon name="arrow-right" size={22} class="icon-go" />
           </a>
           <a class="btn btn-ghost" href="#padejejams" data-only="need">Noriu padėti kaimynams</a>
-          <a class="btn btn-primary" href={APP.helpers} data-only="earn">
-            Pradėti uždirbti nemokamai <Icon name="arrow-right" size={18} class="icon-go" />
-          </a>
-          <a class="btn btn-ghost" href="#padejejams" data-only="earn">Kaip tai veikia padėjėjams</a>
           <a class="btn btn-primary" href="#verslui-pilotas" data-only="business">
             Aptarti pilotą namams <Icon name="arrow-right" size={18} class="icon-go" />
           </a>
@@ -177,16 +169,6 @@ const FAQ: Faq[] = [
               fetchpriority="high"
               data-only="need"
             />
-            <Image
-              src={phoneMap}
-              alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“"
-              width={640}
-              height={1390}
-              format="webp"
-              quality={80}
-              loading="lazy"
-              data-only="earn"
-            />
             <VersluiBoard onlyBusiness />
         </Iphone>
         <VersluiFloats onlyBusiness />
@@ -206,7 +188,7 @@ const FAQ: Faq[] = [
     </div>
 
     <div class="wrap hero-trust">
-      <ul class="trust" aria-label="Svarbiausia" data-only="need earn">
+      <ul class="trust" aria-label="Svarbiausia" data-only="need">
         <li style="--k:0"><Icon name="user-check" size={16} weight="bold" /> Darbus peržiūri žmogus</li>
         <li style="--k:1"><Icon name="lock-simple" size={16} weight="bold" /> Adresas paslėptas</li>
         <li style="--k:2"><Icon name="qr-code" size={16} weight="bold" /> Atvykimas su QR kodu</li>

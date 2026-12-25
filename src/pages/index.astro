@@ -15,6 +15,8 @@ import AppPhone from '../components/AppPhone.astro';
 import jobClean from '../assets/jobs/buto_valymas.jpg';
 import jobMove from '../assets/jobs/pagalba_kraustantis.jpg';
 import jobFix from '../assets/jobs/pakabinimas_montavimas.jpg';
+import type { ImageMetadata } from 'astro';
+import { jobUrl } from '../lib/search.mjs';
 import SafetyBento from '../components/SafetyBento.astro';
 import AppSearch from '../components/AppSearch.astro';
 import Icon from '../components/Icon.astro';
@@ -38,15 +40,16 @@ const AREAS: { key: Category; tone: string; icon: string }[] = [
 ];
 
 const EXAMPLES = [
-  { text: 'Surinkti IKEA spintą', tone: 'tone-amber', icon: 'wrench' },
-  { text: 'Nukasti sniegą nuo takelio', tone: 'tone-lime', icon: 'snowflake' },
-  { text: 'Išplauti langus po remonto', tone: 'tone-green', icon: 'broom' },
-  { text: 'Užnešti sofą į penktą aukštą', tone: 'tone-blue', icon: 'truck' },
-  { text: 'Pakabinti televizorių', tone: 'tone-amber', icon: 'hammer' },
-  { text: 'Sugrėbti lapus kieme', tone: 'tone-lime', icon: 'leaf' },
-  { text: 'Išvežti seną šaldytuvą', tone: 'tone-blue', icon: 'package' },
-  { text: 'Generalinis buto valymas', tone: 'tone-green', icon: 'sparkle' },
+  { text: 'Surinkti IKEA spintą', key: 'baldu_surinkimas' },
+  { text: 'Nukasti sniegą nuo takelio', key: 'sniego_valymas' },
+  { text: 'Išplauti langus po remonto', key: 'langu_valymas' },
+  { text: 'Užnešti sofą į penktą aukštą', key: 'daiktu_nesimas' },
+  { text: 'Pakabinti televizorių', key: 'pakabinimas_montavimas' },
+  { text: 'Sugrėbti lapus kieme', key: 'lapu_grebimas' },
+  { text: 'Išvežti seną šaldytuvą', key: 'isvezimas' },
+  { text: 'Generalinis buto valymas', key: 'generalinis_valymas' },
 ];
+const jobPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/jobs/*.jpg', { eager: true });
 
 const HERO_JOBS = [
   { word: 'Valymas,', img: jobClean },
@@ -162,6 +165,24 @@ const FAQ: Faq[] = [
           <a class="btn btn-ghost" href="#verslui" data-only="business">Kaip tai veikia administratoriams</a>
         </div>
       </div>
+
+      <nav class="ticker rise" style="--i:6" data-only="need" aria-label="Darbų pavyzdžiai">
+        <div class="ticker-track">
+          {[false, true].map((copy) => (
+            <ul role="list" aria-hidden={copy ? 'true' : undefined}>
+              {EXAMPLES.map((e) => (
+                <li>
+                  <a href={jobUrl(APP.web, e.key, false)} data-install data-android={jobUrl(APP.web, e.key, true)} tabindex={copy ? -1 : undefined}>
+                    <Image src={jobPhotos[`../assets/jobs/${e.key}.jpg`].default} alt="" width={80} height={80} fit="cover" loading="eager" />
+                    {e.text}
+                    <Icon name="caret-right" size={16} weight="bold" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </nav>
 
       <div class="stage stage-biz rise" style="--i:6">
         <Iphone>
@@ -344,24 +365,6 @@ const FAQ: Faq[] = [
         <Icon name="caret-right" class="chev" />
       </a>
       <p class="excl">Neskelbiami darbai, kuriems reikia licencijos, sniego valymas nuo stogų ir medžių pjovimas.</p>
-
-      <div class="ticker reveal">
-        <p class="eyebrow ticker-label">Pavyzdžiai, ką galima paskelbti</p>
-        <div class="ticker-view">
-          <div class="ticker-track">
-            <ul role="list">
-              {EXAMPLES.map((e) => (
-                <li class={e.tone}><span class="chip-icon"><Icon name={e.icon} size={16} /></span>{e.text}</li>
-              ))}
-            </ul>
-            <ul role="list" aria-hidden="true">
-              {EXAMPLES.map((e) => (
-                <li class={e.tone}><span class="chip-icon"><Icon name={e.icon} size={16} /></span>{e.text}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 

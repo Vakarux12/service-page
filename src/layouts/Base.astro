@@ -11,6 +11,7 @@ import '../styles/motion.css';
 import type { ComponentProps } from 'astro/types';
 import Seo from '../components/Seo.astro';
 import Logo from '../components/Logo.astro';
+import InstallLabel from '../components/InstallLabel.astro';
 import Icon from '../components/Icon.astro';
 import { APP, IOS_URL, LEGAL, EMAIL, DISCLAIMER, SOCIAL } from '../config';
 import { SERVICES, appServiceUrl } from '../content/services';
@@ -67,7 +68,7 @@ const MENU = [
           ))}
         </ul>
         <a class="btn btn-primary" href={anchor('atsisiusti')} data-install data-android={APP.play} data-ios={IOS_URL} style={`--k:${MENU.length}`}>
-          <Icon name="download-simple" size={18} /> Atsisiųsti programėlę
+          <InstallLabel />
         </a>
       </div>
     </div>
@@ -130,6 +131,7 @@ const MENU = [
       const isAndroid = /Android/i.test(ua);
       // iPadOS reports itself as a Mac, so tell it apart by touch support.
       const isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      if (isAndroid || isIos) document.documentElement.dataset.os = isAndroid ? 'android' : 'ios';
       const target = (el: HTMLElement) => (isAndroid ? el.dataset.android : isIos ? el.dataset.ios : undefined);
       document.querySelectorAll<HTMLAnchorElement>('a[data-install]').forEach((a) => {
         const url = target(a);

@@ -1,7 +1,7 @@
 ---
 /**
  * Home page. Section order follows a classic app landing page:
- * hero (with the two-way switch and a phone) → how it works → safety → areas
+ * hero (search, job examples and a phone) → how it works → safety → areas
  * → helpers band (dark) → FAQ → closing CTA.
  *
  * Safety copy: only what the backend enforces today. Not claimed on purpose: verified identity
@@ -12,15 +12,15 @@
  */
 import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
-import jobClean from '../assets/jobs/buto_valymas.jpg';
-import jobMove from '../assets/jobs/pagalba_kraustantis.jpg';
-import jobFix from '../assets/jobs/pakabinimas_montavimas.jpg';
+import type { ImageMetadata } from 'astro';
+import { jobUrl } from '../lib/search.mjs';
+import InstallLabel from '../components/InstallLabel.astro';
+import qrApp from '../assets/qr-app.svg';
 import SafetyBento from '../components/SafetyBento.astro';
 import AppSearch from '../components/AppSearch.astro';
 import Icon from '../components/Icon.astro';
+import StoreLogo from '../components/StoreLogo.astro';
 import Iphone from '../components/Iphone.astro';
-import VersluiBoard from '../components/VersluiBoard.astro';
-import VersluiFloats from '../components/VersluiFloats.astro';
 import VersluiPitch from '../components/VersluiPitch.astro';
 import { APP, IOS_URL, OPEN_APP } from '../config';
 import { Image } from 'astro:assets';
@@ -38,20 +38,26 @@ const AREAS: { key: Category; tone: string; icon: string }[] = [
 ];
 
 const EXAMPLES = [
-  { text: 'Surinkti IKEA spintą', tone: 'tone-amber', icon: 'wrench' },
-  { text: 'Nukasti sniegą nuo takelio', tone: 'tone-lime', icon: 'snowflake' },
-  { text: 'Išplauti langus po remonto', tone: 'tone-green', icon: 'broom' },
-  { text: 'Užnešti sofą į penktą aukštą', tone: 'tone-blue', icon: 'truck' },
-  { text: 'Pakabinti televizorių', tone: 'tone-amber', icon: 'hammer' },
-  { text: 'Sugrėbti lapus kieme', tone: 'tone-lime', icon: 'leaf' },
-  { text: 'Išvežti seną šaldytuvą', tone: 'tone-blue', icon: 'package' },
-  { text: 'Generalinis buto valymas', tone: 'tone-green', icon: 'sparkle' },
+  { text: 'Surinkti IKEA spintą', key: 'baldu_surinkimas' },
+  { text: 'Nukasti sniegą nuo takelio', key: 'sniego_valymas' },
+  { text: 'Išplauti langus po remonto', key: 'langu_valymas' },
+  { text: 'Užnešti sofą į penktą aukštą', key: 'daiktu_nesimas' },
+  { text: 'Pakabinti televizorių', key: 'pakabinimas_montavimas' },
+  { text: 'Sugrėbti lapus kieme', key: 'lapu_grebimas' },
+  { text: 'Išvežti seną šaldytuvą', key: 'isvezimas' },
+  { text: 'Generalinis buto valymas', key: 'generalinis_valymas' },
 ];
+const jobPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/jobs/*.jpg', { eager: true });
 
+// Main title: "<job> iš kaimynystės", one job after another. Always two words: phones put them on two lines.
 const HERO_JOBS = [
-  { word: 'Valymas,', img: jobClean },
-  { word: 'kraustymas', img: jobMove },
-  { word: 'ir meistrai', img: jobFix },
+  { word: 'Buto valymas', key: 'buto_valymas', y: '34%' },
+  { word: 'Langų valymas', key: 'langu_valymas', y: '58%' },
+  { word: 'Buto kraustymas', key: 'pagalba_kraustantis', y: '42%' },
+  { word: 'Baldų surinkimas', key: 'baldu_surinkimas', y: '52%' },
+  { word: 'Sniego valymas', key: 'sniego_valymas', y: '38%' },
+  { word: 'Smulkus remontas', key: 'smulkus_taisymai', y: '55%' },
+  { word: 'Daiktų nešimas', key: 'daiktu_nesimas', y: '40%' },
 ];
 
 const SAFE_FACTS = [
@@ -110,62 +116,45 @@ const FAQ: Faq[] = [
   adsense
 >
   <!-- ============================================================ HERO -->
-  <header class="hero" data-side="need" id="pradzia">
+  <header class="hero" id="pradzia">
     <div class="hero-blob a" aria-hidden="true"></div>
     <div class="hero-blob b" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="hero-copy">
-        <div class="switch rise" role="group" aria-label="Ką norite daryti?" style="--i:0">
-          <span class="switch-pill" aria-hidden="true"></span>
-          <button type="button" data-set="need" aria-pressed="true">Pagalba namams</button>
-          <button type="button" data-set="earn" aria-pressed="false">Noriu uždirbti</button>
-          <button type="button" data-set="business" aria-pressed="false">Verslui</button>
+      <nav class="ticker rise" style="--i:0" aria-label="Darbų pavyzdžiai">
+        <div class="ticker-track">
+          {[false, true].map((copy) => (
+            <ul role="list" aria-hidden={copy ? 'true' : undefined}>
+              {EXAMPLES.map((e) => (
+                <li>
+                  <a href={jobUrl(APP.web, e.key, false)} data-install data-android={jobUrl(APP.web, e.key, true)} tabindex={copy ? -1 : undefined}>
+                    <Image src={jobPhotos[`../assets/jobs/${e.key}.jpg`].default} alt="" width={80} height={80} fit="cover" loading="eager" />
+                    {e.text}
+                    <Icon name="caret-right" size={16} weight="bold" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
+      </nav>
 
-        <p class="pill-eyebrow rise" style="--i:1">
-          <span class="pill-shield" data-only="need" aria-hidden="true"><Icon name="shield-check" size={17} weight="fill" /></span>
-          <i data-only="earn business" aria-hidden="true"></i>
-          <span data-only="need">Saugumas kiekviename žingsnyje</span>
-          <span data-only="earn">Kaimynų skelbimų lenta Vilniuje</span>
-          <span data-only="business">Namų administratoriams ir bendrijoms Vilniuje</span>
-        </p>
-
+      <div class="hero-copy">
         <h1 class="h-display rise" style="--i:2">
-          <span class="h-photos" data-only="need">
-            {HERO_JOBS.map(({ word, img }, k) => (
-              <><span class="hp">{word} <Image src={img} alt="" width={200} height={240} loading="eager" style={`--k:${k}`} /></span>{' '}</>
-            ))}
-            <span class="hp"><mark>iš kaimynystės</mark></span> Vilniuje
+          <span class="sr-only">Valymas, kraustymas ir meistrai iš kaimynystės</span>
+          <span class="h-photos" aria-hidden="true">
+            <span class="h-words">
+              {HERO_JOBS.map(({ word, key, y }, k) => (
+                <span class:list={['hp', k === 0 && 'on']}>{word.split(' ')[0]} <br />{word.split(' ')[1]} <Image src={jobPhotos[`../assets/jobs/${key}.jpg`].default} alt="" width={200} height={240} loading="eager" style={`object-position:50% ${y}`} /></span>
+              ))}
+            </span>
+            <mark>iš kaimynystės</mark>
           </span>
-          <span data-only="earn">Darbai visame Vilniuje</span>
-          <span data-only="business">Smulkūs namo darbai – be ilgo derinimo</span>
         </h1>
 
-        <p class="lead rise" style="--i:3">
-          <span data-only="need">Kaimynai atsiunčia savo kainas, o <strong>tikslų adresą mato tik jūsų pasirinktas padėjėjas.</strong></span>
-          <span data-only="earn">Darbus matote žemėlapyje ir <strong>siūlote savo kainą.</strong></span>
-          <span data-only="business">Paskelbkite užduotis prižiūrimiems daugiabučiams vienoje vietoje. <strong>Netoliese gyvenantys padėjėjai</strong> atsiunčia kainą, o atvykimą patvirtina QR kodu.</span>
-        </p>
-
-        <div class="find-slot rise" style="--i:4" data-only="need"><AppSearch /></div>
-
-        <div class="cta-row rise" style="--i:5">
-          <a class="btn btn-primary" {...OPEN_APP} data-only="need">
-            Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" />
-          </a>
-          <a class="btn btn-ghost" href="#padejejams" data-only="need">Noriu padėti kaimynams</a>
-          <a class="btn btn-primary" href={APP.helpers} data-only="earn">
-            Pradėti uždirbti nemokamai <Icon name="arrow-right" size={18} class="icon-go" />
-          </a>
-          <a class="btn btn-ghost" href="#padejejams" data-only="earn">Kaip tai veikia padėjėjams</a>
-          <a class="btn btn-primary" href="#verslui-pilotas" data-only="business">
-            Aptarti pilotą namams <Icon name="arrow-right" size={18} class="icon-go" />
-          </a>
-          <a class="btn btn-ghost" href="#verslui" data-only="business">Kaip tai veikia administratoriams</a>
-        </div>
+        <div class="find-slot rise" style="--i:4"><AppSearch /></div>
       </div>
 
-      <div class="stage stage-biz rise" style="--i:6">
+      <div class="stage rise" style="--i:6">
         <Iphone>
             <Image
               src={phoneHome}
@@ -176,28 +165,15 @@ const FAQ: Faq[] = [
               quality={80}
               loading="eager"
               fetchpriority="high"
-              data-only="need"
             />
-            <Image
-              src={phoneMap}
-              alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“"
-              width={640}
-              height={1390}
-              format="webp"
-              quality={80}
-              loading="lazy"
-              data-only="earn"
-            />
-            <VersluiBoard onlyBusiness />
         </Iphone>
-        <VersluiFloats onlyBusiness />
-        <div class="float float-offer float-safe tone-green" data-only="need" aria-hidden="true">
+        <div class="float float-offer float-safe tone-green" aria-hidden="true">
           <div class="person">
             <span class="avatar"><Icon name="lock-simple" size={18} weight="fill" /></span>
             <div><b>Adresas paslėptas</b><small>Kaimynai mato tik rajoną</small></div>
           </div>
         </div>
-        <div class="float float-booked float-safe tone-green" data-only="need" aria-hidden="true">
+        <div class="float float-booked float-safe tone-green" aria-hidden="true">
           <div class="person">
             <span class="avatar"><Icon name="qr-code" size={18} weight="fill" /></span>
             <div><b>Atvykimas patvirtintas</b><small>Mantas · 10:02</small></div>
@@ -207,15 +183,10 @@ const FAQ: Faq[] = [
     </div>
 
     <div class="wrap hero-trust">
-      <ul class="trust" aria-label="Svarbiausia" data-only="need earn">
+      <ul class="trust" aria-label="Svarbiausia">
         <li style="--k:0"><Icon name="user-check" size={16} weight="bold" /> Darbus peržiūri žmogus</li>
         <li style="--k:1"><Icon name="lock-simple" size={16} weight="bold" /> Adresas paslėptas</li>
         <li style="--k:2"><Icon name="qr-code" size={16} weight="bold" /> Atvykimas su QR kodu</li>
-      </ul>
-      <ul class="trust" aria-label="Svarbiausia verslui" data-only="business">
-        <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Pilotas be mėnesinio mokesčio</li>
-        <li style="--k:1"><Icon name="check" size={16} weight="bold" /> QR atvykimo patvirtinimas</li>
-        <li style="--k:2"><Icon name="check" size={16} weight="bold" /> Nuotrauka prieš ir po darbo</li>
       </ul>
     </div>
   </header>
@@ -287,7 +258,7 @@ const FAQ: Faq[] = [
       </ol>
 
       <div class="center-cta reveal">
-        <a class="btn btn-primary" {...OPEN_APP}>Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" /></a>
+        <a class="btn btn-primary pc-only" {...OPEN_APP}>Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" /></a>
       </div>
     </div>
   </section>
@@ -346,24 +317,6 @@ const FAQ: Faq[] = [
         <Icon name="caret-right" class="chev" />
       </a>
       <p class="excl">Neskelbiami darbai, kuriems reikia licencijos, sniego valymas nuo stogų ir medžių pjovimas.</p>
-
-      <div class="ticker reveal">
-        <p class="eyebrow ticker-label">Pavyzdžiai, ką galima paskelbti</p>
-        <div class="ticker-view">
-          <div class="ticker-track">
-            <ul role="list">
-              {EXAMPLES.map((e) => (
-                <li class={e.tone}><span class="chip-icon"><Icon name={e.icon} size={16} /></span>{e.text}</li>
-              ))}
-            </ul>
-            <ul role="list" aria-hidden="true">
-              {EXAMPLES.map((e) => (
-                <li class={e.tone}><span class="chip-icon"><Icon name={e.icon} size={16} /></span>{e.text}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -428,56 +381,90 @@ const FAQ: Faq[] = [
       <h2 class="h-display" id="final-h">Ko reikia namuose?</h2>
       <p class="lead">Atsisiųskite programėlę arba atidarykite ją naršyklėje. Paskelbti darbą užtrunka minutę.</p>
       <ul class="stores" role="list">
-        <li style="--k:0">
+        <li class="for-android" style="--k:0">
           <a class="store" href={APP.play}>
-            <Icon name="google-play-logo" size={26} weight="fill" />
+            <StoreLogo store="play" />
             <span><small>Atsisiųsti iš</small>Google Play</span>
           </a>
         </li>
-        <li style="--k:1">
+        <li class="for-ios" style="--k:1">
           <a class="store" href={IOS_URL}>
-            <Icon name="apple-logo" size={26} weight="fill" />
+            <StoreLogo store="apple" />
             {APP.appStore
               ? <span><small>Atsisiųsti iš</small>App Store</span>
               : <span><small>„iPhone“</small>Naršyklėje</span>}
           </a>
         </li>
-        <li style="--k:2">
+        <li class="for-pc" style="--k:2">
           <a class="store store-ghost" href={APP.web}>
             <Icon name="desktop" size={26} />
             <span><small>Kompiuteryje</small>home.verko.lt</span>
           </a>
         </li>
       </ul>
+      <div class="qr-card reveal">
+        <img src={qrApp.src} width="184" height="184" alt="QR kodas, atidarantis home.verko.lt/download" loading="lazy" />
+        <p><b>Tęskite telefone</b>Nuskenuokite kamera ir atidarykite programėlę.</p>
+      </div>
       <a class="text-cta" href={APP.post}>Arba iškart paskelbkite darbą <Icon name="arrow-right" size={16} /></a>
     </div>
   </section>
+
+  <!-- phones: one button under the thumb; computers: the QR code. Shown between the search bar and the download section -->
+  <div class="app-bar"><a class="glass" {...OPEN_APP}><InstallLabel /><Icon name="arrow-right" size={20} weight="bold" class="glass-go" /></a>
+    <!-- computers: the same glass carries the QR code -->
+    <div class="glass qr-float">
+      <img src={qrApp.src} width="168" height="168" alt="QR kodas, atidarantis home.verko.lt/download" />
+      <p><b>Tęskite telefone</b>Nuskenuokite kamera</p>
+      <button type="button" aria-label="Uždaryti QR kodą"><Icon name="x" size={18} weight="bold" /></button>
+    </div>
+  </div>
 </Base>
 
 <script>
-  // Three-way switch: "Pagalba namams" / "Noriu uždirbti" / "Verslui".
-  // Without JS the page shows the customer side.
-  const hero = document.querySelector<HTMLElement>('.hero');
-  const sw = hero?.querySelector<HTMLElement>('.switch');
-  const btns = [...(sw?.querySelectorAll<HTMLButtonElement>('[data-set]') ?? [])];
-
-  function setSide(side: string) {
-    if (!hero || !sw) return;
-    const active = btns.find((b) => b.dataset.set === side) ?? btns[0];
-    if (!active) return;
-    hero.dataset.side = active.dataset.set!;
-    btns.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
-    const swRect = sw.getBoundingClientRect();
-    const bRect = active.getBoundingClientRect();
-    if (bRect.width > 0) {
-      sw.style.setProperty('--pill-w', `${bRect.width}px`);
-      sw.style.setProperty('--pill-x', `${bRect.left - swRect.left - 4}px`);
-    }
+  // The bottom button appears once the search has scrolled away and leaves when the download section arrives.
+  const bar = document.querySelector('.app-bar');
+  const from = document.querySelector('.find');
+  const until = document.querySelector('#atsisiusti');
+  if (bar && from && until) {
+    let closed = !!sessionStorage.getItem('qr-closed');
+    bar.querySelector('button')?.addEventListener('click', () => {
+      closed = true;
+      sessionStorage.setItem('qr-closed', '1');
+      bar.classList.remove('on');
+    });
+    const io = new IntersectionObserver(() =>
+      bar.classList.toggle('on', !closed && from.getBoundingClientRect().bottom < 0 && until.getBoundingClientRect().top > innerHeight));
+    io.observe(from);
+    io.observe(until);
+    // over the dark section the glass turns dark too
+    const dark = document.querySelector('#padejejams');
+    if (dark) new IntersectionObserver(([e]) => bar.classList.toggle('dim', e.isIntersecting), { rootMargin: '-92% 0px -7% 0px' }).observe(dark);
+    // light gathers under the finger
+    bar.addEventListener('pointerdown', (e) => {
+      const g = bar.firstElementChild as HTMLElement;
+      const r = g.getBoundingClientRect();
+      g.style.setProperty('--x', `${(e as PointerEvent).clientX - r.left}px`);
+      g.style.setProperty('--y', `${(e as PointerEvent).clientY - r.top}px`);
+    });
   }
 
-  const initialSide = new URLSearchParams(location.search).get('side') || hero?.dataset.side || 'need';
-  requestAnimationFrame(() => setSide(initialSide));
-  document.fonts?.ready.then(() => hero?.dataset.side && setSide(hero.dataset.side));
-  addEventListener('resize', () => hero?.dataset.side && setSide(hero.dataset.side));
-  btns.forEach((btn) => btn.addEventListener('click', () => setSide(btn.dataset.set!)));
+  // Main title: each job melts into the next. With reduced motion the first one stays.
+  const words = [...document.querySelectorAll('.h-words .hp')];
+  let at = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    if (document.hidden) return;
+    words.forEach((w) => w.classList.remove('out'));
+    words[at].classList.replace('on', 'out');
+    at = (at + 1) % words.length;
+    words[at].classList.add('on');
+  }, 2600);
+
+  // The job strip stops under a finger too, and moves on shortly after it lifts.
+  const strip = document.querySelector<HTMLElement>('.ticker');
+  let resume = 0;
+  strip?.addEventListener('touchstart', () => (clearTimeout(resume), strip.classList.add('held')), { passive: true });
+  for (const end of ['touchend', 'touchcancel']) {
+    strip?.addEventListener(end, () => (resume = window.setTimeout(() => strip.classList.remove('held'), 1200)));
+  }
 </script>

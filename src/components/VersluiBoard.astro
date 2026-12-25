@@ -3,12 +3,8 @@
  * Phone UI preview for "Verslui" mode (house administrators & DNSB).
  * Reused inside the hero phone on `/` (when `Verslui` is active) and `/verslui`.
  */
-interface Props {
-  onlyBusiness?: boolean;
-}
-const { onlyBusiness = false } = Astro.props;
 ---
-<div class="phone-biz" data-only={onlyBusiness ? 'business' : undefined}>
+<div class="phone-biz">
   <p class="phone-biz-hello">Labas, Administratoriau</p>
   <p class="phone-biz-title">Namo darbų lenta</p>
   <p class="phone-biz-sub">Žirmūnai · aktyvūs daugiabučių objektai</p>

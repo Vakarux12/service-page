@@ -872,13 +872,13 @@ button {
 /* Computers: the code rises as a tile in the middle, then the card opens around it */
 .qr-float {
   display: none;
-  width: 132px;
+  width: 184px;
   max-width: none;
-  height: 132px;
-  border-radius: 34px;
+  height: 184px;
+  border-radius: 38px;
 }
 .on .qr-float {
-  width: 392px;
+  width: 460px;
 }
 .on .qr-float:active {
   scale: none;
@@ -889,21 +889,21 @@ button {
 .qr-float img {
   position: relative;
   flex: none;
-  padding: 8px;
-  border-radius: 26px;
+  padding: 10px;
+  border-radius: 30px;
   background: #fff;
 }
 .qr-float p {
   position: relative;
   flex: none;
-  margin-left: 20px;
-  font-size: 15px;
+  margin-left: 24px;
+  font-size: 16px;
   line-height: 1.4;
 }
 .qr-float p b {
   display: block;
   margin-bottom: 2px;
-  font-size: 19px;
+  font-size: 21px;
   text-align: left;
 }
 .qr-float button {

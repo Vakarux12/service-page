@@ -744,7 +744,7 @@ button {
   max-width: 13em;
 }
 /* Main title: photos of the jobs sit inside the sentence */
-.hero h1:has(.h-photos:not([hidden])) {
+.hero h1:has(.h-photos) {
   max-width: none;
 }
 .h-photos {
@@ -812,71 +812,6 @@ button {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-}
-
-/* Three-way switch */
-.switch {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
-  gap: 2px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  backdrop-filter: blur(22px) saturate(1.6);
-  box-shadow:
-    inset 0 0 0 1px var(--card-border),
-    var(--lift);
-}
-.switch button {
-  position: relative;
-  z-index: 1;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--t-secondary);
-  cursor: pointer;
-  transition: color 0.3s var(--ease-out);
-  white-space: nowrap;
-}
-@media (max-width: 440px) {
-  .switch button {
-    padding: 0 11px;
-    font-size: 13px;
-    min-height: 40px;
-  }
-}
-.switch button[aria-pressed='true'] {
-  color: var(--on-ink);
-}
-.switch-pill {
-  position: absolute;
-  inset: 4px auto 4px 4px;
-  width: var(--pill-w, calc(33.333% - 4px));
-  border-radius: 999px;
-  background: var(--ink);
-  transform: translateX(var(--pill-x, 0px));
-  transition:
-    transform 0.5s var(--spring),
-    width 0.5s var(--spring);
-}
-.hero[data-side='earn'] .switch-pill {
-  transform: translateX(var(--pill-x, 100%));
-}
-.hero[data-side='business'] .switch-pill {
-  transform: translateX(var(--pill-x, 200%));
-}
-
-/* Side-specific copy: no JS shows the "need" side. */
-.hero[data-side='need'] [data-only]:not([data-only~='need']),
-.hero[data-side='earn'] [data-only]:not([data-only~='earn']),
-.hero[data-side='business'] [data-only]:not([data-only~='business']) {
-  display: none;
 }
 
 /* Stage: phone + floating cards */
@@ -1040,12 +975,6 @@ button {
     opacity 0.45s var(--ease-out),
     transform 0.6s var(--expo),
     visibility 0.45s;
-}
-.hero[data-side='need'] .screen-earn,
-.hero[data-side='earn'] .screen-need {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px) scale(0.985);
 }
 .screen-status {
   position: absolute;
@@ -1921,9 +1850,6 @@ button {
   .stage .float-booked.float-safe {
     top: 330px;
     left: calc(50% + 128px);
-  }
-  .hero:not([data-side='need']) .stage .float.float-safe {
-    display: none;
   }
 }
 

@@ -12,6 +12,7 @@
  */
 import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
+import SafetyBento from '../components/SafetyBento.astro';
 import AppSearch from '../components/AppSearch.astro';
 import Icon from '../components/Icon.astro';
 import Iphone from '../components/Iphone.astro';
@@ -22,11 +23,7 @@ import { APP, IOS_URL, OPEN_APP } from '../config';
 import { Image } from 'astro:assets';
 import phoneHome from '../assets/screenshots/phone-home.jpg';
 import phoneOffers from '../assets/screenshots/phone-offers.jpg';
-import phoneChat from '../assets/screenshots/phone-chat.jpg';
 import phoneMap from '../assets/screenshots/phone-map.jpg';
-import phoneCode from '../assets/screenshots/phone-code.jpg';
-import phoneReport from '../assets/screenshots/phone-report.jpg';
-import phoneProfile from '../assets/screenshots/phone-profile.jpg';
 import { SERVICES, CATEGORIES, appServiceUrl, type Category, type Faq } from '../content/services';
 import { mobileApp } from '../lib/schema';
 
@@ -49,10 +46,10 @@ const EXAMPLES = [
 ];
 
 const SAFE_FACTS = [
-  { icon: 'device-mobile', tone: 'tone-green', title: 'Patvirtintas telefonas', text: 'Ženkliukas prie vardo rodo, kad numeris patvirtintas.' },
-  { icon: 'star', tone: 'tone-amber', title: 'Tikri atsiliepimai', text: 'Įvertinti galima tik po atlikto darbo.' },
-  { icon: 'identification-card', tone: 'tone-blue', title: 'Tik nuo 18 metų', text: 'Registruotis gali tik pilnamečiai.' },
-  { icon: 'key', tone: 'tone-lime', title: 'Užšifruotas durų kodas', text: 'Išsaugotas adresas ir laiptinės kodas saugomi užšifruoti.' },
+  { icon: 'device-mobile', tone: 'tone-green', title: 'Patvirtintas telefonas' },
+  { icon: 'star', tone: 'tone-amber', title: 'Tikri atsiliepimai' },
+  { icon: 'identification-card', tone: 'tone-blue', title: 'Tik nuo 18 metų' },
+  { icon: 'key', tone: 'tone-lime', title: 'Užšifruotas durų kodas' },
 ];
 
 const FAQ: Faq[] = [
@@ -290,97 +287,13 @@ const FAQ: Faq[] = [
         <p class="lead">Nuo skelbimo iki atsiliepimo žinote, kas ateina, kada ir ką daryti, jei kas nors ne taip.</p>
       </div>
 
-      <div class="bento">
-        <h3 class="phase reveal"><span><Icon name="eye" size={18} weight="fill" /></span>Prieš darbą</h3>
-        <article class="card wide reveal">
-          <div class="bento-copy">
-            <h4 class="h-card">Adresas paslėptas, kol nepriimate pasiūlymo</h4>
-            <p class="sub">Skelbime matomas tik rajonas. Tikslus adresas ir įėjimo detalės saugomi užšifruoti ir parodomi tik tam, kurio pasiūlymą priimate.</p>
-          </div>
-          <div class="bento-visual" aria-hidden="true" style="padding:0;background:none">
-            <div class="addr-map">
-              <svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice">
-                <path d="M-20 60 C 80 20, 160 140, 260 110 S 420 30, 520 70" stroke="var(--map-water)" stroke-width="30" fill="none" stroke-linecap="round" />
-                <ellipse cx="400" cy="190" rx="90" ry="50" fill="var(--map-park)" />
-                <path d="M0 160 H480 M120 0 V240 M330 0 L300 240 M0 210 L480 140" stroke="var(--map-street)" stroke-width="7" fill="none" />
-              </svg>
-              <div class="addr-zone"><b>Žirmūnai</b></div>
-              <div class="addr-lock">
-                <Icon name="lock-simple" size={18} />
-                <span><b>Tikslus adresas paslėptas.</b> Jis atsiras priėmus pasiūlymą.</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h4 class="h-card">Kiekvieną darbą peržiūri žmogus</h4>
-            <p class="sub">Prieš darbui pasirodant kitiems, jį peržiūri Verko komanda.</p>
-          </div>
-          <div class="bento-visual" aria-hidden="true">
-            <ol class="timeline" role="list">
-              <li style="--k:0"><Icon name="check-circle" size={18} weight="fill" /> Paskelbta <time class="num">09:12</time></li>
-              <li style="--k:1"><Icon name="check-circle" size={18} weight="fill" /> Peržiūrėta <time class="num">09:20</time></li>
-              <li class="live" style="--k:2"><Icon name="bell" size={18} weight="fill" /> Matoma kaimynams <time class="num">dabar</time></li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h4 class="h-card">Matote, kas atvyks</h4>
-            <p class="sub">Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir atliktų darbų nuotraukas.</p>
-          </div>
-          <div class="phone-dock">
-            <AppPhone src={phoneProfile} alt="Padėjėjo Manto profilis: nuotrauka, įvertinimas 4,9, 38 atsiliepimai ir 52 atlikti darbai" />
-          </div>
-        </article>
-
-        <h3 class="phase reveal"><span><Icon name="house" size={18} weight="fill" /></span>Darbo dieną</h3>
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h4 class="h-card">Atvykimas patvirtinamas QR kodu</h4>
-            <p class="sub">Atvykęs padėjėjas savo telefone parodo kodą, o jūs jį nuskenuojate. Kodas keičiasi kas 30 sekundžių, todėl senas netiks.</p>
-          </div>
-          <div class="phone-dock">
-            <AppPhone src={phoneCode} alt="Padėjėjo telefonas: „Parodykite šį kodą“, atvykimo QR kodas ir skaičiai 482 913" />
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h4 class="h-card">Viskas aptariama pokalbyje</h4>
-            <p class="sub">Žinutės saugomos užšifruotos, o jūsų telefono numerį mato tik pasirinktas padėjėjas.</p>
-          </div>
-          <div class="phone-dock">
-            <AppPhone src={phoneChat} alt="Pokalbis su Mantu apie generalinį buto valymą: žinutės apie skelbimą, atvykimo laiką ir priemones" />
-          </div>
-        </article>
-
-        <h3 class="phase reveal"><span><Icon name="flag" size={18} weight="fill" /></span>Jei kas nors ne taip</h3>
-        <article class="card wide help-card reveal">
-          <div class="bento-copy">
-            <h4 class="h-card">Pranešti ar užblokuoti galite tiesiai iš profilio</h4>
-            <p class="sub">Pranešimai konfidencialūs, juos gauna Verko komanda.</p>
-            <ul class="help-list" role="list">
-              <li><Icon name="flag" size={18} weight="fill" /> <span><b>Praneškite apie žmogų ar skelbimą.</b> Pažeidėjų paskyras galime sustabdyti.</span></li>
-              <li><Icon name="prohibit" size={18} weight="bold" /> <span><b>Užblokuokite.</b> Nebegalėsite vienas kitam rašyti.</span></li>
-              <li><Icon name="camera" size={18} weight="fill" /> <span><b>Darbas atliktas ne taip?</b> Aprašykite problemą ir pridėkite nuotraukų, peržiūrės Verko žmogus.</span></li>
-            </ul>
-            <p class="help-112">Gresia pavojus? Pirmiausia skambinkite <a href="tel:112">112</a>.</p>
-          </div>
-          <div class="phone-dock">
-            <AppPhone src={phoneReport} alt="Padėjėjo profilio meniu su mygtukais „Pranešti apie žmogų“ ir „Blokuoti“" />
-          </div>
-        </article>
-      </div>
+      <SafetyBento />
 
       <ul class="safe-facts" role="list">
         {SAFE_FACTS.map((f) => (
           <li class:list={['reveal', f.tone]}>
             <span class="chip-icon"><Icon name={f.icon} weight="fill" /></span>
-            <div><b>{f.title}</b><p>{f.text}</p></div>
+            <b>{f.title}</b>
           </li>
         ))}
       </ul>

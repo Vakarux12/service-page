@@ -1,25 +1,29 @@
 ---
 /**
  * Home page. Section order follows a classic app landing page:
- * hero (with the two-way switch and a phone) → how it works → areas → trust bento
+ * hero (with the two-way switch and a phone) → how it works → safety → areas
  * → helpers band (dark) → FAQ → closing CTA.
  *
+ * Safety copy: only what the backend enforces today. Not claimed on purpose: verified identity
+ * (Smart-ID is switched off in the app), insurance, background checks, payment protection.
  * Copy rules: plain, factual. Trust claims only state what is true by design.
- * Phone, offers, chat, map and profile are current app screenshots.
- * Address, review timeline and QR blocks stay illustrated.
+ * Phone, offers, chat, map, profile and arrival code are current app screenshots.
+ * Address and review timeline blocks stay illustrated.
  */
 import Base from '../layouts/Base.astro';
+import AppPhone from '../components/AppPhone.astro';
+import SafetyBento from '../components/SafetyBento.astro';
+import AppSearch from '../components/AppSearch.astro';
 import Icon from '../components/Icon.astro';
+import Iphone from '../components/Iphone.astro';
 import VersluiBoard from '../components/VersluiBoard.astro';
 import VersluiFloats from '../components/VersluiFloats.astro';
 import VersluiPitch from '../components/VersluiPitch.astro';
-import { APP, IOS_URL } from '../config';
+import { APP, IOS_URL, OPEN_APP } from '../config';
 import { Image } from 'astro:assets';
 import phoneHome from '../assets/screenshots/phone-home.jpg';
 import phoneOffers from '../assets/screenshots/phone-offers.jpg';
-import phoneChat from '../assets/screenshots/phone-chat.jpg';
 import phoneMap from '../assets/screenshots/phone-map.jpg';
-import phoneProfile from '../assets/screenshots/phone-profile.jpg';
 import { SERVICES, CATEGORIES, appServiceUrl, type Category, type Faq } from '../content/services';
 import { mobileApp } from '../lib/schema';
 
@@ -41,6 +45,13 @@ const EXAMPLES = [
   { text: 'Generalinis buto valymas', tone: 'tone-green', icon: 'sparkle' },
 ];
 
+const SAFE_FACTS = [
+  { icon: 'device-mobile', tone: 'tone-green', title: 'Patvirtintas telefonas' },
+  { icon: 'star', tone: 'tone-amber', title: 'Tikri atsiliepimai' },
+  { icon: 'identification-card', tone: 'tone-blue', title: 'Tik nuo 18 metų' },
+  { icon: 'key', tone: 'tone-lime', title: 'Užšifruotas durų kodas' },
+];
+
 const FAQ: Faq[] = [
   {
     q: 'Ar Verko nemokamas?',
@@ -48,7 +59,15 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Kas atlieka darbus?',
-    a: 'Netoliese gyvenantys žmonės, kurie nori papildomai uždirbti padėdami kaimynams. Darbus skelbia pilnamečiai (nuo 18 m.), o padėti gali ir 14–17 m. paaugliai per „Smart-ID“ su tėvų sutikimu. Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir darbų nuotraukas.',
+    a: 'Netoliese gyvenantys žmonės, kurie nori papildomai uždirbti padėdami kaimynams. Registruotis gali tik pilnamečiai (nuo 18 m.). Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir darbų nuotraukas.',
+  },
+  {
+    q: 'Kaip Verko rūpinasi saugumu?',
+    a: 'Kiekvieną darbą prieš jam pasirodant kitiems peržiūri žmogus. Tikslų adresą mato tik jūsų pasirinktas padėjėjas, o jo atvykimą patvirtinate QR kodu. Atsiliepimą galima palikti tik po atlikto darbo, o apie netinkamą elgesį galite pranešti ir žmogų užblokuoti.',
+  },
+  {
+    q: 'Ką verta patikrinti prieš priimant pasiūlymą?',
+    a: 'Verko yra skelbimų lenta, ne darbdavys, todėl padėjėją renkatės patys. Peržiūrėkite profilį, atsiliepimus ir ženkliuką prie vardo, kuris reiškia patvirtintą telefono numerį. Neaiškumus aptarkite pokalbyje, kol dar nepriėmėte pasiūlymo.',
   },
   {
     q: 'Kaip atsiskaitoma?',
@@ -71,33 +90,10 @@ const FAQ: Faq[] = [
     a: 'Administratoriai ir bendrijos gali skelbti smulkius daugiabučių priežiūros darbus (sniego valymą, laiptinių stiklus, smulkų ūkio remontą, daiktų išvežimą), matyti vietinių padėjėjų pasiūlymus ir gauti QR atvykimo žymą bei nuotrauką po darbo.',
   },
 ];
-
-// A QR code look-alike for the arrival card (decorative, not scannable).
-const QR_N = 21;
-const finder = (x: number, y: number) => {
-  for (const [ox, oy] of [[0, 0], [14, 0], [0, 14]]) {
-    const dx = x - ox, dy = y - oy;
-    if (dx >= 0 && dx < 7 && dy >= 0 && dy < 7) {
-      return dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4) ? 1 : 0;
-    }
-  }
-  return -1;
-};
-let seed = 7;
-const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-const qrCells: [number, number][] = [];
-for (let y = 0; y < QR_N; y++) {
-  for (let x = 0; x < QR_N; x++) {
-    const f = finder(x, y);
-    const near = finder(x - 1, y) !== -1 || finder(x, y - 1) !== -1 || finder(x + 1, y) !== -1 || finder(x, y + 1) !== -1;
-    if (f === 1 || (f === -1 && !near && rnd() < 0.48)) qrCells.push([x, y]);
-  }
-}
-
 ---
 <Base
   title="Home by Verko – kaimynų pagalba namuose Vilniuje"
-  description="Verko – nemokama kaimynų pagalbos platforma Vilniuje: raskite padėjėją namams arba uždirbkite patys. Be komisinių, atsiskaitote tiesiogiai."
+  description="Verko – nemokama kaimynų pagalbos platforma Vilniuje: raskite padėjėją namams. Darbus peržiūri žmogus, adresas paslėptas, atvykimas su QR kodu."
   path="/"
   crumbs={[{ name: 'Pradžia', path: '/' }]}
   faq={FAQ}
@@ -118,8 +114,10 @@ for (let y = 0; y < QR_N; y++) {
         </div>
 
         <p class="pill-eyebrow rise" style="--i:1">
-          <i aria-hidden="true"></i>
-          <span data-only="need earn">Kaimynų skelbimų lenta Vilniuje</span>
+          <span class="pill-shield" data-only="need" aria-hidden="true"><Icon name="shield-check" size={17} weight="fill" /></span>
+          <i data-only="earn business" aria-hidden="true"></i>
+          <span data-only="need">Saugumas kiekviename žingsnyje</span>
+          <span data-only="earn">Kaimynų skelbimų lenta Vilniuje</span>
           <span data-only="business">Namų administratoriams ir bendrijoms Vilniuje</span>
         </p>
 
@@ -130,14 +128,16 @@ for (let y = 0; y < QR_N; y++) {
         </h1>
 
         <p class="lead rise" style="--i:3">
-          <span data-only="need">Pasirinkite, ko reikia. <strong>Kaimynai atsiųs savo kainas.</strong></span>
+          <span data-only="need">Kaimynai atsiunčia savo kainas, o <strong>tikslų adresą mato tik jūsų pasirinktas padėjėjas.</strong></span>
           <span data-only="earn">Darbus matote žemėlapyje ir <strong>siūlote savo kainą.</strong></span>
           <span data-only="business">Paskelbkite užduotis prižiūrimiems daugiabučiams vienoje vietoje. <strong>Netoliese gyvenantys padėjėjai</strong> atsiunčia kainą, o atvykimą patvirtina QR kodu.</span>
         </p>
 
-        <div class="cta-row rise" style="--i:4">
-          <a class="btn btn-primary" href={APP.post} data-only="need">
-            Paskelbti darbą <Icon name="arrow-right" size={18} class="icon-go" />
+        <div class="find-slot rise" style="--i:4" data-only="need"><AppSearch /></div>
+
+        <div class="cta-row rise" style="--i:5">
+          <a class="btn btn-primary" {...OPEN_APP} data-only="need">
+            Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" />
           </a>
           <a class="btn btn-ghost" href="#padejejams" data-only="need">Noriu padėti kaimynams</a>
           <a class="btn btn-primary" href={APP.helpers} data-only="earn">
@@ -151,44 +151,52 @@ for (let y = 0; y < QR_N; y++) {
         </div>
       </div>
 
-      <div class="stage stage-biz rise" style="--i:5">
-        <div class="phone">
-          <div class="phone-screen">
+      <div class="stage stage-biz rise" style="--i:6">
+        <Iphone>
             <Image
               src={phoneHome}
-              alt="Verko pradžios ekranas: „Ko šiandien reikia namuose?“, valymo, lauko, meistro ir kraustymo kortelės"
+              alt="Verko pradžios ekranas: paieška, valymo darbų nuotraukos ir kortelė „Artėja sniegas“"
               width={640}
-              height={774}
+              height={1390}
               format="webp"
               quality={80}
               loading="eager"
               fetchpriority="high"
-              class="phone-shot"
               data-only="need"
             />
             <Image
               src={phoneMap}
               alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“"
               width={640}
-              height={653}
+              height={1390}
               format="webp"
               quality={80}
               loading="lazy"
-              class="phone-shot"
               data-only="earn"
             />
             <VersluiBoard onlyBusiness />
+        </Iphone>
+        <VersluiFloats onlyBusiness />
+        <div class="float float-offer float-safe tone-green" data-only="need" aria-hidden="true">
+          <div class="person">
+            <span class="avatar"><Icon name="lock-simple" size={18} weight="fill" /></span>
+            <div><b>Adresas paslėptas</b><small>Kaimynai mato tik rajoną</small></div>
           </div>
         </div>
-        <VersluiFloats onlyBusiness />
+        <div class="float float-booked float-safe tone-green" data-only="need" aria-hidden="true">
+          <div class="person">
+            <span class="avatar"><Icon name="qr-code" size={18} weight="fill" /></span>
+            <div><b>Atvykimas patvirtintas</b><small>Mantas · 10:02</small></div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="wrap hero-trust">
       <ul class="trust" aria-label="Svarbiausia" data-only="need earn">
-        <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Nemokama</li>
-        <li style="--k:1"><Icon name="check" size={16} weight="bold" /> Mokate tiesiogiai</li>
-        <li style="--k:2"><Icon name="check" size={16} weight="bold" /> Iki 18 m. tik su tėvų sutikimu</li>
+        <li style="--k:0"><Icon name="user-check" size={16} weight="bold" /> Darbus peržiūri žmogus</li>
+        <li style="--k:1"><Icon name="lock-simple" size={16} weight="bold" /> Adresas paslėptas</li>
+        <li style="--k:2"><Icon name="qr-code" size={16} weight="bold" /> Atvykimas su QR kodu</li>
       </ul>
       <ul class="trust" aria-label="Svarbiausia verslui" data-only="business">
         <li style="--k:0"><Icon name="check" size={16} weight="bold" /> Pilotas be mėnesinio mokesčio</li>
@@ -235,17 +243,8 @@ for (let y = 0; y < QR_N; y++) {
             <h3 class="h-card"><span class="step-n">2. </span>Gaukite pasiūlymus</h3>
             <p class="sub">Kaimynai atsiunčia kainą, žinutę ir kada gali atvykti.</p>
           </div>
-          <div class="step-visual">
-            <Image
-              src={phoneOffers}
-              alt="Pasiūlymai darbui: antraštė „3 pasiūlymai“ ir Manto kortelė su kaina, laiku ir mygtukais Priimti bei Atmesti"
-              width={640}
-              height={400}
-              format="webp"
-              quality={80}
-              loading="lazy"
-              class="shot-phone"
-            />
+          <div class="phone-dock">
+            <AppPhone src={phoneOffers} alt="Pasiūlymai darbui: antraštė „5 pasiūlymai“ ir pirmoji Manto kortelė su nuotrauka, įvertinimu, kaina ir žinute" />
           </div>
         </li>
 
@@ -274,8 +273,30 @@ for (let y = 0; y < QR_N; y++) {
       </ol>
 
       <div class="center-cta reveal">
-        <a class="btn btn-primary" href={APP.post}>Paskelbti darbą <Icon name="arrow-right" size={18} class="icon-go" /></a>
+        <a class="btn btn-primary" {...OPEN_APP}>Atidaryti programėlę <Icon name="arrow-right" size={18} class="icon-go" /></a>
       </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ SAFETY -->
+  <section class="section" id="saugumas" aria-labelledby="saugumas-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="shield" aria-hidden="true"><i></i><i></i><span><Icon name="shield-check" size={38} weight="fill" /></span></div>
+        <h2 class="h-section" id="saugumas-h">Saugumas kiekviename žingsnyje</h2>
+        <p class="lead">Nuo skelbimo iki atsiliepimo žinote, kas ateina, kada ir ką daryti, jei kas nors ne taip.</p>
+      </div>
+
+      <SafetyBento />
+
+      <ul class="safe-facts" role="list">
+        {SAFE_FACTS.map((f) => (
+          <li class:list={['reveal', f.tone]}>
+            <span class="chip-icon"><Icon name={f.icon} weight="fill" /></span>
+            <b>{f.title}</b>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -332,109 +353,6 @@ for (let y = 0; y < QR_N; y++) {
     </div>
   </section>
 
-  <!-- ============================================================ TRUST BENTO -->
-  <section class="section" id="funkcijos" aria-labelledby="funkcijos-h" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="badge-tile tone-blue" aria-hidden="true"><span><Icon name="shield-check" size={24} /></span></div>
-        <h2 class="h-section" id="funkcijos-h">Sukurta taip, kad būtų ramu</h2>
-        <p class="lead">Jūsų adresas, pinigai ir laikas lieka jūsų rankose.</p>
-      </div>
-
-      <div class="bento">
-        <article class="card wide reveal">
-          <div class="bento-copy">
-            <h3 class="h-card">Adresas paslėptas, kol nepriimate pasiūlymo</h3>
-            <p class="sub">Skelbime matomas tik rajonas. Tikslus adresas ir įėjimo detalės saugomi užšifruoti ir parodomi tik tam, kurio pasiūlymą priimate.</p>
-          </div>
-          <div class="bento-visual" aria-hidden="true" style="padding:0;background:none">
-            <div class="addr-map">
-              <svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice">
-                <path d="M-20 60 C 80 20, 160 140, 260 110 S 420 30, 520 70" stroke="var(--map-water)" stroke-width="30" fill="none" stroke-linecap="round" />
-                <ellipse cx="400" cy="190" rx="90" ry="50" fill="var(--map-park)" />
-                <path d="M0 160 H480 M120 0 V240 M330 0 L300 240 M0 210 L480 140" stroke="var(--map-street)" stroke-width="7" fill="none" />
-              </svg>
-              <div class="addr-zone"><b>Žirmūnai</b></div>
-              <div class="addr-lock">
-                <Icon name="lock-simple" size={18} />
-                <span><b>Tikslus adresas paslėptas.</b> Jis atsiras priėmus pasiūlymą.</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h3 class="h-card">Kiekvieną darbą peržiūri žmogus</h3>
-            <p class="sub">Prieš darbui pasirodant kitiems, jį peržiūri Verko komanda.</p>
-          </div>
-          <div class="bento-visual" aria-hidden="true">
-            <ol class="timeline" role="list">
-              <li style="--k:0"><Icon name="check-circle" size={18} weight="fill" /> Paskelbta <time class="num">09:12</time></li>
-              <li style="--k:1"><Icon name="check-circle" size={18} weight="fill" /> Peržiūrėta <time class="num">09:20</time></li>
-              <li class="live" style="--k:2"><Icon name="bell" size={18} weight="fill" /> Matoma kaimynams <time class="num">dabar</time></li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h3 class="h-card">Atvykimas patvirtinamas QR kodu</h3>
-            <p class="sub">Atvykęs padėjėjas nuskenuoja kodą, todėl abu žinote, kad darbas prasidėjo.</p>
-          </div>
-          <div class="bento-visual" aria-hidden="true">
-            <div class="qr-card">
-              <div class="qr-wrap">
-                <svg class="qr" viewBox={`0 0 ${QR_N} ${QR_N}`} shape-rendering="crispEdges">
-                  {qrCells.map(([x, y]) => <rect x={x} y={y} width="1" height="1" />)}
-                </svg>
-              </div>
-              <p><Icon name="check-circle" size={16} weight="fill" /> Darbas prasidėjo · <span class="num">10:02</span></p>
-            </div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h3 class="h-card">Matote, kas atvyks</h3>
-            <p class="sub">Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir atliktų darbų nuotraukas.</p>
-          </div>
-          <div class="bento-visual shot-frame">
-            <Image
-              src={phoneProfile}
-              alt="Padėjėjo profilio antraštė: @mantas.k, įvertinimas 4,9 ir trumpas aprašymas"
-              width={640}
-              height={445}
-              format="webp"
-              quality={80}
-              loading="lazy"
-              class="shot-phone"
-            />
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="bento-copy">
-            <h3 class="h-card">Viskas aptariama pokalbyje</h3>
-            <p class="sub">Klausimus, nuotraukas ir atvykimo laiką derinate pokalbyje programėlėje.</p>
-          </div>
-          <div class="bento-visual shot-frame">
-            <Image
-              src={phoneChat}
-              alt="Pokalbio ištrauka: trys žinutės apie atvykimą, priemones ir langų valymą"
-              width={640}
-              height={336}
-              format="webp"
-              quality={80}
-              loading="lazy"
-              class="shot-phone"
-            />
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- ============================================================ HELPERS (dark band) -->
   <section class="section band theme-dark" id="padejejams" aria-labelledby="padejejams-h">
     <div class="wrap band-grid">
@@ -460,16 +378,7 @@ for (let y = 0; y < QR_N; y++) {
       </div>
 
       <div class="map-card reveal">
-        <Image
-          src={phoneMap}
-          alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“"
-          width={640}
-          height={653}
-          format="webp"
-          quality={80}
-          loading="lazy"
-          class="map-shot"
-        />
+        <AppPhone src={phoneMap} alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“" full />
         <a class="btn btn-primary btn-sm map-cta" href={APP.helpers}>Rodyti darbus netoliese</a>
       </div>
     </div>

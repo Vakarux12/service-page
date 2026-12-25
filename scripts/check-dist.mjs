@@ -58,7 +58,8 @@ for (const f of files) {
 
   // images: alt + width + height on every <img>
   for (const img of html.match(/<img\b[^>]*>/g) || []) {
-    if (!/\salt="/.test(img)) err(page, `img without alt: ${img.slice(0, 80)}`);
+    // a bare `alt` is alt="" (a decorative image), the minifier writes it that way
+    if (!/\salt(="|[\s>/])/.test(img)) err(page, `img without alt: ${img.slice(0, 80)}`);
     if (!/\swidth="\d+"/.test(img) || !/\sheight="\d+"/.test(img)) err(page, `img without width/height: ${img.slice(0, 80)}`);
   }
 

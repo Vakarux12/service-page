@@ -9,7 +9,6 @@ interface Props {
 const { onlyBusiness = false } = Astro.props;
 ---
 <div class="phone-biz" data-only={onlyBusiness ? 'business' : undefined}>
-  <div class="phone-biz-status"><span class="num">9:41</span><span>●●●</span></div>
   <p class="phone-biz-hello">Labas, Administratoriau</p>
   <p class="phone-biz-title">Namo darbų lenta</p>
   <p class="phone-biz-sub">Žirmūnai · aktyvūs daugiabučių objektai</p>
@@ -35,5 +34,13 @@ const { onlyBusiness = false } = Astro.props;
       </div>
       <b>Išvežti sofą prie konteinerių</b>
     </div>
+    <div class="biz-item">
+      <div class="biz-item-top">
+        <span>Verkių g. 29 · 2 laiptinė</span>
+        <span class="biz-tag ok">✓ QR 07:18</span>
+      </div>
+      <b>Pakeisti laiptinės lemputes</b>
+    </div>
   </div>
+  <span class="biz-add">Nauja užduotis</span>
 </div>

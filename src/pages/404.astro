@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { APP } from '../config';
+import { OPEN_APP } from '../config';
 ---
 <Base
   title="Puslapis nerastas | Home by Verko"
-  description="Tokio puslapio nėra. Grįžkite į pradžią arba paskelbkite darbą Home by Verko."
+  description="Tokio puslapio nėra. Grįžkite į pradžią arba atidarykite Home by Verko programėlę."
   path="/404"
   crumbs={[{ name: 'Pradžia', path: '/' }]}
   noindex
@@ -16,7 +16,7 @@ import { APP } from '../config';
       <p class="lead">Galbūt nuoroda pasikeitė. Pradėkite iš naujo.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/">Į pradžią</a>
-        <a class="btn btn-ghost" href={APP.post}>Paskelbti darbą</a>
+        <a class="btn btn-ghost" {...OPEN_APP}>Atidaryti programėlę</a>
       </div>
     </div>
   </section>

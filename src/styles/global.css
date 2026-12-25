@@ -716,7 +716,15 @@ button {
     padding-top: 160px;
   }
 }
+/* the search panel opens over the phone below */
+.find-slot {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
 .hero-copy {
+  position: relative;
+  z-index: 5;
   display: grid;
   justify-items: center;
   gap: 20px;
@@ -837,58 +845,141 @@ button {
   }
 }
 
-.phone {
+/* iPhone (components/Iphone.astro). --u is one point of a 440 pt wide screen. */
+.iphone {
+  --w: min(300px, 74vw);
+  --u: calc(var(--w) / 466);
   position: relative;
-  width: min(300px, 100%);
-  height: auto;
-  padding: 8px;
-  border-radius: 26px;
-  background: #0f120e;
-  box-shadow:
-    inset 0 0 0 1.5px #3a3f37,
-    0 40px 80px -30px rgba(16, 20, 14, 0.45);
   flex: none;
+  width: var(--w);
+  filter: drop-shadow(0 calc(34 * var(--u)) calc(34 * var(--u)) rgba(8, 30, 26, 0.28));
 }
-.phone-screen {
+.ip-edge {
   position: relative;
-  height: auto;
-  border-radius: 18px;
+  padding: calc(3.5 * var(--u));
+  border-radius: calc(75 * var(--u));
+  background: linear-gradient(125deg, #d9dcd6 0%, #8d938b 9%, #51564f 24%, #7b8179 48%, #3c403a 70%, #a4aaa2 90%, #e3e6e0 100%);
+}
+.ip-bezel {
+  padding: calc(9.5 * var(--u));
+  border-radius: calc(71.5 * var(--u));
+  background: #060706;
+  box-shadow: inset 0 0 0 calc(1.2 * var(--u)) #2b2e2a;
+}
+.ip-screen {
+  position: relative;
+  aspect-ratio: 440 / 956;
+  border-radius: calc(62 * var(--u));
   overflow: hidden;
   background: var(--bg);
-  line-height: 0;
+  isolation: isolate;
 }
-.phone-screen img {
+.ip-screen > img {
+  display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
-  display: block;
 }
-.bento-visual.shot-frame {
-  min-height: 0;
-  padding: 12px;
-  background: transparent;
-}
-/* Pre-cropped to the relevant UI. height:auto keeps that crop intact. */
-.shot-phone,
-.map-shot {
-  width: min(100%, 340px);
-  height: auto;
-  margin-inline: auto;
-  object-fit: contain;
-  border-radius: 16px;
-  display: block;
-}
-.phone-notch {
+.ip-status {
   position: absolute;
-  top: 10px;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(62 * var(--u));
+  padding: calc(3 * var(--u)) calc(34 * var(--u)) 0 calc(54 * var(--u));
+  font-size: calc(18 * var(--u));
+  font-weight: 650;
+  line-height: 1;
+  color: #0f120e;
+  /* keeps the clock readable over the map */
+  background: linear-gradient(#f4f5f1 30%, rgba(244, 245, 241, 0));
+}
+.ip-status svg {
+  width: calc(80 * var(--u));
+  height: auto;
+}
+.ip-island {
+  position: absolute;
+  z-index: 3;
+  top: calc(13 * var(--u));
   left: 50%;
+  width: calc(124 * var(--u));
+  height: calc(36 * var(--u));
   translate: -50% 0;
-  width: 92px;
-  height: 26px;
+  border-radius: 999px;
+  /* the camera lens, right end of the island */
+  background:
+    radial-gradient(circle at calc(100% - 18 * var(--u)) 50%, #27406b 0 calc(2.5 * var(--u)), #10151f calc(3.5 * var(--u)) calc(7 * var(--u)), transparent calc(7.6 * var(--u))),
+    #000;
+}
+.ip-home {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(8 * var(--u));
+  left: 50%;
+  width: calc(144 * var(--u));
+  height: calc(5 * var(--u));
+  translate: -50% 0;
   border-radius: 999px;
   background: #0f120e;
-  z-index: 4;
 }
+.ip-btn {
+  position: absolute;
+  left: calc(-3.5 * var(--u));
+  width: calc(6 * var(--u));
+  border-radius: calc(2.5 * var(--u));
+  background: linear-gradient(90deg, #b4b9b1, #4b504a);
+}
+.ip-action {
+  top: calc(172 * var(--u));
+  height: calc(34 * var(--u));
+}
+.ip-up {
+  top: calc(238 * var(--u));
+  height: calc(64 * var(--u));
+}
+.ip-down {
+  top: calc(318 * var(--u));
+  height: calc(64 * var(--u));
+}
+.ip-power {
+  left: auto;
+  right: calc(-3.5 * var(--u));
+  top: calc(268 * var(--u));
+  height: calc(102 * var(--u));
+  background: linear-gradient(90deg, #4b504a, #b4b9b1);
+}
+.iphone-cut {
+  --w: min(272px, 72vw);
+}
+.iphone-cut .ip-edge {
+  padding-bottom: 0;
+  border-radius: calc(75 * var(--u)) calc(75 * var(--u)) 0 0;
+}
+.iphone-cut .ip-bezel {
+  padding-bottom: 0;
+  border-radius: calc(71.5 * var(--u)) calc(71.5 * var(--u)) 0 0;
+}
+.iphone-cut .ip-screen {
+  aspect-ratio: auto;
+  border-radius: calc(62 * var(--u)) calc(62 * var(--u)) 0 0;
+}
+/* The phone's half of a card: brand gradient out to the card's edges, phone standing on its bottom. */
+.phone-dock {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  flex: 1;
+  margin: 0 -26px -26px;
+  padding-top: 34px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #d4f27a, #7be3a8 50%, #46c7c2);
+}
+.bento > article:last-child .phone-dock {
+  background: linear-gradient(240deg, #d4f27a, #7be3a8 50%, #46c7c2);
+}
+
 .screen {
   position: absolute;
   inset: 0;
@@ -1630,44 +1721,139 @@ button {
   padding: 20px;
 }
 
-/* Address map */
-.addr-map {
+.bento > article:not(.wide) > .bento-visual {
+  flex: 1;
+}
+
+/* Safety section */
+.bento h4 {
+  margin: 0;
+}
+.shield {
   position: relative;
-  width: 100%;
-  height: 240px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--map-land);
-}
-.addr-map > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.addr-zone {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  translate: -50% -50%;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--moss) 16%, transparent);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--moss) 55%, transparent);
   display: grid;
   place-items: center;
+  width: 84px;
+  height: 84px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .addr-zone::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--moss) 55%, transparent);
-    animation: ping 3.2s var(--expo) infinite;
+.shield > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 26px;
+  background: var(--grad);
+  color: #0f120e;
+  box-shadow: 0 18px 36px -14px rgba(20, 130, 110, 0.55);
+}
+.shield > i {
+  position: absolute;
+  inset: 4px;
+  border-radius: 26px;
+  border: 2px solid #7be3a8;
+  opacity: 0;
+}
+.phase {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 4px;
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--t-primary);
+}
+.phase:first-child {
+  margin-top: 0;
+}
+.phase > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--green-bg);
+  color: var(--green-ink);
+}
+@media (min-width: 760px) {
+  .phase {
+    grid-column: 1 / -1;
+  }
+  .bento .help-card {
+    align-items: stretch;
+  }
+  .help-card .bento-copy {
+    align-content: center;
+  }
+  .help-card .phone-dock {
+    margin: -26px -26px -26px 0;
   }
 }
+.help-112 {
+  font-size: 14px;
+  color: var(--t-secondary);
+}
+.help-112 a {
+  font-weight: 650;
+  color: var(--t-primary);
+}
+.safe-facts {
+  display: grid;
+  gap: 20px 28px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 620px) {
+  .safe-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1040px) {
+  .safe-facts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.safe-facts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.safe-facts .chip-icon {
+  flex: none;
+}
+.safe-facts b {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t-primary);
+}
+.pill-shield {
+  display: inline-flex;
+  color: var(--moss);
+}
+/* two safety notes beside the hero phone, only where there is room */
+.float.float-safe {
+  display: none;
+  width: auto;
+  padding: 12px 18px 12px 12px;
+}
+@media (min-width: 760px) {
+  .stage .float.float-safe {
+    display: block;
+  }
+  .stage .float-offer.float-safe {
+    top: 150px;
+    right: calc(50% + 128px);
+  }
+  .stage .float-booked.float-safe {
+    top: 330px;
+    left: calc(50% + 128px);
+  }
+  .hero:not([data-side='need']) .stage .float.float-safe {
+    display: none;
+  }
+}
+
 @keyframes ping {
   from {
     transform: scale(0.7);
@@ -1677,112 +1863,6 @@ button {
     transform: scale(1.35);
     opacity: 0;
   }
-}
-.addr-zone b {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--card);
-  box-shadow: var(--lift);
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--t-primary);
-}
-.addr-lock {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 16px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  backdrop-filter: blur(22px) saturate(1.6);
-  box-shadow: inset 0 0 0 1px var(--card-border);
-  font-size: 13px;
-  color: var(--t-body);
-}
-.addr-lock .icon {
-  color: var(--t-primary);
-  flex: none;
-}
-.addr-lock b {
-  color: var(--t-primary);
-  font-weight: 600;
-}
-
-/* Review timeline */
-.timeline {
-  width: 100%;
-  max-width: 320px;
-  display: grid;
-  gap: 2px;
-  padding: 8px 14px;
-  border-radius: 18px;
-  background: var(--card);
-  box-shadow: var(--lift);
-  list-style: none;
-}
-.timeline li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  font-size: 14px;
-  color: var(--t-primary);
-}
-.timeline li + li {
-  border-top: 1px solid var(--card-border);
-}
-.timeline .icon {
-  color: var(--moss);
-  flex: none;
-}
-.timeline time {
-  margin-left: auto;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--t-meta);
-  font-variant-numeric: tabular-nums;
-}
-.timeline .live {
-  color: var(--amber-text);
-  font-weight: 600;
-}
-.timeline .live .icon {
-  color: var(--amber);
-}
-
-/* QR */
-.qr-card {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  padding: 18px;
-  border-radius: 20px;
-  background: var(--card);
-  box-shadow: var(--lift);
-}
-.qr {
-  width: 128px;
-  height: 128px;
-  padding: 8px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(16, 20, 14, 0.08);
-}
-.qr rect {
-  fill: #0f120e;
-}
-.qr-card p {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--moss);
 }
 
 /* Helper profile */
@@ -2254,21 +2334,14 @@ button {
 /* ------------------------------------------------------------------ business phone + float positions */
 
 .phone-biz {
-  padding: 20px 14px 16px;
+  min-height: 100%;
+  padding: 58px 16px 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   line-height: 1.4;
   text-align: left;
   background: var(--bg);
-}
-.phone-biz-status {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 650;
-  color: var(--t-primary);
-  margin-bottom: 2px;
 }
 .phone-biz-hello {
   font-size: 12px;
@@ -2286,6 +2359,17 @@ button {
 .phone-biz-sub {
   font-size: 12px;
   color: var(--t-secondary);
+}
+.biz-add {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  margin-top: auto;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #d4f27a, #7be3a8 50%, #46c7c2);
+  color: #0f120e;
+  font-size: 14px;
+  font-weight: 650;
 }
 .biz-list {
   display: grid;

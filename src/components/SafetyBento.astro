@@ -1,0 +1,272 @@
+---
+/**
+ * Safety, shown instead of told: a real app screen plus a drawing of how the protection works.
+ * The drawings are decoration (aria-hidden); the heading and line beside them say the same thing.
+ * Only claims the backend enforces, see the note at the top of index.astro.
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import AppPhone from './AppPhone.astro';
+import phoneProfile from '../assets/screenshots/phone-profile.jpg';
+import phoneCode from '../assets/screenshots/phone-code.jpg';
+import phoneChat from '../assets/screenshots/phone-chat.jpg';
+import phoneReport from '../assets/screenshots/phone-report.jpg';
+import windows from '../assets/jobs/langu_valymas.jpg';
+import flat from '../assets/jobs/buto_valymas.jpg';
+import deep from '../assets/jobs/generalinis_valymas.jpg';
+import furniture from '../assets/jobs/baldu_surinkimas.jpg';
+
+const QUEUE = [
+  { img: windows, title: 'Langų valymas', ok: true },
+  { img: null, title: '„Pirma atsiųskite avansą“', ok: false },
+  { img: furniture, title: 'Baldų surinkimas', ok: true },
+];
+---
+
+<div class="bento safe-bento">
+  <h3 class="phase reveal"><span><Icon name="eye" size={18} weight="fill" /></span>Prieš darbą</h3>
+
+  <article class="card full reveal">
+    <div class="bento-copy">
+      <h4 class="h-card">Adresą mato tik jūsų pasirinktas padėjėjas</h4>
+      <p class="sub">Visi kiti mato tik rajoną.</p>
+    </div>
+    <div class="sv-maps" aria-hidden="true">
+      {[false, true].map((open) => (
+        <div class:list={['sv-map', open && 'open']}>
+          <svg viewBox="0 0 480 280" preserveAspectRatio="xMidYMid slice">
+            <path d="M-20 60 C 80 20, 160 140, 260 110 S 420 30, 520 70" stroke="var(--map-water)" stroke-width="30" fill="none" stroke-linecap="round" />
+            <ellipse cx="400" cy="210" rx="90" ry="50" fill="var(--map-park)" />
+            <path d="M0 170 H480 M120 0 V280 M330 0 L290 280 M0 230 L480 150" stroke="var(--map-street)" stroke-width="7" fill="none" />
+          </svg>
+          <span class="sv-who"><Icon name={open ? 'user-check' : 'users-three'} size={16} weight="fill" /> {open ? 'Mato jūsų padėjėjas' : 'Mato visi kaimynai'}</span>
+          {open ? <span class="sv-pin"><Icon name="house" size={22} weight="fill" /></span> : <span class="sv-zone"><b>Žirmūnai</b></span>}
+          <div class="sv-addr">
+            <Icon name={open ? 'lock-simple-open' : 'lock-simple'} size={20} weight="fill" />
+            {open
+              ? <span><b>Pavyzdžio g. 12–8</b><small>Durų kodas 24B</small></span>
+              : <span><i style="width:128px"></i><i style="width:84px"></i></span>}
+          </div>
+        </div>
+      ))}
+      <span class="sv-step"><Icon name="check" size={16} weight="bold" /> Priėmėte pasiūlymą</span>
+    </div>
+  </article>
+
+  <article class="card reveal">
+    <div class="bento-copy">
+      <h4 class="h-card">Kiekvieną darbą peržiūri žmogus</h4>
+      <p class="sub">Kaimynai jį pamato tik po patikros.</p>
+    </div>
+    <div class="bento-visual" aria-hidden="true">
+      <ul class="sv-queue" role="list">
+        {QUEUE.map((j, k) => (
+          <li class:list={[!j.ok && 'no']} style={`--k:${k}`}>
+            {j.img ? <Image src={j.img} alt="" width={88} height={88} /> : <span class="sv-warn"><Icon name="warning" size={22} weight="fill" /></span>}
+            <b>{j.title}</b>
+            <em><Icon name={j.ok ? 'check' : 'x'} size={14} weight="bold" /> {j.ok ? 'Tinka' : 'Stop'}</em>
+          </li>
+        ))}
+        <span class="sv-lens"><Icon name="magnifying-glass" size={26} weight="bold" /></span>
+      </ul>
+    </div>
+  </article>
+
+  <article class="card reveal">
+    <div class="bento-copy">
+      <h4 class="h-card">Žinote, kas ateis</h4>
+      <p class="sub">Viską matote prieš priimdami pasiūlymą.</p>
+    </div>
+    <div class="phone-dock">
+      <AppPhone src={phoneProfile} alt="Padėjėjo Manto profilis: nuotrauka, įvertinimas 4,9, 38 atsiliepimai ir 52 atlikti darbai" />
+      <ul class="sv-over sv-id" role="list" aria-hidden="true">
+        <li style="--k:0"><span class="sv-ic"><Icon name="seal-check" size={30} weight="fill" /></span><small>Telefonas patvirtintas</small></li>
+        <li style="--k:1"><span class="sv-ic star"><Icon name="star" size={30} weight="fill" /></span><small>Vertina tik po darbo</small></li>
+        <li style="--k:2"><span class="sv-thumbs">{[deep, windows, flat].map((s) => <Image src={s} alt="" width={96} height={96} />)}</span><small>Darbų nuotraukos</small></li>
+      </ul>
+    </div>
+  </article>
+
+  <h3 class="phase reveal"><span><Icon name="house" size={18} weight="fill" /></span>Darbo dieną</h3>
+
+  <article class="card reveal">
+    <div class="bento-copy">
+      <h4 class="h-card">Prie durų patikrinate, ar tai jis</h4>
+      <p class="sub">Nuskenuojate padėjėjo kodą. Jis keičiasi kas 30 sekundžių.</p>
+    </div>
+    <div class="phone-dock">
+      <AppPhone src={phoneCode} alt="Padėjėjo telefonas: „Parodykite šį kodą“, atvykimo QR kodas ir skaičiai 482 913" />
+      <div class="sv-over sv-scan" aria-hidden="true">
+        <span class="sv-frame"><Icon name="qr-code" size={44} /><i></i></span>
+        <span class="sv-timer"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" /><circle class="run" cx="18" cy="18" r="15" pathLength="100" /></svg><b>30 s</b></span>
+        <span class="sv-ok"><Icon name="check-circle" size={40} weight="fill" /><b>Mantas<br />atvyko</b></span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal">
+    <div class="bento-copy">
+      <h4 class="h-card">Žinutės saugomos užšifruotos</h4>
+      <p class="sub">O jūsų numerį mato tik pasirinktas padėjėjas.</p>
+    </div>
+    <div class="phone-dock">
+      <AppPhone src={phoneChat} alt="Pokalbis su Mantu apie generalinį buto valymą: žinutės apie skelbimą, atvykimo laiką ir priemones" />
+      <div class="sv-over sv-chat" aria-hidden="true">
+        <p class="sv-bubble">Kodas 24B</p>
+        <span class="sv-key"><Icon name="lock-simple" size={20} weight="fill" /></span>
+        <p class="sv-cipher">9fK2xQ7mZ0bTq4L</p>
+        <div class="sv-tel"><Icon name="phone" size={18} weight="fill" /><span>+370 6<i>•• •••••</i></span><em><Icon name="eye-slash" size={16} weight="bold" /> Paslėptas</em></div>
+      </div>
+    </div>
+  </article>
+
+  <h3 class="phase reveal"><span><Icon name="flag" size={18} weight="fill" /></span>Jei kas nors ne taip</h3>
+
+  <article class="card wide help-card reveal">
+    <div class="bento-copy">
+    <ul class="sv-help" role="list">
+      <li style="--k:0">
+        <div class="sv-pic" aria-hidden="true">
+          <span class="sv-btn"><Icon name="flag" size={18} weight="fill" /> Pranešti</span>
+          <span class="sv-dots"></span>
+          <span class="sv-team"><Icon name="headset" size={26} weight="fill" /></span>
+        </div>
+        <div><h4 class="h-card">Praneškite</h4>
+        <p class="sub">Konfidencialiai gaus Verko komanda. Pažeidėjų paskyras galime sustabdyti.</p></div>
+      </li>
+      <li style="--k:1">
+        <div class="sv-pic" aria-hidden="true">
+          <span class="sv-me"><Icon name="user" size={26} weight="fill" /></span>
+          <span class="sv-dots cut"><Icon name="prohibit" size={30} weight="bold" /></span>
+          <span class="sv-me off"><Icon name="user" size={26} weight="fill" /></span>
+        </div>
+        <div><h4 class="h-card">Užblokuokite</h4>
+        <p class="sub">Nebegalėsite vienas kitam rašyti.</p></div>
+      </li>
+      <li style="--k:2">
+        <div class="sv-pic" aria-hidden="true">
+          <Image class="sv-shot" src={windows} alt="" width={144} height={144} />
+          <span class="sv-dots"></span>
+          <span class="sv-team"><Icon name="scales" size={26} weight="fill" /></span>
+        </div>
+        <div><h4 class="h-card">Darbas atliktas ne taip?</h4>
+        <p class="sub">Pridėkite nuotraukų, problemą peržiūrės Verko žmogus.</p></div>
+      </li>
+    </ul>
+    <p class="help-112">Gresia pavojus? Pirmiausia skambinkite <a href="tel:112">112</a>.</p>
+    </div>
+    <div class="phone-dock">
+      <AppPhone src={phoneReport} alt="Padėjėjo profilio meniu su mygtukais „Pranešti apie žmogų“ ir „Blokuoti“" />
+    </div>
+  </article>
+</div>
+
+<style is:global>
+  .safe-bento .full { grid-column: 1 / -1; }
+  .safe-bento small { font-size: 13px; line-height: 1.35; color: var(--t-secondary); }
+  .safe-bento .bento-visual { min-height: 300px; padding: 16px; }
+
+  /* the drawing floats over the lower, cropped part of the real phone */
+  .safe-bento .phone-dock { position: relative; }
+  .sv-over { position: absolute; inset: auto 14px 14px; z-index: 3; margin: 0; padding: 14px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow), inset 0 0 0 1px var(--card-border); list-style: none; }
+
+  /* two maps: what everybody sees, what the chosen helper sees */
+  .sv-maps { position: relative; display: grid; gap: 44px; }
+  .sv-map { position: relative; height: 260px; border-radius: 18px; overflow: hidden; background: var(--map-land); }
+  .sv-map.open { box-shadow: 0 0 0 2px var(--moss); }
+  .sv-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sv-who { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: var(--card); box-shadow: var(--lift); font-size: 13px; font-weight: 650; color: var(--t-primary); }
+  .sv-map.open .sv-who { background: var(--green-bg); color: var(--green-ink); }
+  .sv-zone { position: absolute; left: 50%; top: 48%; translate: -50% -50%; display: grid; place-items: center; width: 136px; height: 136px; border-radius: 50%; background: color-mix(in srgb, var(--moss) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--moss) 55%, transparent); }
+  .sv-zone b { padding: 4px 10px; border-radius: 99px; background: var(--card); font-size: 13px; color: var(--t-primary); }
+  .sv-pin { position: absolute; left: 50%; top: 46%; translate: -50% -50%; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50% 50% 50% 8px; rotate: -45deg; background: var(--grad); color: #0f120e; box-shadow: var(--shadow); }
+  .sv-pin .icon { rotate: 45deg; }
+  .sv-addr { position: absolute; inset: auto 12px 12px; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px; border-radius: 16px; background: var(--card); box-shadow: var(--lift); color: var(--t-secondary); }
+  .sv-addr > span { display: grid; gap: 2px; }
+  .sv-addr b { font-size: 15px; color: var(--t-primary); }
+  .sv-addr i { height: 11px; margin: 2px 0; border-radius: 6px; background: var(--line-strong); }
+  .sv-map.open .sv-addr > .icon { color: var(--moss); }
+  .sv-step { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 99px; background: var(--ink); color: var(--on-ink); font-size: 13px; font-weight: 650; white-space: nowrap; box-shadow: 0 0 0 5px var(--card); }
+  @media (min-width: 760px) { .sv-maps { grid-template-columns: 1fr 1fr; gap: 16px; } }
+
+  /* jobs under the magnifier */
+  .sv-queue { position: relative; display: grid; gap: 10px; width: 100%; max-width: 350px; margin: 0; padding: 0; list-style: none; }
+  .sv-queue li { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 18px; background: var(--card); box-shadow: var(--lift); }
+  .sv-queue img, .sv-warn { flex: none; width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+  .sv-warn { display: grid; place-items: center; background: var(--amber-bg); color: var(--amber-text); }
+  .sv-queue b { flex: 1; min-width: 0; font-size: 14px; line-height: 1.25; font-weight: 600; color: var(--t-primary); }
+  .sv-queue em { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 99px; background: var(--green-bg); color: var(--green-ink); font-size: 13px; font-style: normal; font-weight: 650; }
+  .sv-queue .no em { background: var(--amber-bg); color: var(--amber-text); }
+  .sv-queue .no b { color: var(--t-secondary); text-decoration: line-through; }
+  .sv-lens { position: absolute; left: 34px; top: 0; display: none; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--grad); color: #0f120e; box-shadow: var(--shadow); }
+
+  /* who is coming */
+  .sv-id { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sv-id li { display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; }
+  .sv-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 17px; background: var(--green-bg); color: var(--moss); }
+  .sv-ic.star { background: var(--amber-bg); color: var(--amber); }
+  .sv-thumbs { display: flex; height: 52px; align-items: center; }
+  .sv-thumbs img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 3px var(--card); }
+  .sv-thumbs img + img { margin-left: -16px; }
+
+  /* scan, countdown, confirmed */
+  .sv-scan { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sv-frame { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; border: 3px solid var(--moss); color: var(--t-primary); overflow: hidden; }
+  .sv-frame i { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--moss); opacity: 0; }
+  .sv-timer { position: relative; display: grid; place-items: center; width: 60px; height: 60px; font-size: 13px; color: var(--t-primary); }
+  .sv-timer svg { position: absolute; inset: 0; rotate: -90deg; fill: none; stroke: var(--higher); stroke-width: 3.5; }
+  .sv-timer .run { stroke: var(--moss); stroke-dasharray: 100; stroke-dashoffset: 30; }
+  .sv-ok { display: flex; align-items: center; gap: 8px; padding: 10px 14px 10px 10px; border-radius: 18px; background: var(--green-bg); color: var(--moss); }
+  .sv-ok b { font-size: 14px; line-height: 1.2; color: var(--t-primary); }
+
+  /* readable in the chat, scrambled where it is stored */
+  .sv-chat { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 12px 8px; }
+  .sv-chat p { margin: 0; font-size: 14px; white-space: nowrap; }
+  .sv-bubble { padding: 10px 13px; border-radius: 17px 17px 5px; background: var(--ink); color: var(--on-ink); }
+  .sv-key { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; background: var(--grad); color: #0f120e; }
+  .sv-chat .sv-cipher { min-width: 0; padding: 10px 12px; border-radius: 13px; border: 1.5px dashed var(--line-strong); font: 500 13px/1.3 ui-monospace, monospace; color: var(--t-secondary); overflow: hidden; }
+  .sv-tel { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--card-border); font-size: 14px; font-weight: 600; color: var(--t-primary); }
+  .sv-tel > .icon { color: var(--moss); }
+  .sv-tel i { font-style: normal; color: var(--t-meta); }
+  .sv-tel em { display: flex; align-items: center; gap: 5px; margin-left: auto; font-size: 13px; font-style: normal; color: var(--t-secondary); }
+
+  /* three ways out */
+  .sv-help { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+  .sv-help li, .sv-help li > div:last-child { display: grid; gap: 6px; align-content: start; }
+  .sv-pic { display: flex; align-items: center; justify-content: center; gap: 10px; height: 136px; margin-bottom: 10px; padding: 0 14px; border-radius: 18px; background: var(--higher); }
+  .sv-btn { display: flex; align-items: center; gap: 6px; padding: 12px 14px; border-radius: 99px; background: var(--card); box-shadow: var(--lift); color: #b42318; font-size: 14px; font-weight: 650; }
+  .sv-dots { flex: 0 1 60px; min-width: 36px; height: 4px; background: radial-gradient(circle, var(--moss) 2px, transparent 2.5px) 0 50% / 12px 4px; }
+  .sv-dots.cut { position: relative; background-image: radial-gradient(circle, var(--t-disabled) 2px, transparent 2.5px); }
+  .sv-dots.cut .icon { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; background: var(--higher); color: #c4321f; }
+  .sv-team, .sv-me { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 19px; background: var(--grad); color: #0f120e; }
+  .sv-me { border-radius: 50%; background: var(--green-bg); color: var(--green-ink); }
+  .sv-me.off { background: var(--line-strong); color: var(--t-meta); }
+  .sv-shot { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; border: 4px solid var(--card); box-shadow: var(--lift); }
+  @media (min-width: 760px) { .sv-help { gap: 14px; } .sv-help li { grid-template-columns: 236px 1fr; align-items: center; gap: 18px; } .sv-pic { height: 104px; margin: 0; padding: 0 10px; gap: 8px; } }
+  @media (prefers-color-scheme: dark) { .sv-btn, .sv-dots.cut .icon { color: #ff9a8a; } }
+
+  /* Each drawing plays once when its card arrives and rests on the finished picture. */
+  @media (prefers-reduced-motion: no-preference) {
+    .safe-bento .in :is(.sv-step, .sv-map.open, .sv-pin, .sv-map.open .sv-addr, .sv-queue em, .sv-id li, .sv-ok, .sv-key, .sv-cipher, .sv-tel, .sv-dots, .sv-team, .sv-dots .icon) { animation: sv-in 0.8s var(--expo) var(--at, 0.5s) backwards; }
+    .safe-bento .in .sv-map.open { --at: 1.1s; }
+    .safe-bento .in .sv-pin { animation-name: sv-drop; --at: 1.5s; }
+    .safe-bento .in .sv-map.open .sv-addr { --at: 1.8s; }
+    .safe-bento .in .sv-queue em { --at: calc(0.9s + var(--k) * 0.75s); }
+    .safe-bento .in .sv-lens { display: grid; animation: sv-look 2.9s var(--ease-out) 0.3s both; }
+    .safe-bento .in .sv-id li { --at: calc(0.4s + var(--k) * 0.35s); }
+    .safe-bento .in .sv-frame i { animation: sv-beam 1.1s ease-in-out 0.7s 2 alternate; }
+    .safe-bento .in .sv-ok { --at: 2.7s; }
+    .safe-bento .in .sv-timer .run { animation: sv-run 30s linear infinite; }
+    .safe-bento .in .sv-key { --at: 0.8s; }
+    .safe-bento .in .sv-cipher { animation: sv-wipe 1.2s steps(26) 1.2s backwards; }
+    .safe-bento .in .sv-tel { --at: 2.1s; }
+    .safe-bento .in .sv-dots { animation-name: sv-wipe; --at: calc(0.6s + var(--k) * 0.3s); }
+    .safe-bento .in :is(.sv-team, .sv-dots .icon) { --at: calc(1s + var(--k) * 0.3s); }
+  }
+  @keyframes sv-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
+  @keyframes sv-drop { from { opacity: 0; transform: translate(34px, -34px); } }
+  @keyframes sv-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes sv-beam { from { top: 0; opacity: 1; } to { top: calc(100% - 3px); opacity: 1; } }
+  @keyframes sv-run { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+  @keyframes sv-look { 0% { opacity: 0; transform: translateY(4px); } 12%, 25% { opacity: 1; transform: translateY(4px); } 40%, 52% { transform: translateY(78px); } 68%, 85% { opacity: 1; transform: translateY(152px); } 100% { opacity: 0; transform: translateY(152px); } }
+</style>

@@ -1,0 +1,520 @@
+---
+/**
+ * Hero search: type what is needed, pick a job, and the app opens on it.
+ * Every row is rendered at build time; the script only orders and shows them.
+ * Without JS it is a plain form that opens the app's job form with the words in it.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { APP } from '../config';
+import { CAT_NAMES, JOBS } from '../lib/search.mjs';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/jobs/*.jpg', { eager: true });
+const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
+---
+<form class="find" action={`${APP.web}post`} method="get" role="search" data-web={APP.web} {...Astro.props}>
+  <input type="hidden" name="category" value="kita" />
+  <input type="hidden" name="from" value="site" />
+  <div class="find-bar">
+    <span class="find-sweep" aria-hidden="true"></span>
+    <div class="find-field">
+      <input
+        class="find-input" type="text" name="title" required maxlength="80" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="search"
+        aria-label="Ko reikia namuose?" placeholder="Ko reikia namuose?"
+        role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list"
+      />
+      <span class="find-hint" aria-hidden="true"></span>
+      <span class="find-opening" aria-hidden="true">Atidaroma programėlė</span>
+    </div>
+    <button class="find-clear" type="button" aria-label="Išvalyti" tabindex="-1"><Icon name="x" size={18} weight="bold" /></button>
+    <button class="find-go" type="submit" aria-label="Ieškoti">
+      <Icon name="magnifying-glass" size={22} weight="bold" class="find-lens" />
+      <Icon name="arrow-right" size={22} weight="bold" class="find-arrow" />
+    </button>
+  </div>
+  <div class="find-panel" inert>
+    <div class="find-in">
+      <p class="find-title">Ko gali prireikti</p>
+      <ul class="find-list" id="find-list" role="listbox" aria-label="Darbai">
+        {JOBS.map((j) => (
+          <li class="find-row" role="option" id={`find-${j.key}`} data-key={j.key} data-name={j.name} aria-selected="false" hidden>
+            <Image src={photo(j.key)} alt="" width={96} height={96} fit="cover" format="webp" quality={75} loading="lazy" />
+            <span><b>{j.name}</b><small>{CAT_NAMES[j.cat as keyof typeof CAT_NAMES]}</small></span>
+            <Icon name="arrow-right" size={18} class="find-row-go" />
+          </li>
+        ))}
+        <li class="find-row find-other" role="option" id="find-other" data-key="" aria-selected="false" hidden>
+          <span class="find-plus"><Icon name="plus" size={20} weight="bold" /></span>
+          <span><b class="find-words"></b><small>Kitas darbas, aprašykite savais žodžiais</small></span>
+          <Icon name="arrow-right" size={18} class="find-row-go" />
+        </li>
+      </ul>
+    </div>
+  </div>
+  <p class="sr-only" role="status"></p>
+</form>
+
+<script>
+  import { JOBS, jobUrl, otherUrl, rank, suggested } from '../lib/search.mjs';
+
+  const SHOWN = 5;
+  const EASE = 'cubic-bezier(0.32, 0.72, 0, 1)'; // --ease-out: glides, never bounces
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const isAndroid = /Android/i.test(navigator.userAgent);
+
+  document.querySelectorAll<HTMLFormElement>('.find').forEach((form) => {
+    const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
+    const input = $<HTMLInputElement>('.find-input');
+    const panel = $('.find-panel');
+    const inner = $('.find-in');
+    const list = $('.find-list');
+    const title = $('.find-title');
+    const other = $('.find-other');
+    const hint = $('.find-hint');
+    const status = $('[role=status]');
+    const web = form.dataset.web!;
+    const rows = new Map([...list.querySelectorAll<HTMLElement>('.find-row[id]')].map((r) => [r.dataset.key!, r]));
+    const popular = suggested(new Date().getMonth() + 1);
+    let open = false;
+    let active: HTMLElement | null = null;
+    let shown: HTMLElement[] = [];
+
+    function mark(row: HTMLElement | null) {
+      active?.setAttribute('aria-selected', 'false');
+      active = row;
+      row?.setAttribute('aria-selected', 'true');
+      if (row) input.setAttribute('aria-activedescendant', row.id);
+      else input.removeAttribute('aria-activedescendant');
+    }
+
+    /** Puts the fitting rows in order: the ones that stay glide to their new place, new ones come into focus. */
+    function render() {
+      const q = input.value.trim();
+      const found = q ? rank(q) : popular;
+      const keys = found.slice(0, q ? SHOWN - 1 : SHOWN);
+      const next = keys.map((k) => rows.get(k)!);
+      if (q.length > 2 || (q && !found.length)) next.push(other);
+      $('.find-words').textContent = `„${q}“`;
+      title.textContent = !q ? 'Ko gali prireikti' : found.length ? 'Darbai programėlėje' : 'Tokio darbo sąraše nėra';
+      form.classList.toggle('has-text', !!input.value);
+
+      const before = new Map(shown.map((r) => [r, r.offsetTop]));
+      for (const r of rows.values()) r.hidden = !next.includes(r);
+      list.append(...next);
+      shown = next;
+      panel.style.height = open ? `${inner.offsetHeight}px` : '';
+      if (open && !calm.matches) {
+        let fresh = 0;
+        for (const r of next) {
+          const was = before.get(r);
+          if (was === undefined) {
+            r.animate([{ opacity: 0, filter: 'blur(5px)', transform: 'translateY(14px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+              { duration: 480, delay: fresh++ * 35, easing: EASE, fill: 'backwards' });
+          } else if (was !== r.offsetTop) {
+            r.animate([{ transform: `translateY(${was - r.offsetTop}px)` }, { transform: 'none' }], { duration: 480, easing: EASE });
+          }
+        }
+      }
+      mark(q ? next[0] : null);
+      if (open) status.textContent = q ? `Rasta darbų: ${found.length}` : '';
+    }
+
+    function setOpen(on: boolean) {
+      if (on === open) return;
+      open = on;
+      form.classList.toggle('open', on);
+      panel.inert = !on;
+      input.setAttribute('aria-expanded', String(on));
+      if (on) shown = [];
+      render();
+      if (!on) { mark(null); return; }
+      // a phone keyboard takes half the screen, so the bar moves up under the menu
+      if (matchMedia('(pointer: coarse)').matches) form.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+    }
+
+    /** The gradient fills the bar from the button, then the app opens. */
+    function go(url: string, label: string) {
+      if (form.classList.contains('going')) return;
+      setOpen(false);
+      input.value = label;
+      input.blur();
+      form.classList.add('going', 'has-text');
+      status.textContent = 'Atidaroma programėlė';
+      setTimeout(() => { location.href = url; }, calm.matches ? 0 : 620);
+    }
+    const pick = (row: HTMLElement) => (row === other
+      ? go(otherUrl(web, input.value), input.value.trim())
+      : go(jobUrl(web, row.dataset.key!, isAndroid), row.dataset.name!));
+
+    input.addEventListener('focus', () => setOpen(true));
+    input.addEventListener('click', () => setOpen(true));
+    input.addEventListener('input', () => { if (open) render(); else setOpen(true); });
+    // the press is not a blur, so a tap on a row is never lost to the panel closing
+    panel.addEventListener('mousedown', (e) => e.preventDefault());
+    list.addEventListener('click', (e) => { const r = (e.target as Element).closest<HTMLElement>('.find-row'); if (r) pick(r); });
+    list.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = (e.target as Element).closest<HTMLElement>('.find-row');
+      if (r && r !== active) mark(r);
+    });
+    $('.find-clear').addEventListener('click', () => { input.value = ''; input.focus(); render(); });
+    document.addEventListener('pointerdown', (e) => { if (!form.contains(e.target as Node)) setOpen(false); });
+    form.addEventListener('focusout', (e) => { if (e.relatedTarget && !form.contains(e.relatedTarget as Node)) setOpen(false); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (active) pick(active); else input.focus();
+    });
+    // an empty bar has nothing to send, the button just starts the search
+    input.required = false;
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { if (open) { e.preventDefault(); setOpen(false); } return; }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      if (!open) { setOpen(true); return; }
+      const at = active ? shown.indexOf(active) : -1;
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      mark(shown[at < 0 ? (step > 0 ? 0 : shown.length - 1) : (at + step + shown.length) % shown.length]);
+    });
+    // back from the app: the bar is ready again
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      form.classList.remove('going');
+      input.value = '';
+      render();
+    });
+
+    // At rest the bar shows one job after another, each melting into the next.
+    const names = popular.slice(0, 6).map((k) => JOBS.find((j) => j.key === k)!.name);
+    let turn = 0;
+    function say() {
+      const old = hint.lastElementChild;
+      const el = document.createElement('span');
+      el.textContent = names[turn++ % names.length];
+      hint.append(el);
+      if (!old) return;
+      old.className = 'out';
+      old.addEventListener('animationend', () => old.remove(), { once: true });
+    }
+    form.classList.add('ready');
+    say();
+    render();
+    if (!calm.matches) setInterval(() => {
+      if (!document.hidden && !open && !input.value && form.offsetParent) say();
+    }, 2800);
+  });
+</script>
+
+<style is:global>
+  .find {
+    position: relative;
+    z-index: 5;
+    width: min(34rem, 100%);
+    text-align: left;
+    scroll-margin-top: 96px;
+  }
+  .find-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 68px;
+    padding: 0 9px 0 26px;
+    border-radius: 34px;
+    background: var(--card);
+    box-shadow:
+      inset 0 0 0 1px var(--card-border),
+      var(--lift);
+    overflow: hidden;
+    cursor: text;
+    transition: box-shadow 0.5s var(--ease-out);
+  }
+  .find.open .find-bar,
+  .find-bar:hover {
+    box-shadow:
+      inset 0 0 0 1px var(--line-strong),
+      var(--shadow);
+  }
+  .find-field {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+  }
+  .find-input,
+  .find-hint,
+  .find-opening {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--t-primary);
+  }
+  .find-input {
+    border: 0;
+    padding: 0;
+    outline: none;
+    background: none;
+    caret-color: var(--moss);
+    text-overflow: ellipsis;
+  }
+  .find-input::placeholder {
+    color: var(--t-meta);
+    opacity: 1;
+    font-weight: 500;
+    transition: opacity 0.35s var(--ease-out);
+  }
+  .find.ready:not(.open) .find-input::placeholder {
+    opacity: 0;
+  }
+  .find-hint {
+    pointer-events: none;
+    transition:
+      opacity 0.35s var(--ease-out),
+      filter 0.35s var(--ease-out);
+  }
+  .find.open .find-hint,
+  .find.has-text .find-hint {
+    opacity: 0;
+    filter: blur(5px);
+  }
+  .find-hint span {
+    position: absolute;
+    white-space: nowrap;
+    transform-origin: left;
+  }
+  .find-opening {
+    opacity: 0;
+    pointer-events: none;
+    color: #0f120e;
+  }
+
+  .find-go,
+  .find-clear {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--t-secondary);
+    cursor: pointer;
+  }
+  .find-go {
+    background: var(--grad);
+    color: #0f120e;
+    transition: scale 0.35s var(--ease-out);
+  }
+  .find-go:hover {
+    scale: 1.05;
+  }
+  .find-go:active {
+    scale: 0.94;
+  }
+  .find-go .icon {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.35s var(--ease-out),
+      transform 0.45s var(--ease-out);
+  }
+  .find-arrow,
+  .find.has-text .find-lens {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  .find.has-text .find-lens {
+    transform: translateX(10px) rotate(20deg);
+  }
+  .find.has-text .find-arrow {
+    opacity: 1;
+    transform: none;
+  }
+  .find-clear {
+    width: 44px;
+    height: 44px;
+    opacity: 0;
+    visibility: hidden;
+    scale: 0.7;
+    transition:
+      opacity 0.3s var(--ease-out),
+      scale 0.3s var(--ease-out),
+      visibility 0.3s;
+  }
+  .find.open.has-text .find-clear {
+    opacity: 1;
+    visibility: visible;
+    scale: 1;
+  }
+
+  /* opening the app: the button's gradient spreads over the whole bar */
+  .find-sweep {
+    position: absolute;
+    inset: 0;
+    background: var(--grad);
+    clip-path: circle(24px at calc(100% - 34px) 50%);
+    opacity: 0;
+  }
+  .find.going .find-sweep {
+    opacity: 1;
+    clip-path: circle(140% at calc(100% - 34px) 50%);
+    transition: clip-path 0.7s var(--ease-out);
+  }
+  .find-input {
+    transition:
+      opacity 0.3s var(--ease-out),
+      transform 0.45s var(--ease-out);
+  }
+  .find.going .find-input {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  .find.going .find-opening {
+    opacity: 1;
+    transition: opacity 0.4s var(--ease-out) 0.12s;
+  }
+  .find.going .find-arrow {
+    transform: translateX(5px);
+  }
+
+  .find-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    height: 0;
+    border-radius: 28px;
+    background: var(--card);
+    box-shadow:
+      inset 0 0 0 1px var(--card-border),
+      var(--shadow);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      height 0.5s var(--ease-out),
+      opacity 0.3s var(--ease-out),
+      visibility 0.5s;
+  }
+  .find.open .find-panel {
+    opacity: 1;
+    visibility: visible;
+  }
+  .find-in {
+    padding: 8px;
+  }
+  .find-title {
+    padding: 10px 12px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--t-meta);
+  }
+  .find-list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .find-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 7px 14px 7px 8px;
+    border-radius: 20px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.25s var(--ease-out);
+  }
+  .find-row[hidden] {
+    display: none;
+  }
+  .find-row[aria-selected='true'],
+  .find-row:active {
+    background: var(--higher);
+  }
+  .find-row img,
+  .find-plus {
+    flex: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    object-fit: cover;
+  }
+  .find-plus {
+    display: grid;
+    place-items: center;
+    background: var(--grad);
+    color: #0f120e;
+  }
+  .find-row > span:not(.find-plus) {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .find-row b,
+  .find-row small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .find-row b {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--t-primary);
+  }
+  .find-row small {
+    font-size: 13px;
+    color: var(--t-secondary);
+  }
+  .find-row-go {
+    flex: none;
+    color: var(--t-secondary);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity 0.3s var(--ease-out),
+      transform 0.4s var(--ease-out);
+  }
+  .find-row[aria-selected='true'] .find-row-go {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .find-hint span {
+      animation: find-in 0.7s var(--ease-out);
+    }
+    .find-hint .out {
+      animation: find-out 0.7s var(--ease-out) both;
+    }
+  }
+  @keyframes find-in {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(18px) scale(0.94);
+    }
+  }
+  @keyframes find-out {
+    to {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(-18px) scale(0.94);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .find-hint .out {
+      display: none;
+    }
+  }
+</style>

@@ -4,6 +4,7 @@
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Iphone from '../components/Iphone.astro';
 import VersluiBoard from '../components/VersluiBoard.astro';
 import VersluiFloats from '../components/VersluiFloats.astro';
 import VersluiPitch from '../components/VersluiPitch.astro';
@@ -37,11 +38,9 @@ import { BUSINESS_FAQ } from '../content/business';
       </div>
 
       <div class="stage stage-biz rise" style="--i:4">
-        <div class="phone">
-          <div class="phone-screen">
-            <VersluiBoard />
-          </div>
-        </div>
+        <Iphone>
+          <VersluiBoard />
+        </Iphone>
         <VersluiFloats />
       </div>
     </div>

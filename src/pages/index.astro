@@ -115,6 +115,24 @@ const FAQ: Faq[] = [
     <div class="hero-blob a" aria-hidden="true"></div>
     <div class="hero-blob b" aria-hidden="true"></div>
     <div class="wrap">
+      <nav class="ticker rise" style="--i:0" aria-label="Darbų pavyzdžiai">
+        <div class="ticker-track">
+          {[false, true].map((copy) => (
+            <ul role="list" aria-hidden={copy ? 'true' : undefined}>
+              {EXAMPLES.map((e) => (
+                <li>
+                  <a href={jobUrl(APP.web, e.key, false)} data-install data-android={jobUrl(APP.web, e.key, true)} tabindex={copy ? -1 : undefined}>
+                    <Image src={jobPhotos[`../assets/jobs/${e.key}.jpg`].default} alt="" width={80} height={80} fit="cover" loading="eager" />
+                    {e.text}
+                    <Icon name="caret-right" size={16} weight="bold" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </nav>
+
       <div class="hero-copy">
         <p class="pill-eyebrow rise" style="--i:1">
           <span class="pill-shield" aria-hidden="true"><Icon name="shield-check" size={17} weight="fill" /></span>
@@ -138,24 +156,6 @@ const FAQ: Faq[] = [
           </a>
         </div>
       </div>
-
-      <nav class="ticker rise" style="--i:6" aria-label="Darbų pavyzdžiai">
-        <div class="ticker-track">
-          {[false, true].map((copy) => (
-            <ul role="list" aria-hidden={copy ? 'true' : undefined}>
-              {EXAMPLES.map((e) => (
-                <li>
-                  <a href={jobUrl(APP.web, e.key, false)} data-install data-android={jobUrl(APP.web, e.key, true)} tabindex={copy ? -1 : undefined}>
-                    <Image src={jobPhotos[`../assets/jobs/${e.key}.jpg`].default} alt="" width={80} height={80} fit="cover" loading="eager" />
-                    {e.text}
-                    <Icon name="caret-right" size={16} weight="bold" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </nav>
 
       <div class="stage rise" style="--i:6">
         <Iphone>
@@ -409,3 +409,13 @@ const FAQ: Faq[] = [
     </div>
   </section>
 </Base>
+
+<script>
+  // The job strip stops under a finger too, and moves on shortly after it lifts.
+  const strip = document.querySelector<HTMLElement>('.ticker');
+  let resume = 0;
+  strip?.addEventListener('touchstart', () => (clearTimeout(resume), strip.classList.add('held')), { passive: true });
+  for (const end of ['touchend', 'touchcancel']) {
+    strip?.addEventListener(end, () => (resume = window.setTimeout(() => strip.classList.remove('held'), 1200)));
+  }
+</script>

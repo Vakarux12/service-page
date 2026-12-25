@@ -1590,7 +1590,7 @@ button {
 
 /* Job examples: a slow strip of links that stands still while you aim at one */
 .ticker {
-  margin-top: 30px;
+  margin: -22px 0 14px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
@@ -1662,8 +1662,13 @@ button {
   .ticker-track {
     animation: ticker 60s linear infinite;
   }
-  .ticker:is(:hover, :active, :focus-within) .ticker-track {
+  .ticker:is(.held, :has(:focus-visible)) .ticker-track {
     animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

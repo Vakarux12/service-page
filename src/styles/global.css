@@ -868,9 +868,95 @@ button {
     display: none;
   }
 }
+
+/* Computers: the code rises as a tile in the middle, then the card opens around it */
+.qr-float {
+  display: none;
+  width: 132px;
+  max-width: none;
+  height: 132px;
+  border-radius: 34px;
+}
+.on .qr-float {
+  width: 392px;
+}
+.on .qr-float:active {
+  scale: none;
+}
+.qr-float:active::before {
+  opacity: 0;
+}
+.qr-float img {
+  position: relative;
+  flex: none;
+  padding: 8px;
+  border-radius: 26px;
+  background: #fff;
+}
+.qr-float p {
+  position: relative;
+  flex: none;
+  margin-left: 20px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.qr-float p b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 19px;
+  text-align: left;
+}
+.qr-float button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(128, 140, 130, 0.22);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.18s ease,
+    background-color 0.2s ease;
+}
+.on .qr-float button {
+  opacity: 1;
+  transition:
+    opacity 0.4s ease 0.8s,
+    background-color 0.2s ease;
+}
+.qr-float button:hover {
+  background: rgba(128, 140, 130, 0.42);
+}
+.qr-float p {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateX(-10px);
+  transition:
+    opacity 0.18s ease,
+    filter 0.18s ease,
+    transform 0.3s var(--ease-out);
+}
+.on .qr-float p {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition:
+    opacity 0.5s var(--ease-out) 0.55s,
+    filter 0.5s var(--ease-out) 0.55s,
+    transform 0.7s var(--expo) 0.55s;
+}
 @media (min-width: 720px) {
-  .app-bar {
+  .app-bar > a {
     display: none;
+  }
+  :root:not([data-os]) .qr-float {
+    display: flex;
   }
 }
 

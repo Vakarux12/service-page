@@ -11,6 +11,7 @@
 import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
 import Icon from '../components/Icon.astro';
+import Iphone from '../components/Iphone.astro';
 import VersluiBoard from '../components/VersluiBoard.astro';
 import VersluiFloats from '../components/VersluiFloats.astro';
 import VersluiPitch from '../components/VersluiPitch.astro';
@@ -20,7 +21,6 @@ import phoneHome from '../assets/screenshots/phone-home.jpg';
 import phoneOffers from '../assets/screenshots/phone-offers.jpg';
 import phoneChat from '../assets/screenshots/phone-chat.jpg';
 import phoneMap from '../assets/screenshots/phone-map.jpg';
-import phoneMapFull from '../assets/screenshots/phone-map-full.jpg';
 import phoneCode from '../assets/screenshots/phone-code.jpg';
 import phoneProfile from '../assets/screenshots/phone-profile.jpg';
 import { SERVICES, CATEGORIES, appServiceUrl, type Category, type Faq } from '../content/services';
@@ -132,34 +132,30 @@ const FAQ: Faq[] = [
       </div>
 
       <div class="stage stage-biz rise" style="--i:5">
-        <div class="phone">
-          <div class="phone-screen">
+        <Iphone>
             <Image
               src={phoneHome}
               alt="Verko pradžios ekranas: paieška, valymo darbų nuotraukos ir kortelė „Artėja sniegas“"
               width={640}
-              height={785}
+              height={1390}
               format="webp"
               quality={80}
               loading="eager"
               fetchpriority="high"
-              class="phone-shot"
               data-only="need"
             />
             <Image
               src={phoneMap}
               alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“"
               width={640}
-              height={698}
+              height={1390}
               format="webp"
               quality={80}
               loading="lazy"
-              class="phone-shot"
               data-only="earn"
             />
             <VersluiBoard onlyBusiness />
-          </div>
-        </div>
+        </Iphone>
         <VersluiFloats onlyBusiness />
       </div>
     </div>
@@ -406,7 +402,7 @@ const FAQ: Faq[] = [
       </div>
 
       <div class="map-card reveal">
-        <AppPhone src={phoneMapFull} alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“" full />
+        <AppPhone src={phoneMap} alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“" full />
         <a class="btn btn-primary btn-sm map-cta" href={APP.helpers}>Rodyti darbus netoliese</a>
       </div>
     </div>

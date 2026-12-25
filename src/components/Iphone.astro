@@ -1,0 +1,29 @@
+---
+/**
+ * iPhone frame around whatever is slotted in: titanium edge, side buttons,
+ * bezel, Dynamic Island and status bar. Drawn at 440 pt and scaled by --w.
+ * `cut`: no bottom edge, the phone runs out of the card it stands in.
+ */
+interface Props { cut?: boolean; class?: string }
+const { cut = false, class: cls } = Astro.props;
+---
+<div class:list={['iphone', cut && 'iphone-cut', cls]}>
+  <i class="ip-btn ip-action"></i><i class="ip-btn ip-up"></i><i class="ip-btn ip-down"></i><i class="ip-btn ip-power"></i>
+  <div class="ip-edge">
+    <div class="ip-bezel">
+      <div class="ip-screen">
+        <slot />
+        <div class="ip-status" aria-hidden="true">
+          <span>9:41</span>
+          <svg viewBox="0 0 76 13" fill="currentColor">
+            <path d="M0 9.500a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1V11a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zM5 7a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM10 4a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zM15 1a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z" />
+            <g transform="translate(25 0)"><path d="M8 12 5.600 9.500a3.400 3.400 0 0 1 4.800 0zM3.300 7.300a6.600 6.600 0 0 1 9.400 0l-1.600 1.600a4.400 4.400 0 0 0-6.200 0zM1 5a9.900 9.900 0 0 1 14 0l-1.600 1.600a7.600 7.600 0 0 0-10.800 0z" /></g>
+            <g transform="translate(48 0)"><rect x=".5" y=".5" width="23" height="11.500" rx="3.600" fill="none" stroke="currentColor" opacity=".4" /><rect x="2" y="2" width="20" height="8.500" rx="2.300" /><path d="M25 4.200v4a2.100 2.100 0 0 0 0-4z" opacity=".45" /></g>
+          </svg>
+        </div>
+        <span class="ip-island" aria-hidden="true"></span>
+        {!cut && <span class="ip-home" aria-hidden="true"></span>}
+      </div>
+    </div>
+  </div>
+</div>

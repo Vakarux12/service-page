@@ -837,76 +837,141 @@ button {
   }
 }
 
-.phone {
+/* iPhone (components/Iphone.astro). --u is one point of a 440 pt wide screen. */
+.iphone {
+  --w: min(300px, 74vw);
+  --u: calc(var(--w) / 466);
   position: relative;
-  width: min(300px, 100%);
-  height: auto;
-  padding: 8px;
-  border-radius: 26px;
-  background: #0f120e;
-  box-shadow:
-    inset 0 0 0 1.5px #3a3f37,
-    0 40px 80px -30px rgba(16, 20, 14, 0.45);
   flex: none;
+  width: var(--w);
+  filter: drop-shadow(0 calc(34 * var(--u)) calc(34 * var(--u)) rgba(8, 30, 26, 0.28));
 }
-.phone-screen {
+.ip-edge {
   position: relative;
-  height: auto;
-  border-radius: 18px;
+  padding: calc(3.5 * var(--u));
+  border-radius: calc(75 * var(--u));
+  background: linear-gradient(125deg, #d9dcd6 0%, #8d938b 9%, #51564f 24%, #7b8179 48%, #3c403a 70%, #a4aaa2 90%, #e3e6e0 100%);
+}
+.ip-bezel {
+  padding: calc(9.5 * var(--u));
+  border-radius: calc(71.5 * var(--u));
+  background: #060706;
+  box-shadow: inset 0 0 0 calc(1.2 * var(--u)) #2b2e2a;
+}
+.ip-screen {
+  position: relative;
+  aspect-ratio: 440 / 956;
+  border-radius: calc(62 * var(--u));
   overflow: hidden;
   background: var(--bg);
-  line-height: 0;
+  isolation: isolate;
 }
-.phone-screen img {
+.ip-screen > img {
+  display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
-  display: block;
 }
-/* App screens in cards: the phone stands on the card's bottom edge and is cut by it. */
+.ip-status {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(62 * var(--u));
+  padding: calc(3 * var(--u)) calc(34 * var(--u)) 0 calc(54 * var(--u));
+  font-size: calc(18 * var(--u));
+  font-weight: 650;
+  line-height: 1;
+  color: #0f120e;
+  /* keeps the clock readable over the map */
+  background: linear-gradient(#f4f5f1 30%, rgba(244, 245, 241, 0));
+}
+.ip-status svg {
+  width: calc(80 * var(--u));
+  height: auto;
+}
+.ip-island {
+  position: absolute;
+  z-index: 3;
+  top: calc(13 * var(--u));
+  left: 50%;
+  width: calc(124 * var(--u));
+  height: calc(36 * var(--u));
+  translate: -50% 0;
+  border-radius: 999px;
+  /* the camera lens, right end of the island */
+  background:
+    radial-gradient(circle at calc(100% - 18 * var(--u)) 50%, #27406b 0 calc(2.5 * var(--u)), #10151f calc(3.5 * var(--u)) calc(7 * var(--u)), transparent calc(7.6 * var(--u))),
+    #000;
+}
+.ip-home {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(8 * var(--u));
+  left: 50%;
+  width: calc(144 * var(--u));
+  height: calc(5 * var(--u));
+  translate: -50% 0;
+  border-radius: 999px;
+  background: #0f120e;
+}
+.ip-btn {
+  position: absolute;
+  left: calc(-3.5 * var(--u));
+  width: calc(6 * var(--u));
+  border-radius: calc(2.5 * var(--u));
+  background: linear-gradient(90deg, #b4b9b1, #4b504a);
+}
+.ip-action {
+  top: calc(172 * var(--u));
+  height: calc(34 * var(--u));
+}
+.ip-up {
+  top: calc(238 * var(--u));
+  height: calc(64 * var(--u));
+}
+.ip-down {
+  top: calc(318 * var(--u));
+  height: calc(64 * var(--u));
+}
+.ip-power {
+  left: auto;
+  right: calc(-3.5 * var(--u));
+  top: calc(268 * var(--u));
+  height: calc(102 * var(--u));
+  background: linear-gradient(90deg, #4b504a, #b4b9b1);
+}
+.iphone-cut {
+  --w: min(272px, 72vw);
+}
+.iphone-cut .ip-edge {
+  padding-bottom: 0;
+  border-radius: calc(75 * var(--u)) calc(75 * var(--u)) 0 0;
+}
+.iphone-cut .ip-bezel {
+  padding-bottom: 0;
+  border-radius: calc(71.5 * var(--u)) calc(71.5 * var(--u)) 0 0;
+}
+.iphone-cut .ip-screen {
+  aspect-ratio: auto;
+  border-radius: calc(62 * var(--u)) calc(62 * var(--u)) 0 0;
+}
+/* The phone's half of a card: brand gradient out to the card's edges, phone standing on its bottom. */
 .phone-dock {
   display: grid;
   justify-items: center;
   align-content: end;
   flex: 1;
-  margin-bottom: -26px;
+  margin: 0 -26px -26px;
+  padding-top: 34px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #d4f27a, #7be3a8 50%, #46c7c2);
 }
-.phone.app-phone {
-  width: min(290px, 100%);
-  padding: 7px;
-  border-radius: 40px;
-  animation: none;
+.bento > article:last-child .phone-dock {
+  background: linear-gradient(240deg, #d4f27a, #7be3a8 50%, #46c7c2);
 }
-.app-phone .phone-screen {
-  border-radius: 33px;
-}
-.phone.app-phone-cut {
-  width: min(264px, 100%);
-  padding-bottom: 0;
-  border-radius: 38px 38px 0 0;
-  box-shadow:
-    inset 0 1.5px 0 #3a3f37,
-    0 24px 60px -24px rgba(16, 20, 14, 0.4);
-}
-.app-phone-cut .phone-screen {
-  border-radius: 31px 31px 0 0;
-}
-.app-phone .phone-notch {
-  top: 9px;
-  width: 74px;
-  height: 21px;
-}
-.phone-notch {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  translate: -50% 0;
-  width: 92px;
-  height: 26px;
-  border-radius: 999px;
-  background: #0f120e;
-  z-index: 4;
-}
+
 .screen {
   position: absolute;
   inset: 0;
@@ -2246,21 +2311,14 @@ button {
 /* ------------------------------------------------------------------ business phone + float positions */
 
 .phone-biz {
-  padding: 20px 14px 16px;
+  min-height: 100%;
+  padding: 58px 16px 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   line-height: 1.4;
   text-align: left;
   background: var(--bg);
-}
-.phone-biz-status {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 650;
-  color: var(--t-primary);
-  margin-bottom: 2px;
 }
 .phone-biz-hello {
   font-size: 12px;
@@ -2278,6 +2336,17 @@ button {
 .phone-biz-sub {
   font-size: 12px;
   color: var(--t-secondary);
+}
+.biz-add {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  margin-top: auto;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #d4f27a, #7be3a8 50%, #46c7c2);
+  color: #0f120e;
+  font-size: 14px;
+  font-weight: 650;
 }
 .biz-list {
   display: grid;

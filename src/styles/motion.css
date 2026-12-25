@@ -243,7 +243,7 @@
   .stage {
     perspective: 1400px;
   }
-  .phone {
+  .stage .iphone {
     transform-origin: 50% 100%;
     animation: phone-in 1.2s var(--expo) 0.4s backwards;
   }

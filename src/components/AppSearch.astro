@@ -21,10 +21,9 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     <div class="find-field">
       <input
         class="find-input" type="text" name="title" required maxlength="80" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="search"
-        aria-label="Ko reikia namuose?" placeholder="Ko reikia namuose?"
+        aria-label="Ko reikia namuose?" placeholder="Ieškokite…"
         role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list"
       />
-      <span class="find-hint" aria-hidden="true"></span>
       <span class="find-opening" aria-hidden="true">Atidaroma programėlė</span>
     </div>
     <button class="find-clear" type="button" aria-label="Išvalyti" tabindex="-1"><Icon name="x" size={18} weight="bold" /></button>
@@ -71,7 +70,6 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     const list = $('.find-list');
     const title = $('.find-title');
     const other = $('.find-other');
-    const hint = $('.find-hint');
     const status = $('[role=status]');
     const web = form.dataset.web!;
     const rows = new Map([...list.querySelectorAll<HTMLElement>('.find-row[id]')].map((r) => [r.dataset.key!, r]));
@@ -184,24 +182,7 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
       render();
     });
 
-    // At rest the bar shows one job after another, each melting into the next.
-    const names = popular.slice(0, 6).map((k) => JOBS.find((j) => j.key === k)!.name);
-    let turn = 0;
-    function say() {
-      const old = hint.lastElementChild;
-      const el = document.createElement('span');
-      el.textContent = names[turn++ % names.length];
-      hint.append(el);
-      if (!old) return;
-      old.className = 'out';
-      old.addEventListener('animationend', () => old.remove(), { once: true });
-    }
-    form.classList.add('ready');
-    say();
     render();
-    if (!calm.matches) setInterval(() => {
-      if (!document.hidden && !open && !input.value && form.offsetParent) say();
-    }, 2800);
   });
 </script>
 
@@ -242,7 +223,6 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     height: 100%;
   }
   .find-input,
-  .find-hint,
   .find-opening {
     position: absolute;
     inset: 0;
@@ -268,25 +248,6 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     opacity: 1;
     font-weight: 500;
     transition: opacity 0.35s var(--ease-out);
-  }
-  .find.ready:not(.open) .find-input::placeholder {
-    opacity: 0;
-  }
-  .find-hint {
-    pointer-events: none;
-    transition:
-      opacity 0.35s var(--ease-out),
-      filter 0.35s var(--ease-out);
-  }
-  .find.open .find-hint,
-  .find.has-text .find-hint {
-    opacity: 0;
-    filter: blur(5px);
-  }
-  .find-hint span {
-    position: absolute;
-    white-space: nowrap;
-    transform-origin: left;
   }
   .find-opening {
     opacity: 0;
@@ -490,31 +451,4 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     transform: none;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .find-hint span {
-      animation: find-in 0.7s var(--ease-out);
-    }
-    .find-hint .out {
-      animation: find-out 0.7s var(--ease-out) both;
-    }
-  }
-  @keyframes find-in {
-    from {
-      opacity: 0;
-      filter: blur(6px);
-      transform: translateY(18px) scale(0.94);
-    }
-  }
-  @keyframes find-out {
-    to {
-      opacity: 0;
-      filter: blur(6px);
-      transform: translateY(-18px) scale(0.94);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .find-hint .out {
-      display: none;
-    }
-  }
 </style>

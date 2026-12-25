@@ -12,9 +12,6 @@
  */
 import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
-import jobClean from '../assets/jobs/buto_valymas.jpg';
-import jobMove from '../assets/jobs/pagalba_kraustantis.jpg';
-import jobFix from '../assets/jobs/pakabinimas_montavimas.jpg';
 import type { ImageMetadata } from 'astro';
 import { jobUrl } from '../lib/search.mjs';
 import SafetyBento from '../components/SafetyBento.astro';
@@ -49,10 +46,15 @@ const EXAMPLES = [
 ];
 const jobPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/jobs/*.jpg', { eager: true });
 
+// Main title: "<job> iš kaimynystės", one job after another. Short names, so each fits a phone's width.
 const HERO_JOBS = [
-  { word: 'Valymas,', img: jobClean },
-  { word: 'kraustymas', img: jobMove },
-  { word: 'ir meistrai', img: jobFix },
+  { word: 'Buto valymas', key: 'buto_valymas' },
+  { word: 'Langų valymas', key: 'langu_valymas' },
+  { word: 'Kraustymas', key: 'pagalba_kraustantis' },
+  { word: 'Baldų surinkimas', key: 'baldu_surinkimas' },
+  { word: 'Sniego valymas', key: 'sniego_valymas' },
+  { word: 'Smulkus remontas', key: 'smulkus_taisymai' },
+  { word: 'Daiktų nešimas', key: 'daiktu_nesimas' },
 ];
 
 const SAFE_FACTS = [
@@ -135,11 +137,14 @@ const FAQ: Faq[] = [
 
       <div class="hero-copy">
         <h1 class="h-display rise" style="--i:2">
-          <span class="h-photos">
-            {HERO_JOBS.map(({ word, img }, k) => (
-              <><span class="hp">{word} <Image src={img} alt="" width={200} height={240} loading="eager" style={`--k:${k}`} /></span>{' '}</>
-            ))}
-            <span class="hp"><mark>iš kaimynystės</mark></span>
+          <span class="sr-only">Valymas, kraustymas ir meistrai iš kaimynystės</span>
+          <span class="h-photos" aria-hidden="true">
+            <span class="h-words">
+              {HERO_JOBS.map(({ word, key }, k) => (
+                <span class:list={['hp', k === 0 && 'on']}>{word} <Image src={jobPhotos[`../assets/jobs/${key}.jpg`].default} alt="" width={200} height={240} loading="eager" /></span>
+              ))}
+            </span>
+            <mark>iš kaimynystės</mark>
           </span>
         </h1>
 
@@ -400,6 +405,17 @@ const FAQ: Faq[] = [
 </Base>
 
 <script>
+  // Main title: each job melts into the next. With reduced motion the first one stays.
+  const words = [...document.querySelectorAll('.h-words .hp')];
+  let at = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    if (document.hidden) return;
+    words.forEach((w) => w.classList.remove('out'));
+    words[at].classList.replace('on', 'out');
+    at = (at + 1) % words.length;
+    words[at].classList.add('on');
+  }, 2600);
+
   // The job strip stops under a finger too, and moves on shortly after it lifts.
   const strip = document.querySelector<HTMLElement>('.ticker');
   let resume = 0;

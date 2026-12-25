@@ -200,12 +200,15 @@
 
   /* ---------- hero */
 
-  /* photos open one after another, then the gradient is drawn behind the words */
-  .h-photos img {
-    animation: photo-open 0.9s var(--expo) calc(0.45s + var(--k) * 0.16s) backwards;
+  /* the next job comes into focus from below while the last one leaves upwards */
+  .h-words .on {
+    animation: word-in 0.75s var(--ease-out) backwards;
+  }
+  .h-words .out {
+    animation: word-out 0.5s var(--ease-out);
   }
   .h-photos mark {
-    animation: mark-draw 0.8s var(--ease-out) 1.05s backwards;
+    animation: mark-draw 0.8s var(--ease-out) 0.6s backwards;
   }
 
   .hero-blob {
@@ -467,11 +470,22 @@
     transform: translate(60px, 40px) scale(1.15);
   }
 }
-@keyframes photo-open {
+@keyframes word-in {
   from {
     opacity: 0;
-    clip-path: inset(0 50% round 0.42em);
-    transform: scale(0.9);
+    filter: blur(8px);
+    transform: translateY(0.5em) scale(0.96);
+  }
+}
+@keyframes word-out {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: visible;
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(-0.5em) scale(0.96);
   }
 }
 @keyframes mark-draw {

@@ -1003,8 +1003,24 @@ button {
 }
 .h-photos {
   display: block;
-  font-size: clamp(1.7rem, 8.8vw, 4.5rem);
-  line-height: 1.24;
+  font-size: clamp(2rem, 12.2vw, 4.5rem);
+  line-height: 1.12;
+}
+.h-photos mark {
+  display: inline-block;
+  margin-top: 0.08em;
+  white-space: nowrap;
+}
+@media (min-width: 760px) {
+  .h-photos {
+    line-height: 1.24;
+  }
+  .h-photos mark {
+    display: inline;
+  }
+  .h-words br {
+    display: none;
+  }
 }
 /* every job lies in the same cell, so the page never jumps when they change */
 .h-words {

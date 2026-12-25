@@ -48,11 +48,11 @@ const EXAMPLES = [
 ];
 const jobPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/jobs/*.jpg', { eager: true });
 
-// Main title: "<job> iš kaimynystės", one job after another. Short names, so each fits a phone's width.
+// Main title: "<job> iš kaimynystės", one job after another. Always two words: phones put them on two lines.
 const HERO_JOBS = [
   { word: 'Buto valymas', key: 'buto_valymas', y: '34%' },
   { word: 'Langų valymas', key: 'langu_valymas', y: '58%' },
-  { word: 'Kraustymas', key: 'pagalba_kraustantis', y: '42%' },
+  { word: 'Buto kraustymas', key: 'pagalba_kraustantis', y: '42%' },
   { word: 'Baldų surinkimas', key: 'baldu_surinkimas', y: '52%' },
   { word: 'Sniego valymas', key: 'sniego_valymas', y: '38%' },
   { word: 'Smulkus remontas', key: 'smulkus_taisymai', y: '55%' },
@@ -143,7 +143,7 @@ const FAQ: Faq[] = [
           <span class="h-photos" aria-hidden="true">
             <span class="h-words">
               {HERO_JOBS.map(({ word, key, y }, k) => (
-                <span class:list={['hp', k === 0 && 'on']}>{word} <Image src={jobPhotos[`../assets/jobs/${key}.jpg`].default} alt="" width={200} height={240} loading="eager" style={`object-position:50% ${y}`} /></span>
+                <span class:list={['hp', k === 0 && 'on']}>{word.split(' ')[0]} <br />{word.split(' ')[1]} <Image src={jobPhotos[`../assets/jobs/${key}.jpg`].default} alt="" width={200} height={240} loading="eager" style={`object-position:50% ${y}`} /></span>
               ))}
             </span>
             <mark>iš kaimynystės</mark>

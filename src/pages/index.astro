@@ -5,10 +5,11 @@
  * → helpers band (dark) → FAQ → closing CTA.
  *
  * Copy rules: plain, factual. Trust claims only state what is true by design.
- * Phone, offers, chat, map and profile are current app screenshots.
- * Address, review timeline and QR blocks stay illustrated.
+ * Phone, offers, chat, map, profile and arrival code are current app screenshots.
+ * Address and review timeline blocks stay illustrated.
  */
 import Base from '../layouts/Base.astro';
+import AppPhone from '../components/AppPhone.astro';
 import Icon from '../components/Icon.astro';
 import VersluiBoard from '../components/VersluiBoard.astro';
 import VersluiFloats from '../components/VersluiFloats.astro';
@@ -19,6 +20,8 @@ import phoneHome from '../assets/screenshots/phone-home.jpg';
 import phoneOffers from '../assets/screenshots/phone-offers.jpg';
 import phoneChat from '../assets/screenshots/phone-chat.jpg';
 import phoneMap from '../assets/screenshots/phone-map.jpg';
+import phoneMapFull from '../assets/screenshots/phone-map-full.jpg';
+import phoneCode from '../assets/screenshots/phone-code.jpg';
 import phoneProfile from '../assets/screenshots/phone-profile.jpg';
 import { SERVICES, CATEGORIES, appServiceUrl, type Category, type Faq } from '../content/services';
 import { mobileApp } from '../lib/schema';
@@ -71,29 +74,6 @@ const FAQ: Faq[] = [
     a: 'Administratoriai ir bendrijos gali skelbti smulkius daugiabučių priežiūros darbus (sniego valymą, laiptinių stiklus, smulkų ūkio remontą, daiktų išvežimą), matyti vietinių padėjėjų pasiūlymus ir gauti QR atvykimo žymą bei nuotrauką po darbo.',
   },
 ];
-
-// A QR code look-alike for the arrival card (decorative, not scannable).
-const QR_N = 21;
-const finder = (x: number, y: number) => {
-  for (const [ox, oy] of [[0, 0], [14, 0], [0, 14]]) {
-    const dx = x - ox, dy = y - oy;
-    if (dx >= 0 && dx < 7 && dy >= 0 && dy < 7) {
-      return dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4) ? 1 : 0;
-    }
-  }
-  return -1;
-};
-let seed = 7;
-const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-const qrCells: [number, number][] = [];
-for (let y = 0; y < QR_N; y++) {
-  for (let x = 0; x < QR_N; x++) {
-    const f = finder(x, y);
-    const near = finder(x - 1, y) !== -1 || finder(x, y - 1) !== -1 || finder(x + 1, y) !== -1 || finder(x, y + 1) !== -1;
-    if (f === 1 || (f === -1 && !near && rnd() < 0.48)) qrCells.push([x, y]);
-  }
-}
-
 ---
 <Base
   title="Home by Verko – kaimynų pagalba namuose Vilniuje"
@@ -235,17 +215,8 @@ for (let y = 0; y < QR_N; y++) {
             <h3 class="h-card"><span class="step-n">2. </span>Gaukite pasiūlymus</h3>
             <p class="sub">Kaimynai atsiunčia kainą, žinutę ir kada gali atvykti.</p>
           </div>
-          <div class="step-visual">
-            <Image
-              src={phoneOffers}
-              alt="Pasiūlymai darbui: antraštė „5 pasiūlymai“ ir Manto kortelė su nuotrauka, įvertinimu, kaina ir žinute"
-              width={640}
-              height={425}
-              format="webp"
-              quality={80}
-              loading="lazy"
-              class="shot-phone"
-            />
+          <div class="phone-dock">
+            <AppPhone src={phoneOffers} alt="Pasiūlymai darbui: antraštė „5 pasiūlymai“ ir pirmoji Manto kortelė su nuotrauka, įvertinimu, kaina ir žinute" />
           </div>
         </li>
 
@@ -380,17 +351,10 @@ for (let y = 0; y < QR_N; y++) {
         <article class="card reveal">
           <div class="bento-copy">
             <h3 class="h-card">Atvykimas patvirtinamas QR kodu</h3>
-            <p class="sub">Atvykęs padėjėjas nuskenuoja kodą, todėl abu žinote, kad darbas prasidėjo.</p>
+            <p class="sub">Atvykęs padėjėjas savo telefone parodo kodą, o jūs jį nuskenuojate. Taip abu žinote, kad jis jau vietoje.</p>
           </div>
-          <div class="bento-visual" aria-hidden="true">
-            <div class="qr-card">
-              <div class="qr-wrap">
-                <svg class="qr" viewBox={`0 0 ${QR_N} ${QR_N}`} shape-rendering="crispEdges">
-                  {qrCells.map(([x, y]) => <rect x={x} y={y} width="1" height="1" />)}
-                </svg>
-              </div>
-              <p><Icon name="check-circle" size={16} weight="fill" /> Darbas prasidėjo · <span class="num">10:02</span></p>
-            </div>
+          <div class="phone-dock">
+            <AppPhone src={phoneCode} alt="Padėjėjo telefonas: „Parodykite šį kodą“, atvykimo QR kodas ir skaičiai 482 913" />
           </div>
         </article>
 
@@ -399,17 +363,8 @@ for (let y = 0; y < QR_N; y++) {
             <h3 class="h-card">Matote, kas atvyks</h3>
             <p class="sub">Prieš priimdami pasiūlymą matote padėjėjo profilį, atsiliepimus ir atliktų darbų nuotraukas.</p>
           </div>
-          <div class="bento-visual shot-frame">
-            <Image
-              src={phoneProfile}
-              alt="Padėjėjo Manto profilis: nuotrauka, įvertinimas 4,9, 38 atsiliepimai ir 52 atlikti darbai"
-              width={640}
-              height={500}
-              format="webp"
-              quality={80}
-              loading="lazy"
-              class="shot-phone"
-            />
+          <div class="phone-dock">
+            <AppPhone src={phoneProfile} alt="Padėjėjo Manto profilis: nuotrauka, įvertinimas 4,9, 38 atsiliepimai ir 52 atlikti darbai" />
           </div>
         </article>
 
@@ -418,17 +373,8 @@ for (let y = 0; y < QR_N; y++) {
             <h3 class="h-card">Viskas aptariama pokalbyje</h3>
             <p class="sub">Klausimus, nuotraukas ir atvykimo laiką derinate pokalbyje programėlėje.</p>
           </div>
-          <div class="bento-visual shot-frame">
-            <Image
-              src={phoneChat}
-              alt="Pokalbis su Mantu apie generalinį buto valymą: dvi žinutės apie skelbimą ir atvykimo laiką"
-              width={640}
-              height={471}
-              format="webp"
-              quality={80}
-              loading="lazy"
-              class="shot-phone"
-            />
+          <div class="phone-dock">
+            <AppPhone src={phoneChat} alt="Pokalbis su Mantu apie generalinį buto valymą: žinutės apie skelbimą, atvykimo laiką ir priemones" />
           </div>
         </article>
       </div>
@@ -460,16 +406,7 @@ for (let y = 0; y < QR_N; y++) {
       </div>
 
       <div class="map-card reveal">
-        <Image
-          src={phoneMap}
-          alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“"
-          width={640}
-          height={698}
-          format="webp"
-          quality={80}
-          loading="lazy"
-          class="map-shot"
-        />
+        <AppPhone src={phoneMapFull} alt="Vilniaus žemėlapis su darbų kainomis ir sąrašu „Netoliese“" full />
         <a class="btn btn-primary btn-sm map-cta" href={APP.helpers}>Rodyti darbus netoliese</a>
       </div>
     </div>

@@ -863,20 +863,38 @@ button {
   object-fit: contain;
   display: block;
 }
-.bento-visual.shot-frame {
-  min-height: 0;
-  padding: 12px;
-  background: transparent;
+/* App screens in cards: the phone stands on the card's bottom edge and is cut by it. */
+.phone-dock {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  flex: 1;
+  margin-bottom: -26px;
 }
-/* Pre-cropped to the relevant UI. height:auto keeps that crop intact. */
-.shot-phone,
-.map-shot {
-  width: min(100%, 340px);
-  height: auto;
-  margin-inline: auto;
-  object-fit: contain;
-  border-radius: 16px;
-  display: block;
+.phone.app-phone {
+  width: min(290px, 100%);
+  padding: 7px;
+  border-radius: 40px;
+  animation: none;
+}
+.app-phone .phone-screen {
+  border-radius: 33px;
+}
+.phone.app-phone-cut {
+  width: min(264px, 100%);
+  padding-bottom: 0;
+  border-radius: 38px 38px 0 0;
+  box-shadow:
+    inset 0 1.5px 0 #3a3f37,
+    0 24px 60px -24px rgba(16, 20, 14, 0.4);
+}
+.app-phone-cut .phone-screen {
+  border-radius: 31px 31px 0 0;
+}
+.app-phone .phone-notch {
+  top: 9px;
+  width: 74px;
+  height: 21px;
 }
 .phone-notch {
   position: absolute;
@@ -1630,6 +1648,10 @@ button {
   padding: 20px;
 }
 
+.bento > article:not(.wide) > .bento-visual {
+  flex: 1;
+}
+
 /* Address map */
 .addr-map {
   position: relative;
@@ -1753,36 +1775,6 @@ button {
 }
 .timeline .live .icon {
   color: var(--amber);
-}
-
-/* QR */
-.qr-card {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  padding: 18px;
-  border-radius: 20px;
-  background: var(--card);
-  box-shadow: var(--lift);
-}
-.qr {
-  width: 128px;
-  height: 128px;
-  padding: 8px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(16, 20, 14, 0.08);
-}
-.qr rect {
-  fill: #0f120e;
-}
-.qr-card p {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--moss);
 }
 
 /* Helper profile */

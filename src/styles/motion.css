@@ -368,25 +368,6 @@
     animation: ring 3s ease-in-out 1.6s infinite;
   }
 
-  .qr-wrap::after {
-    content: '';
-    position: absolute;
-    left: 6px;
-    right: 6px;
-    top: 8px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--moss);
-    box-shadow: 0 0 14px 3px color-mix(in srgb, var(--moss) 60%, transparent);
-    animation: scan 2.8s var(--ease-out) infinite;
-  }
-  .js .bento .qr-card p {
-    opacity: 0;
-  }
-  .bento .in .qr-card p {
-    animation: pop-in-keep 0.6s var(--spring) 1.5s forwards;
-  }
-
   .bento .in .profile-photos span {
     animation: pop-in 0.6s var(--spring) backwards;
     animation-delay: calc(0.35s + var(--k, 0) * 90ms);
@@ -645,20 +626,6 @@
     rotate: -4deg;
   }
 }
-@keyframes scan {
-  0%,
-  100% {
-    translate: 0 0;
-    opacity: 0;
-  }
-  10%,
-  90% {
-    opacity: 1;
-  }
-  50% {
-    translate: 0 112px;
-  }
-}
 @keyframes bubble {
   from {
     opacity: 0;
@@ -704,10 +671,6 @@
   border-radius: 50%;
   background: #0f120e;
   opacity: 0;
-}
-
-.qr-wrap {
-  position: relative;
 }
 
 /* ------------------------------------------------------------------ reduced motion */

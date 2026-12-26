@@ -34,8 +34,6 @@ export function organization() {
     email: EMAIL.hello,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Žalgirio g. 137-52',
-      postalCode: 'LT-08217',
       addressLocality: 'Vilnius',
       addressCountry: 'LT',
     },

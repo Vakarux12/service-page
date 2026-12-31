@@ -463,10 +463,10 @@
   font-weight: 600;
 }
 .versus tr > :nth-child(2) {
-  width: 88px;
+  width: clamp(68px, 20vw, 88px);
 }
 .versus tr > :nth-child(3) {
-  width: 84px;
+  width: 80px;
 }
 .versus thead :is(th, td) {
   height: 80px;
@@ -478,6 +478,18 @@
   text-align: left;
   font-size: 1.0625rem;
   line-height: 1.25;
+}
+.versus tbody :is(th, td) {
+  padding-block: 16px;
+}
+.versus tbody small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--t-secondary);
 }
 .versus tbody :is(th, td) {
   border-top: 1px solid var(--card-border);
@@ -542,6 +554,9 @@
   .versus tbody th {
     font-size: 1.625rem;
     letter-spacing: -0.02em;
+  }
+  .versus tbody small {
+    font-size: 1.125rem;
   }
   .versus .logo svg {
     width: 108px;

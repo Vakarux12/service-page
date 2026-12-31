@@ -44,16 +44,16 @@ const PROOFS = [
 const CODE = [...'704357'];
 
 /**
- * Yes for us, no for a Facebook group, in every row. So a row belongs here only if "no" is true for
- * ANY group: post approval exists there, but is optional (hence "Privaloma"), and Facebook starts at 13.
+ * Yes for us, no for a Facebook group, in every row: the worry in bold, how Verko answers it below.
+ * A row belongs here only if "no" is true for ANY group: post approval exists there, but is optional,
+ * so the row says "kiekvieną".
  */
 const VERSUS = [
-  'Kodas prie durų',
-  'Adresas paslėptas, kol pasirenkate',
-  'Privaloma skelbimų patikra',
-  'Atsiliepimai tik po darbo',
-  'Tik nuo 18 metų',
-  'Pasiūlymai pagal kainą',
+  ['Žinote, kas stovi už durų', 'Prie durų sutikrinate kodą.'],
+  ['Adresas paslėptas nuo svetimų', 'Mato tik jūsų pasirinktas žmogus.'],
+  ['Įtartinus skelbimus sustabdo žmogus', 'Pirma perskaito kiekvieną.'],
+  ['Atsiliepimai tik iš tikrų darbų', 'Rašo tik tas, kam dirbo.'],
+  ['Nutikus bėdai nesate vieni', 'Pranešate, Verko peržiūri.'],
 ];
 
 const STEPS = [
@@ -198,7 +198,7 @@ const LENS = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3
   <!-- ============================================================ COMPARISON -->
   <section class="section floor" id="palyginimas" aria-labelledby="palyginimas-h">
     <div class="wrap">
-      <h2 class="big reveal" id="palyginimas-h">Home ar „Facebook“ grupė?</h2>
+      <h2 class="big reveal" id="palyginimas-h">Ką įsileidžiate į namus?</h2>
 
       <table class="versus reveal">
         <thead>
@@ -209,9 +209,9 @@ const LENS = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3
           </tr>
         </thead>
         <tbody>
-          {VERSUS.map((what) => (
+          {VERSUS.map(([what, how]) => (
             <tr>
-              <th scope="row">{what}</th>
+              <th scope="row">{what} <small>{how}</small></th>
               <td class="us"><i class="yes"><Icon name="check" size={24} weight="bold" label="Taip" /></i></td>
               <td><i class="no"><Icon name="x" size={24} weight="bold" label="Ne" /></i></td>
             </tr>

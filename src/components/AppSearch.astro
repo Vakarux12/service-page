@@ -22,7 +22,7 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     <div class="find-field">
       <input
         class="find-input" type="text" name="title" required maxlength="80" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="search"
-        aria-label="Ką reikia padaryti?" placeholder="Ką reikia padaryti?"
+        aria-label="Kokio darbo reikia?" placeholder="Kokio darbo reikia?"
         role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list"
       />
       <span class="find-opening" aria-hidden="true">Atidaroma programėlė</span>
@@ -59,7 +59,7 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
   import { JOBS, jobUrl, otherUrl, rank, suggested } from '../lib/search.mjs';
 
   const SHOWN = 5;
-  const EASE = 'cubic-bezier(0.32, 0.72, 0, 1)'; // --ease-out: glides, never bounces
+  const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)'; // --ease-out: glides, never bounces
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const isAndroid = /Android/i.test(navigator.userAgent);
 
@@ -132,7 +132,7 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
       if (matchMedia('(pointer: coarse)').matches) form.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
     }
 
-    /** The gradient fills the bar from the button, then the app opens. */
+    /** Ink fills the bar from the button, then the app opens. */
     function go(url: string, label: string) {
       if (form.classList.contains('going')) return;
       setOpen(false);
@@ -189,6 +189,14 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
 
 <style is:global>
   .find {
+    /* white on the ink slab, in light and dark alike */
+    --card: #ffffff;
+    --higher: #eff0ec;
+    --ink: #0f120e;
+    --t-primary: #0f120e;
+    --t-secondary: #555c51;
+    --t-meta: #555c51;
+    color-scheme: light;
     position: relative;
     z-index: 5;
     width: min(34rem, 100%);
@@ -203,24 +211,19 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     height: 74px;
     padding: 0 8px 0 22px;
     border-radius: 37px;
-    border: 2px solid transparent;
-    background:
-      linear-gradient(var(--card), var(--card)) padding-box,
-      var(--grad) border-box;
-    box-shadow: 0 20px 44px -22px rgba(28, 150, 120, 0.55);
+    background: var(--card);
     overflow: hidden;
     cursor: text;
-    transition: box-shadow 0.5s var(--ease-out);
   }
-  .find.open .find-bar,
-  .find-bar:hover {
-    box-shadow: 0 26px 54px -20px rgba(28, 150, 120, 0.75);
+  .find-bar:focus-within {
+    outline: 3px solid #a9ecc8;
+    outline-offset: 3px;
   }
   .find-lens {
     position: relative;
     flex: none;
     margin-right: 10px;
-    color: var(--moss);
+    color: var(--t-primary);
     transition:
       opacity 0.3s var(--ease-out),
       rotate 0.5s var(--ease-out);
@@ -255,19 +258,19 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     padding: 0;
     outline: none;
     background: none;
-    caret-color: var(--moss);
+    caret-color: var(--t-primary);
     text-overflow: ellipsis;
   }
   .find-input::placeholder {
     color: var(--t-meta);
     opacity: 1;
-    font-weight: 500;
+    font-weight: 400;
     transition: opacity 0.35s var(--ease-out);
   }
   .find-opening {
     opacity: 0;
     pointer-events: none;
-    color: #0f120e;
+    color: #ffffff;
   }
 
   .find-go,
@@ -292,11 +295,11 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     height: 54px;
     padding: 0 20px 0 24px;
     border-radius: 27px;
-    background: var(--grad);
-    color: #0f120e;
+    background: var(--ink);
+    color: #ffffff;
     font: inherit;
     font-size: 16px;
-    font-weight: 650;
+    font-weight: 600;
     transition: scale 0.35s var(--ease-out);
   }
   @media (max-width: 480px) {
@@ -342,11 +345,11 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     scale: 1;
   }
 
-  /* opening the app: the button's gradient spreads over the whole bar */
+  /* opening the app: the button's ink spreads over the whole bar */
   .find-sweep {
     position: absolute;
     inset: 0;
-    background: var(--grad);
+    background: var(--ink);
     clip-path: circle(24px at calc(100% - 40px) 50%);
     opacity: 0;
   }
@@ -380,9 +383,7 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
     height: 0;
     border-radius: 28px;
     background: var(--card);
-    box-shadow:
-      inset 0 0 0 1px var(--card-border),
-      var(--shadow);
+    box-shadow: 0 24px 60px -12px rgba(15, 18, 14, 0.4);
     overflow: hidden;
     opacity: 0;
     visibility: hidden;
@@ -439,8 +440,8 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
   .find-plus {
     display: grid;
     place-items: center;
-    background: var(--grad);
-    color: #0f120e;
+    background: var(--higher);
+    color: var(--t-primary);
   }
   .find-row > span:not(.find-plus) {
     flex: 1;

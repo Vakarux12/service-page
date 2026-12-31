@@ -17,21 +17,14 @@ export const APP = {
   helpers: 'https://home.verko.lt/helpers',
   support: 'https://home.verko.lt/support',
   play: 'https://play.google.com/store/apps/details?id=lt.verko.home',
-  /**
-   * App Store URL. Leave empty until the iOS app is published: every iPhone
-   * link then falls back to the web app (APP.web).
-   */
-  appStore: '',
+  appStore: 'https://apps.apple.com/lt/app/home-by-verko/id6851310672',
 } as const;
-
-/** iPhone links: the App Store once it exists, the web app until then. */
-export const IOS_URL = APP.appStore || APP.web;
 
 /**
  * Attributes of an "Atidaryti programėlę" button: the web app on a computer,
- * Google Play on Android, IOS_URL on iPhone and iPad (switched in Base.astro).
+ * Google Play on Android, the App Store on iPhone and iPad (switched in Base.astro).
  */
-export const OPEN_APP = { href: APP.web, 'data-install': true, 'data-android': APP.play, 'data-ios': IOS_URL } as const;
+export const OPEN_APP = { href: APP.web, 'data-install': true, 'data-android': APP.play, 'data-ios': APP.appStore } as const;
 
 export const LEGAL = {
   privacy: 'https://home.verko.lt/legal/privacy',
@@ -66,7 +59,7 @@ export const FOUNDERS = [
     jobTitle: 'Įkūrėjas',
     initial: 'A',
     photoAlt: 'Ado Veriko nuotrauka',
-    bio: 'Sugalvojo Verko ir rūpinasi, kad juo būtų paprasta naudotis: produktas, dizainas ir ryšys su kaimynais, kurie skelbia ir atlieka darbus.',
+    bio: 'Sugalvojo Verko ir rūpinasi, kad juo būtų paprasta naudotis: produktas, dizainas ir ryšys su žmonėmis, kurie skelbia ir atlieka darbus.',
     links: [
       { label: 'Instagram', icon: 'instagram', url: '[ADAS_INSTAGRAM_URL]' },
       { label: 'LinkedIn', icon: 'linkedin', url: '[ADAS_LINKEDIN_URL]' },
@@ -92,10 +85,7 @@ export const FOUNDERS = [
  * Date the content was last changed, used for <lastmod> in the sitemap.
  * Bump it when you edit a page (or set `updated` on a service in services.ts).
  */
-export const CONTENT_UPDATED = '2026-12-25';
-
-/** "Atnaujinta: …" line on /kainos. */
-export const PRICES_UPDATED = '[MĖNUO METAI, pvz. 2026 m. gruodis]';
+export const CONTENT_UPDATED = '2026-12-31';
 
 /** Google AdSense account id (kept from the previous site for account verification). */
 export const ADSENSE_ACCOUNT = 'ca-pub-9142954017884206';
@@ -103,6 +93,6 @@ export const ADSENSE_ACCOUNT = 'ca-pub-9142954017884206';
 export const isPlaceholder = (v: string) => !v || v.startsWith('[');
 
 export const PHOTO_CREDITS =
-  'Nuotraukos: Shixart1985 (CC BY 2.0), W.carter (CC BY-SA 4.0), nenadstojkovicart (CC BY 2.0), Nabin Pradhan (CC0).';
+  'Nuotraukos: Shixart1985 (CC BY 2.0), W.carter (CC BY-SA 4.0), nenadstojkovicart (CC BY 2.0), Nabin Pradhan (CC0), Pexels. Žemėlapiai: © OpenFreeMap © OpenStreetMap. Programėlės ekranuose pavyzdiniai duomenys.';
 export const DISCLAIMER =
-  'Verko tik sujungia žmones: darbo sąlygas ir kainą padėjėjas su užsakovu sutaria patys.';
+  'Verko tik sujungia žmones: darbo sąlygas ir kainą pagalbininkas su užsakovu sutaria patys.';

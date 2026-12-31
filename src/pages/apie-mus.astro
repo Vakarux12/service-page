@@ -15,36 +15,36 @@ import { ORG_ID } from '../lib/schema';
 
 const TONES = ['tone-green', 'tone-blue'];
 const FOCUS: Record<string, string[]> = {
-  'Adas Verikas': ['Produktas', 'Dizainas', 'Kaimynų bendruomenė'],
+  'Adas Verikas': ['Produktas', 'Dizainas', 'Bendruomenė'],
   'Vakaris Stanevičius': ['Programėlė', 'Serveriai', 'Saugumas'],
 };
 
 const MILESTONES = [
   {
     when: 'Pradžia',
-    title: 'Kaimynas šalia',
-    text: 'Pastebėjome, kad patikimiausia pagalba namuose dažniausiai ateina per kaimyną, pažįstamą ar rekomendaciją.',
+    title: 'Klausimas prie durų',
+    text: 'Pastebėjome, kad ieškant pagalbos namams labiausiai neramu dėl vieno: kas ateis.',
     icon: 'lightbulb',
     state: 'done',
   },
   {
     when: '2026 m. balandis',
     title: 'Pirmoji verko.lt svetainė',
-    text: 'Užrašėme idėją ir pradėjome kurti Home by Verko: kaimynų pagalbą namuose, kurią lengva rasti ir paprasta susitarti.',
+    text: 'Užrašėme idėją ir pradėjome kurti Home by Verko: pagalbą namuose, kurią lengva rasti ir paprasta susitarti.',
     icon: 'flag',
     state: 'done',
   },
   {
     when: 'Šiandien',
     title: 'Veikiame Vilniuje',
-    text: 'Home by Verko veikia naršyklėje ir kaip „Android“ programėlė: valymas, lauko darbai, meistro darbai ir kraustymas.',
+    text: 'Home by Verko veikia „iPhone“, „Android“ telefonuose ir naršyklėje: valymas, lauko darbai, meistro darbai ir kraustymas.',
     icon: 'map-pin-area',
     state: 'now',
   },
   {
     when: 'Toliau',
-    title: 'Daugiau kaimynysčių',
-    text: '„iPhone“ programėlė ir kiti miestai. Į naują miestą eisime tik tada, kai ten tikrai galėsime padėti.',
+    title: 'Daugiau miestų',
+    text: 'Į naują miestą eisime tik tada, kai ten tikrai galėsime padėti.',
     icon: 'rocket-launch',
     state: 'next',
   },
@@ -54,8 +54,8 @@ const VALUES = [
   {
     icon: 'hand-coins',
     tone: 'tone-green',
-    title: 'Kainą siūlo kaimynas',
-    text: 'Kainą pasiūlo pats padėjėjas, o sutariate jūs abu. Verko neapdoroja mokėjimų.',
+    title: 'Kainą siūlo pagalbininkas',
+    text: 'Kainą pasiūlo pats pagalbininkas, o sutariate jūs abu. Verko neapdoroja mokėjimų.',
   },
   {
     icon: 'handshake',
@@ -67,7 +67,7 @@ const VALUES = [
     icon: 'seal-check',
     tone: 'tone-blue',
     title: 'Darbai svarbiau nei reklama',
-    text: 'Atsiliepimai kaupiasi po tikrų darbų. Geriausi padėjėjai išsiskiria tuo, kaip dirba, o ne reklamos biudžetu.',
+    text: 'Atsiliepimai kaupiasi po tikrų darbų. Geriausi pagalbininkai išsiskiria tuo, kaip dirba, o ne reklamos biudžetu.',
   },
   {
     icon: 'quotes',
@@ -87,7 +87,7 @@ const people = FOUNDERS.map((f) => ({
 ---
 <Base
   title="Apie mus: kas kuria Home by Verko"
-  description="Kas kuria Home by Verko, kaip gimė idėja ir kuo tikime: kaimynų pagalba namuose Vilniuje, kurią lengva rasti ir paprasta susitarti."
+  description="Kas kuria Home by Verko, kaip gimė idėja ir kuo tikime: saugi pagalba namuose Vilniuje, kurią lengva rasti ir paprasta susitarti."
   path="/apie-mus"
   crumbs={[{ name: 'Pradžia', path: '/' }, { name: 'Apie mus', path: '/apie-mus' }]}
   pageType="AboutPage"
@@ -95,21 +95,18 @@ const people = FOUNDERS.map((f) => ({
 >
   <!-- ============================================================ HERO -->
   <header class="hero about-hero">
-    <div class="hero-blob a" aria-hidden="true"></div>
-    <div class="hero-blob b" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-copy">
         <p class="pill-eyebrow rise" style="--i:0"><i aria-hidden="true"></i>Apie mus</p>
-        <h1 class="h-display rise" style="--i:1">Kaimynystė, tik skaitmeninė.</h1>
+        <h1 class="h-display rise" style="--i:1">Kad namuose būtų ramu</h1>
         <p class="lead rise" style="--i:2">
-          Home by Verko sujungia žmones, kuriems reikia pagalbos namuose, su kaimynais, kurie gali padėti.
-          <strong>Paprastai, kaip tarp kaimynų.</strong>
+          Home by Verko sujungia žmones, kuriems reikia pagalbos namuose, su tais, kurie gali padėti.
         </p>
       </div>
 
       <figure class="card quote-card rise" style="--i:3">
         <span class="quote-mark" aria-hidden="true"><Icon name="quotes" size={28} weight="fill" /></span>
-        <blockquote>Geriausią pagalbą namuose dažniausiai randame per kaimyną, kuris gyvena visai šalia.</blockquote>
+        <blockquote>Prieš įsileisdami žmogų į namus turite žinoti, kas jis.</blockquote>
         <figcaption>
           <span class="stack" aria-hidden="true">
             {FOUNDERS.map((f, k) => <span class:list={['avatar', TONES[k % TONES.length]]}>{f.initial}</span>)}
@@ -129,13 +126,13 @@ const people = FOUNDERS.map((f) => ({
       </div>
       <div class="story">
         <p class="story-lead reveal">
-          Idėja gimė iš paprasto pastebėjimo: geriausią pagalbą namuose dažniausiai randame per kaimyną, pažįstamą ar rekomendaciją. Per žmogų, kuris gyvena šalia ir kuriuo galima pasitikėti.
+          Idėja gimė iš paprasto pastebėjimo: pagalbą namuose dažniausiai randame per pažįstamą ar rekomendaciją, nes norime žinoti, ką įsileidžiame.
         </p>
         <p class="reveal">
-          Home by Verko tai perkelia į telefoną. Paskelbiate, ko reikia, o netoliese gyvenantys žmonės patys pasiūlo pagalbą ir savo kainą.
+          Home by Verko tai perkelia į telefoną. Paskelbiate, ko reikia, o pagalbininkai patys pasiūlo pagalbą ir savo kainą.
         </p>
         <p class="reveal">
-          Sąmoningai nusprendėme neliesti pinigų ir nenustatinėti kainų. Kainą, laiką ir atsiskaitymą sutariate tiesiogiai jūs ir kaimynas. Verko tik padeda vieniems kitus susirasti, saugiai susirašinėti ir pasitikrinti, su kuo kalbatės.
+          Sąmoningai nusprendėme neliesti pinigų ir nenustatinėti kainų. Kainą, laiką ir atsiskaitymą sutariate tiesiogiai jūs ir pagalbininkas. Verko tik padeda vieniems kitus susirasti, saugiai susirašinėti ir pasitikrinti, su kuo kalbatės.
         </p>
         <p class="reveal">
           Esame iš Lietuvos ir kuriame pirmiausia lietuviškoms bendruomenėms, pradėdami nuo Vilniaus.
@@ -150,7 +147,7 @@ const people = FOUNDERS.map((f) => ({
       <div class="section-head reveal">
         <div class="badge-tile tone-lime" aria-hidden="true"><span><Icon name="signpost" size={24} /></span></div>
         <h2 class="h-section" id="kelias-h">Kaip čia atsidūrėme</h2>
-        <p class="lead">Nuo vieno pastebėjimo iki programėlės, kuria naudojasi kaimynai Vilniuje.</p>
+        <p class="lead">Nuo vieno pastebėjimo iki programėlės, kuria naudojasi žmonės Vilniuje.</p>
       </div>
 
       <ol class="tl" role="list">
@@ -237,8 +234,8 @@ const people = FOUNDERS.map((f) => ({
           <dd><span data-count data-from="0">4</span></dd>
         </div>
         <div>
-          <dt>Padėjėjams nuo</dt>
-          <dd><span data-count data-from="0">14</span>&nbsp;m.</dd>
+          <dt>Registracija nuo</dt>
+          <dd><span data-count data-from="0">18</span>&nbsp;m.</dd>
         </div>
         <div>
           <dt>Įkurta</dt>
@@ -254,7 +251,6 @@ const people = FOUNDERS.map((f) => ({
 
   <!-- ============================================================ CONTACT -->
   <section class="section final" aria-labelledby="labas-h">
-    <div class="final-glow" aria-hidden="true"></div>
     <div class="wrap final-inner reveal">
       <img class="app-icon" src="/logo.svg" width="88" height="88" alt="" />
       <h2 class="h-section" id="labas-h">Turite klausimų ar norite pasakyti „labas“?</h2>

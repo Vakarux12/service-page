@@ -3,8 +3,7 @@
  * Page shell: <head> (via Seo), the floating glass nav, <main>, footer.
  * Every page passes its Seo props straight through.
  */
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/onest/wght.css';
 import '../styles/global.css';
 import '../styles/motion.css';
 
@@ -13,7 +12,7 @@ import Seo from '../components/Seo.astro';
 import Logo from '../components/Logo.astro';
 import InstallLabel from '../components/InstallLabel.astro';
 import Icon from '../components/Icon.astro';
-import { APP, IOS_URL, LEGAL, EMAIL, DISCLAIMER, SOCIAL } from '../config';
+import { APP, LEGAL, EMAIL, DISCLAIMER, PHOTO_CREDITS, SOCIAL } from '../config';
 import { SERVICES, appServiceUrl } from '../content/services';
 
 type Props = ComponentProps<typeof Seo>;
@@ -24,9 +23,9 @@ const year = new Date().getFullYear();
 
 /** The whole main menu: keep it this short. */
 const MENU = [
-  { label: 'Kaip tai veikia', href: anchor('kaip') },
   { label: 'Saugumas', href: anchor('saugumas') },
-  { label: 'Verslui', href: props.path === '/verslui' ? '/verslui' : anchor('verslui'), page: props.path === '/verslui' },
+  { label: 'Palyginimas', href: anchor('palyginimas') },
+  { label: 'Kaip tai veikia', href: anchor('kaip') },
   { label: 'Apie mus', href: '/apie-mus', page: true },
 ];
 ---
@@ -35,8 +34,8 @@ const MENU = [
   <head>
     <script is:inline>document.documentElement.classList.add('js')</script>
     <Seo {...props} />
-    <meta name="theme-color" content="#f4f5f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0d0b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111310" media="(prefers-color-scheme: dark)" />
   </head>
   <body>
     <a class="skip" href="#turinys">Pereiti prie turinio</a>
@@ -44,15 +43,15 @@ const MENU = [
     <div class="nav-wrap">
       <nav class="nav" aria-label="Pagrindinis meniu">
         <a class="nav-home" href="/" aria-label="Home by Verko, pradžia">
-          <Logo size={22} />
+          <Logo size={20} />
         </a>
         <ul class="nav-links" role="list">
           <li class="nav-ind" role="presentation" aria-hidden="true"></li>
           {MENU.map((m) => <li><a href={m.href} data-page={m.page ? true : undefined}>{m.label}</a></li>)}
         </ul>
         <div class="nav-end">
-          <a class="btn btn-primary btn-sm" href={anchor('atsisiusti')} data-install data-android={APP.play} data-ios={IOS_URL}>
-            <Icon name="download-simple" size={16} /> Atsisiųsti
+          <a class="btn btn-primary btn-sm" href={anchor('atsisiusti')} data-install data-android={APP.play} data-ios={APP.appStore}>
+            Atsisiųsti
           </a>
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="meniu" aria-label="Meniu">
             <span aria-hidden="true"></span>
@@ -67,7 +66,7 @@ const MENU = [
             </li>
           ))}
         </ul>
-        <a class="btn btn-primary" href={anchor('atsisiusti')} data-install data-android={APP.play} data-ios={IOS_URL} style={`--k:${MENU.length}`}>
+        <a class="btn btn-primary" href={anchor('atsisiusti')} data-install data-android={APP.play} data-ios={APP.appStore} style={`--k:${MENU.length}`}>
           <InstallLabel />
         </a>
       </div>
@@ -82,7 +81,7 @@ const MENU = [
         <div class="footer-grid">
           <div class="footer-brand">
             <Logo size={24} />
-            <p>Kaimynų skelbimų lenta pagalbai namuose Vilniuje. Nemokama, atsiskaitote tiesiogiai. Registruotis gali tik pilnamečiai.</p>
+            <p>Saugi pagalba namuose Vilniuje. Tik žmonėms nuo 18 metų.</p>
           </div>
           <div>
             <h2>Paslaugos</h2>
@@ -93,9 +92,9 @@ const MENU = [
           <div>
             <h2>Verko</h2>
             <ul role="list">
+              <li><a href={anchor('saugumas')}>Saugumas</a></li>
               <li><a href={anchor('kaip')}>Kaip tai veikia</a></li>
-              <li><a href={anchor('padejejams')}>Padėjėjams</a></li>
-              <li><a href="/verslui">Verslui ir administratoriams</a></li>
+              <li><a href={anchor('pagalbininkams')}>Pagalbininkams</a></li>
               <li><a href="/apie-mus">Apie mus</a></li>
               <li><a href={APP.support}>Pagalba</a></li>
               <li><a href={APP.web}>Atidaryti programėlę</a></li>
@@ -114,6 +113,7 @@ const MENU = [
         </div>
         <div class="footer-legal">
           <p>{DISCLAIMER}</p>
+          <p>{PHOTO_CREDITS}</p>
           <p>
             © {year} Home by Verko. Home by Verko valdo MB VERKO, įmonės kodas 308201862, Vilnius.
             Kontaktai: <a href={`mailto:${EMAIL.legal}`}>{EMAIL.legal}</a>

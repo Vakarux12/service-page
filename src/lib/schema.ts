@@ -46,7 +46,7 @@ export function organization() {
     founder: FOUNDERS.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.jobTitle })),
     areaServed: { '@type': 'City', name: 'Vilnius' },
     // Placeholders ("[...]") are left out until real URLs are set in src/config.ts
-    sameAs: [APP.play, ...Object.values(SOCIAL)].filter((u) => !isPlaceholder(u)),
+    sameAs: [APP.play, APP.appStore, ...Object.values(SOCIAL)].filter((u) => !isPlaceholder(u)),
   };
 }
 
@@ -88,12 +88,12 @@ export function mobileApp() {
     '@type': 'MobileApplication',
     '@id': `${SITE_URL}/#app`,
     name: SITE_NAME,
-    operatingSystem: 'Android',
+    operatingSystem: 'Android, iOS',
     applicationCategory: 'LifestyleApplication',
     inLanguage: 'lt',
     url: APP.web,
     downloadUrl: APP.play,
-    installUrl: APP.play,
+    installUrl: [APP.play, APP.appStore],
     publisher: { '@id': ORG_ID },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   };

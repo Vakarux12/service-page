@@ -9,17 +9,17 @@ export const GET: APIRoute = () => {
   const line = (p: (typeof pages)[number]) => `- [${p.title}](${SITE_URL}${p.path === '/' ? '/' : p.path}): ${p.summary}`;
   const body = `# Home by Verko
 
-> Home by Verko (Verko) yra nemokama platforma Vilniuje, kurioje gyventojai skelbia smulkius namų darbus (buto ir langų valymas, lapų grėbimas, sniego valymas, žolės pjovimas, baldų surinkimas, pakabinimas ir montavimas, pagalba kraustantis, daiktų išvežimas) ir gauna pasiūlymus iš netoliese gyvenančių padėjėjų.
+> Home by Verko (Verko) yra nemokama platforma Vilniuje, kurioje gyventojai skelbia smulkius namų darbus (buto ir langų valymas, lapų grėbimas, sniego valymas, žolės pjovimas, baldų surinkimas, pakabinimas ir montavimas, pagalba kraustantis, daiktų išvežimas) ir gauna pasiūlymus iš pagalbininkų.
 
 Pagrindiniai faktai:
 - Nemokama abiem pusėms: skelbti darbą, siūlyti ir susirašinėti nekainuoja nieko.
-- Kainą pasiūlo padėjėjas; kainą ir atsiskaitymo būdą užsakovas ir padėjėjas sutaria patys ir atsiskaito tiesiogiai. Verko pinigų nelaiko.
-- Verko komanda peržiūri kiekvieną darbą prieš jam pasirodant kitiems. Adresas ir įėjimo detalės saugomi užšifruoti ir rodomi tik priėmus pasiūlymą. Atvykimas patvirtinamas QR kodu.
-- Padėjėjai mato darbus žemėlapyje, gauna pranešimus apie naujus darbus netoliese ir siūlo savo kainą.
+- Kainą pasiūlo pagalbininkas; kainą ir atsiskaitymo būdą užsakovas ir pagalbininkas sutaria patys ir atsiskaito tiesiogiai. Verko pinigų nelaiko.
+- Verko komanda peržiūri kiekvieną darbą prieš jam pasirodant kitiems. Adresas ir įėjimo detalės saugomi užšifruoti ir rodomi tik priėmus pasiūlymą. Atvykimas patvirtinamas 6 skaitmenų arba QR kodu, kuris galioja 30 sekundžių.
+- Pagalbininkai mato darbus žemėlapyje, gauna pranešimus apie naujus darbus netoliese ir siūlo savo kainą.
 - Verslui (namų administratoriams ir DNSB): ${SITE_URL}/verslui – smulkūs daugiabučių priežiūros darbai su QR atvykimo patvirtinimu ir nuotrauka po darbo.
 - Registruotis gali tik pilnamečiai (18+).
-- Šiuo metu veikia tik Vilniuje. Veikia naršyklėje (${APP.web}, taip pat „iPhone“) ir kaip „Android“ programėlė (${APP.play}).
-- Paskelbti darbą: ${APP.post}. Padėjėjams: ${APP.helpers}.
+- Šiuo metu veikia tik Vilniuje. Veikia naršyklėje (${APP.web}), kaip „iPhone“ programėlė (${APP.appStore}) ir kaip „Android“ programėlė (${APP.play}).
+- Paskelbti darbą: ${APP.post}. Pagalbininkams: ${APP.helpers}.
 - Kontaktai: ${EMAIL.hello} (bendri klausimai), ${EMAIL.legal} (teisiniai klausimai).
 
 ## Puslapiai

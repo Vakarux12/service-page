@@ -42,14 +42,14 @@ const PROOFS = [
 ];
 
 /**
- * Yes for us, no for a Facebook group, in every row: the worry in bold, how Verko answers it below.
+ * Yes for us, no for a Facebook group, in every row: the worry, then how Verko answers it.
  * A row belongs here only if "no" is true for ANY group: post approval exists there, but is optional,
  * so the row says "kiekvieną".
  */
 const VERSUS = [
   ['Žinote, kas stovi už durų', 'Nuskenuojate jo QR kodą.'],
   ['Adresas paslėptas nuo svetimų', 'Mato tik jūsų pasirinktas žmogus.'],
-  ['Įtartinus skelbimus sustabdo žmogus', 'Pirma perskaito kiekvieną.'],
+  ['Kiekvieną skelbimą tikrina žmogus', 'Įtartini lieka nepaskelbti.'],
   ['Atsiliepimai tik iš tikrų darbų', 'Rašo tik tas, kam dirbo.'],
   ['Nutikus bėdai nesate vieni', 'Pranešate, Verko peržiūri.'],
 ];
@@ -196,26 +196,30 @@ const LENS = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3
   </section>
 
   <!-- ============================================================ COMPARISON -->
-  <section class="contrast" id="palyginimas" aria-labelledby="palyginimas-h">
-    <div class="wrap">
-      <table class="versus" data-play>
-        <thead>
-          <tr>
-            <td><h2 id="palyginimas-h">Ką įsileidžiate į&nbsp;namus?</h2></td>
-            <th scope="col" class="us"><span class="sr-only">Home by Verko</span><Logo size={24} /></th>
-            <th scope="col">„Facebook“ grupė</th>
-          </tr>
-        </thead>
-        <tbody>
-          {VERSUS.map(([what, how], k) => (
-            <tr style={`--k:${k}`}>
-              <th scope="row">{what} <small>{how}</small></th>
-              <td class="us"><svg class="mark yes" viewBox="0 0 64 64" role="img" aria-label="Taip"><path pathLength="1" d="M20.5 33.5l8 8L44 24.5" /></svg></td>
-              <td><svg class="mark no" viewBox="0 0 64 64" role="img" aria-label="Ne"><path pathLength="1" d="M22 22l20 20" /><path pathLength="1" d="M42 22L22 42" /></svg></td>
+  <section class="section" id="palyginimas" aria-labelledby="palyginimas-h">
+    <div class="wrap versus">
+      <h2 id="palyginimas-h">Ką įsileidžiate<br /> į namus?</h2>
+      <div class="sheet" data-play>
+        {/* the roles repeat what a table already says, because phones lay it out as a grid */}
+        <table role="table" aria-labelledby="palyginimas-h">
+          <thead role="rowgroup">
+            <tr role="row">
+              <td role="cell"></td>
+              <th role="columnheader" scope="col" class="us"><span class="sr-only">Home</span><Logo size={40} /></th>
+              <th role="columnheader" scope="col" class="them">„Facebook“ grupė</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody role="rowgroup">
+            {VERSUS.map(([what, how], k) => (
+              <tr role="row" style={`--k:${k}`}>
+                <th role="rowheader" scope="row">{what}</th>
+                <td role="cell" class="us"><div><svg class="mark yes" viewBox="0 0 32 32" role="img" aria-label="Taip"><path pathLength="1" d="M8.5 16.8l5.2 5.2L23.5 11" /></svg><span>{how}</span></div></td>
+                <td role="cell" class="them"><svg class="mark no" viewBox="0 0 32 32" role="img" aria-label="Ne"><path pathLength="1" d="M9 9l14 14" /><path pathLength="1" d="M23 9L9 23" /></svg></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p class="fine">Palyginta su įprasta „Facebook“ grupe 2026 m. gruodį. Kai kurios grupės skelbimus tikrina, bet neprivalo. „Facebook“ yra „Meta“ prekės ženklas, su Verko nesusijęs.</p>
     </div>
   </section>

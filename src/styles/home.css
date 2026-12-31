@@ -478,157 +478,254 @@
 
 /* ------------------------------------------------------------------ Home or a Facebook group */
 
-/* one white card on a mint field, the same by day and by night */
-.contrast {
-  margin: 0 8px;
-  padding: 40px 0;
-  border-radius: 36px;
-  background: var(--mint);
-  color: #0f120e;
-}
-.contrast .wrap {
-  width: min(100% - 24px, var(--wrap));
-}
+/* A quiet table with one mint slab standing out of it: only our side has colour.
+   Phones first: the slab takes the wide side, Facebook is the narrow strip beside it. */
 .versus {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  overflow: hidden;
-  border-radius: 28px;
-  background: #fff;
-  box-shadow: 0 24px 60px -20px rgba(10, 60, 36, 0.45);
-}
-.versus :is(th, td) {
-  padding: 16px 0;
-  text-align: center;
-  font-weight: 600;
-}
-.versus tr > :first-child {
-  padding-inline: 18px 10px;
-  text-align: left;
-}
-.versus tr > :nth-child(2) {
-  width: clamp(72px, 21vw, 92px);
-}
-.versus tr > :nth-child(3) {
-  width: 80px;
-}
-.versus thead :is(th, td) {
-  padding-block: 24px;
-  background: #0f120e;
-  color: #fff;
-  font-size: 0.8125rem;
-  line-height: 1.25;
+  --them: 96px;
+  --us: calc(100% - var(--them));
+  --in: 20px;
+  --lift: 10px;
+  --line: var(--card-border);
+  --line-us: rgba(13, 92, 59, 0.2);
 }
 .versus h2 {
-  font-size: 1.375rem;
+  margin-bottom: 34px;
+  font-size: clamp(2.25rem, 10.4vw, 3.25rem);
   font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
-.versus tbody th {
-  font-size: 1.0625rem;
-  line-height: 1.25;
+.sheet {
+  position: relative;
+  isolation: isolate;
+  margin-inline: -12px;
+  border-radius: 28px;
+  background: var(--floor);
 }
-.versus tbody small {
+.sheet::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--lift) * -1) var(--them) calc(var(--lift) * -1) auto;
+  width: var(--us);
+  border-radius: 28px;
+  background: var(--mint);
+}
+.sheet :is(table, thead, tbody) {
   display: block;
-  margin-top: 4px;
-  font-size: 0.9375rem;
-  font-weight: 400;
-  line-height: 1.35;
-  color: #55594f;
 }
-.versus tbody tr:nth-child(even) {
-  background: #f1f2ee;
-}
-/* our column runs through the stripes */
-.versus thead .us {
-  background: #232821;
-}
-.versus tbody .us {
-  background: rgba(169, 236, 200, 0.42);
-}
-.versus .logo {
-  display: inline-grid;
-  color: var(--mint);
+.sheet table {
+  width: 100%;
+  border-spacing: 0;
   text-align: left;
 }
-.versus .logo svg {
-  width: 62px;
-  height: auto;
+.sheet tr {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px var(--them);
+  column-gap: 12px;
+  align-items: center;
+  padding: 16px 0 16px var(--in);
 }
-/* quiet marks: the words lead, the marks only confirm */
+.sheet :is(th, td) {
+  padding: 0;
+  font-weight: 600;
+}
+.sheet thead td {
+  display: none;
+}
+.sheet thead .us {
+  grid-column: 1 / 3;
+}
+.sheet thead .them {
+  grid-column: 3;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--t-secondary);
+}
+.sheet .logo {
+  /* the component sets its size inline */
+  --logo-size: 27px !important;
+  color: #0f120e;
+}
+.sheet .logo svg {
+  width: auto;
+  height: var(--logo-size);
+}
+.sheet tbody tr::before,
+.sheet tbody tr::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 1px;
+}
+.sheet tbody tr::before {
+  left: var(--in);
+  right: calc(var(--them) + 12px);
+  background: var(--line-us);
+}
+.sheet tbody tr::after {
+  right: 12px;
+  width: calc(var(--them) - 24px);
+  background: var(--line);
+}
+.sheet tbody th {
+  grid-area: 1 / 1;
+  font-size: 1.1875rem;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: #0f120e;
+}
+.sheet tbody .us,
+.sheet tbody .us div {
+  display: contents;
+}
+.sheet tbody .us span {
+  grid-area: 2 / 1;
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.35;
+  text-wrap: pretty;
+  color: #0c4a30;
+}
+.sheet tbody .them {
+  grid-area: 1 / 3 / 3 / 4;
+}
 .mark {
   display: block;
-  width: 36px;
-  height: 36px;
-  margin-inline: auto;
-  border-radius: 50%;
+  flex: none;
   fill: none;
-  stroke-width: 5;
+  stroke-width: 2.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.mark.yes {
+/* the tick stands in a small doorway, the shape inside the logo's h */
+.yes.mark {
+  grid-area: 1 / 2 / 3 / 3;
+  width: 36px;
+  height: 42px;
+  border-radius: 6px 18px 6px 6px;
+  background: rgba(255, 255, 255, 0.62);
   stroke: #0d5c3b;
-  background: var(--mint);
 }
-.mark.no {
-  stroke: #c4574a;
-  stroke-width: 4;
-}
-.contrast .fine {
-  color: #2c4a3a;
+.no.mark {
+  width: 34px;
+  height: 34px;
+  margin: auto;
+  stroke: var(--bad-ink);
 }
 .fine {
   max-width: 62ch;
-  margin-top: 24px;
+  margin-top: 34px;
   font-size: 0.875rem;
   color: var(--t-secondary);
 }
-@media (min-width: 900px) {
-  .contrast {
-    padding: 72px 0 56px;
-  }
-  .contrast .wrap {
-    width: min(100% - 2 * var(--pad), var(--wrap));
-  }
+@media (max-width: 359px) {
   .versus {
-    border-radius: 40px;
+    --them: 82px;
+    --in: 16px;
   }
-  .versus tr > :first-child {
-    padding-inline: 48px 24px;
+  .sheet tr {
+    column-gap: 8px;
   }
-  .versus tr > :nth-child(2),
-  .versus tr > :nth-child(3) {
-    width: 23%;
+  .sheet tbody th {
+    font-size: 1.0625rem;
   }
-  .versus tbody :is(th, td) {
-    padding-block: 22px;
-  }
-  .versus thead :is(th, td) {
-    padding-block: 40px;
-    font-size: 1.1875rem;
+}
+@media (min-width: 900px) {
+  .versus {
+    --us: 36%;
+    --them: 20%;
+    --in: 40px;
+    --cell: 32px;
+    --lift: 22px;
+    position: relative;
   }
   .versus h2 {
-    font-size: 2.75rem;
+    position: absolute;
+    z-index: 1;
+    top: 32px;
+    left: var(--in);
+    margin: 0;
+    font-size: clamp(2.5rem, 4.1vw, 3.5rem);
   }
-  .versus tbody th {
-    font-size: 1.625rem;
-    letter-spacing: -0.02em;
+  .sheet {
+    margin-inline: 0;
+    padding-bottom: 12px;
+    border-radius: 40px;
   }
-  .versus tbody small {
+  .sheet::before {
+    border-radius: 36px;
+  }
+  .sheet tr {
+    grid-template-columns: minmax(0, 1fr) var(--us) var(--them);
+    column-gap: 0;
+    min-height: 92px;
+    padding: 0;
+  }
+  .sheet thead tr {
+    min-height: 180px;
+    align-items: end;
+    padding-bottom: 36px;
+  }
+  .sheet thead td {
+    display: block;
+  }
+  .sheet thead .us {
+    grid-column: 2;
+    padding-left: var(--cell);
+  }
+  .sheet thead .them {
+    padding-left: var(--cell);
     font-size: 1.125rem;
-    letter-spacing: 0;
+    text-align: left;
   }
-  .versus .logo svg {
-    width: 108px;
+  .sheet .logo {
+    --logo-size: 38px !important;
   }
-  .mark {
-    width: 48px;
-    height: 48px;
+  .sheet tbody tr::before {
+    left: calc(100% - var(--us) - var(--them) + var(--cell));
+    right: calc(var(--them) + var(--cell));
+  }
+  /* the grey line runs under the slab, so it shows left and right of it */
+  .sheet tbody tr::after {
+    z-index: -2;
+    left: var(--in);
+    right: 32px;
+    width: auto;
+  }
+  .sheet tbody th {
+    grid-area: auto;
+    padding: 0 24px 0 var(--in);
+    font-size: clamp(1.25rem, 1.72vw, 1.5rem);
+    letter-spacing: -0.02em;
+    color: var(--t-primary);
+  }
+  .sheet tbody .us {
+    display: block;
+    padding: 0 24px 0 var(--cell);
+  }
+  .sheet tbody .us div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .sheet tbody .us span {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .sheet tbody .them {
+    grid-area: auto;
+    padding-left: var(--cell);
+  }
+  .no.mark {
+    margin: 0 0 0 -8px;
+  }
+  .fine {
+    margin: 52px 0 0 var(--in);
   }
 }
 

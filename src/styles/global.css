@@ -626,46 +626,77 @@ a.glass:active {
   flex: none;
   margin: 0 14px 0 4px;
 }
+/* liquid glass: clear in the middle, bends the page at its rim (.lens, Chromium only), lit edge */
+.liquid {
+  --tint: rgba(255, 255, 255, 0.5);
+  --lit: rgba(255, 255, 255, 0.95);
+  --rim: rgba(255, 255, 255, 0.55);
+  --deep: rgba(15, 18, 14, 0.13);
+  background: var(--tint);
+  -webkit-backdrop-filter: blur(10px) saturate(1.8);
+  backdrop-filter: blur(10px) saturate(1.8);
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    inset 2px 2px 2px -1px var(--lit),
+    inset -2px -2px 2px -1px var(--lit),
+    inset 0 0 16px 1px var(--deep),
+    0 0 0 0.5px rgba(15, 18, 14, 0.14),
+    0 16px 40px -8px rgba(15, 18, 14, 0.28);
+  color: var(--t-primary);
+}
+.lens .liquid {
+  backdrop-filter: url(#lens) blur(3px) saturate(1.8);
+}
+@media (prefers-color-scheme: dark) {
+  .liquid {
+    --tint: rgba(26, 31, 27, 0.6);
+    --lit: rgba(255, 255, 255, 0.5);
+    --rim: rgba(255, 255, 255, 0.14);
+    --deep: rgba(255, 255, 255, 0.16);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .liquid,
+  .lens .liquid {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 .qr-float {
   display: none;
   position: relative;
-  flex-direction: column;
-  width: 112px;
-  padding: 8px;
-  border-radius: 20px;
-  background: var(--card);
-  color: var(--t-primary);
-  box-shadow:
-    inset 0 0 0 1px var(--card-border),
-    var(--shadow);
+  width: clamp(184px, 15vw, 264px);
+  padding: 18px;
+  border-radius: 42px;
   text-align: center;
-  white-space: normal;
+  pointer-events: auto;
 }
 .qr-float img {
-  width: 96px;
-  height: 96px;
-  padding: 4px;
-  border-radius: 12px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 7%;
+  border-radius: 24px;
   background: #fff;
 }
 .qr-float p {
-  padding: 8px 0 4px;
-  font-size: 13px;
+  padding: 14px 0 0;
+  font-size: clamp(16px, 1.35vw, 21px);
   font-weight: 600;
   line-height: 1.2;
 }
 .qr-float button {
   position: absolute;
-  top: -56px;
-  right: 32px;
+  right: 0;
+  bottom: calc(100% + 10px);
   display: grid;
   place-items: center;
   width: 48px;
   height: 48px;
   border: 0;
   border-radius: 50%;
-  background: var(--card);
-  box-shadow: var(--shadow);
   cursor: pointer;
 }
 @media (max-width: 719px) {
@@ -682,7 +713,7 @@ a.glass:active {
     display: none;
   }
   :root:not([data-os]) .qr-float {
-    display: flex;
+    display: block;
   }
 }
 

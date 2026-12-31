@@ -538,24 +538,18 @@
   width: 62px;
   height: auto;
 }
-.versus i {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  vertical-align: middle;
-}
 .versus .icon {
-  width: 20px;
-  height: 20px;
+  display: block;
+  margin-inline: auto;
 }
-.yes {
-  background: var(--mint);
-  color: #0f120e;
+.versus .yes {
+  width: 48px;
+  height: 48px;
+  color: var(--mint);
 }
-.no {
-  background: var(--bad-soft);
+.versus .no {
+  width: 38px;
+  height: 38px;
   color: var(--bad-ink);
 }
 .fine {
@@ -592,13 +586,13 @@
   .versus tbody tr:last-child .us {
     border-radius: 0 0 28px 28px;
   }
-  .versus i {
-    width: 52px;
-    height: 52px;
+  .versus .yes {
+    width: 72px;
+    height: 72px;
   }
-  .versus .icon {
-    width: 26px;
-    height: 26px;
+  .versus .no {
+    width: 54px;
+    height: 54px;
   }
 }
 @media (prefers-color-scheme: dark) {
@@ -838,5 +832,23 @@
   .js .in .match {
     opacity: 1;
     margin-bottom: 0;
+  }
+}
+
+/* the seals land one row after another, once */
+@media (prefers-reduced-motion: no-preference) {
+  .js .versus tbody .icon {
+    opacity: 0;
+    scale: 0.5;
+    transition:
+      opacity 0.25s ease calc(var(--k) * 110ms + 150ms),
+      scale 0.55s var(--ease-out) calc(var(--k) * 110ms + 150ms);
+  }
+  .js .versus tbody .no {
+    transition-delay: calc(var(--k) * 110ms + 270ms);
+  }
+  .js .versus.in tbody .icon {
+    opacity: 1;
+    scale: 1;
   }
 }

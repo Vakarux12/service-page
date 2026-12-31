@@ -200,7 +200,7 @@ const LENS = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3
     <div class="wrap">
       <h2 class="big reveal" id="palyginimas-h">Ką įsileidžiate į namus?</h2>
 
-      <table class="versus reveal">
+      <table class="versus" data-play>
         <thead>
           <tr>
             <td></td>
@@ -209,11 +209,11 @@ const LENS = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3
           </tr>
         </thead>
         <tbody>
-          {VERSUS.map(([what, how]) => (
-            <tr>
+          {VERSUS.map(([what, how], k) => (
+            <tr style={`--k:${k}`}>
               <th scope="row">{what} <small>{how}</small></th>
-              <td class="us"><i class="yes"><Icon name="check" size={24} weight="bold" label="Taip" /></i></td>
-              <td><i class="no"><Icon name="x" size={24} weight="bold" label="Ne" /></i></td>
+              <td class="us"><Icon name="seal-check" size={64} weight="fill" class="yes" label="Taip" /></td>
+              <td><Icon name="x-circle" size={52} weight="fill" class="no" label="Ne" /></td>
             </tr>
           ))}
         </tbody>

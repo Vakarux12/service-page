@@ -212,8 +212,8 @@ const LENS = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3
           {VERSUS.map(([what, how], k) => (
             <tr style={`--k:${k}`}>
               <th scope="row">{what} <small>{how}</small></th>
-              <td class="us"><Icon name="seal-check" size={64} weight="fill" class="yes" label="Taip" /></td>
-              <td><Icon name="x-circle" size={52} weight="fill" class="no" label="Ne" /></td>
+              <td class="us"><svg class="mark yes" viewBox="0 0 64 64" role="img" aria-label="Taip"><path pathLength="1" d="M20.5 33.5l8 8L44 24.5" /></svg></td>
+              <td><svg class="mark no" viewBox="0 0 64 64" role="img" aria-label="Ne"><path pathLength="1" d="M22 22l20 20" /><path pathLength="1" d="M42 22L22 42" /></svg></td>
             </tr>
           ))}
         </tbody>

@@ -12,4 +12,5 @@ const { src, alt, eager = false, class: cls } = Astro.props;
 ---
 <div class:list={['phone', cls]}>
   <Image {src} {alt} width={640} format="webp" quality={82} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+  <slot />
 </div>

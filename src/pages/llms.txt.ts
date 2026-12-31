@@ -14,7 +14,7 @@ export const GET: APIRoute = () => {
 Pagrindiniai faktai:
 - Nemokama abiem pusėms: skelbti darbą, siūlyti ir susirašinėti nekainuoja nieko.
 - Kainą pasiūlo pagalbininkas; kainą ir atsiskaitymo būdą užsakovas ir pagalbininkas sutaria patys ir atsiskaito tiesiogiai. Verko pinigų nelaiko.
-- Verko komanda peržiūri kiekvieną darbą prieš jam pasirodant kitiems. Adresas ir įėjimo detalės saugomi užšifruoti ir rodomi tik priėmus pasiūlymą. Atvykimas patvirtinamas 6 skaitmenų arba QR kodu, kuris galioja 30 sekundžių.
+- Verko komanda peržiūri kiekvieną darbą prieš jam pasirodant kitiems. Adresas ir įėjimo detalės saugomi užšifruoti ir rodomi tik priėmus pasiūlymą. Atvykimas patvirtinamas nuskenavus QR kodą pagalbininko telefone (atsarginis būdas – 6 skaitmenys); kodas galioja 30 sekundžių.
 - Pagalbininkai mato darbus žemėlapyje, gauna pranešimus apie naujus darbus netoliese ir siūlo savo kainą.
 - Verslui (namų administratoriams ir DNSB): ${SITE_URL}/verslui – smulkūs daugiabučių priežiūros darbai su QR atvykimo patvirtinimu ir nuotrauka po darbo.
 - Registruotis gali tik pilnamečiai (18+).

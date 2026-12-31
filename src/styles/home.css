@@ -204,6 +204,9 @@
 .wide.low {
   height: 736px;
 }
+.wide.door {
+  height: 660px;
+}
 .wide .phone {
   position: absolute;
   left: 50%;
@@ -217,26 +220,46 @@
   bottom: -20px;
 }
 
-.digits {
+/* four corners of a camera frame around the QR code; every size follows the phone */
+.finder {
+  position: absolute;
+  left: 16.5cqw;
+  top: 65.5cqw;
+  width: 67cqw;
+  height: 67cqw;
+  border-radius: 9cqw;
+  border: 2.6cqw solid #0f120e;
+  mask:
+    conic-gradient(from 0deg, #000 0 0) 0 0 / 17cqw 17cqw no-repeat,
+    conic-gradient(from 0deg, #000 0 0) 100% 0 / 17cqw 17cqw no-repeat,
+    conic-gradient(from 0deg, #000 0 0) 0 100% / 17cqw 17cqw no-repeat,
+    conic-gradient(from 0deg, #000 0 0) 100% 100% / 17cqw 17cqw no-repeat;
+}
+.match {
   position: absolute;
   left: 50%;
-  bottom: 36px;
+  bottom: 24px;
   display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 28px 12px 12px;
+  border-radius: 999px;
+  background: #0f120e;
+  color: #fff;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   translate: -50% 0;
 }
-.digits b {
+.match span {
   display: grid;
   place-items: center;
-  width: min(50px, 13vw);
-  height: 66px;
-  border: 3px solid #0f120e;
-  border-radius: 14px;
-  background: #fff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--mint);
   color: #0f120e;
-  font-size: 2.25rem;
-  font-weight: 600;
-  rotate: calc((mod(var(--k), 2) * 2 - 1) * 4deg);
 }
 
 .either {
@@ -421,18 +444,20 @@
     translate: none;
   }
   .wide,
-  .wide.low {
+  .wide.low,
+  .wide.door {
     height: 560px;
   }
-  .digits {
+  .match {
     left: 40px;
-    bottom: 48px;
+    bottom: 40px;
+    padding: 16px 40px 16px 16px;
+    font-size: 2.5rem;
     translate: none;
   }
-  .digits b {
-    width: 58px;
-    height: 76px;
-    font-size: 2.75rem;
+  .match span {
+    width: 64px;
+    height: 64px;
   }
   .who {
     display: flex;
@@ -790,17 +815,28 @@
   }
 }
 
-/* the code lands digit by digit, once */
+/* the frame closes on the code, then the name lands, once */
 @media (prefers-reduced-motion: no-preference) {
-  .js .digits b {
+  .js .finder {
     opacity: 0;
-    translate: 0 40px;
+    scale: 1.35;
     transition:
-      opacity 0.3s ease calc(var(--k) * 70ms + 200ms),
-      translate 0.6s var(--ease-out) calc(var(--k) * 70ms + 200ms);
+      opacity 0.3s ease 0.3s,
+      scale 0.7s var(--ease-out) 0.3s;
   }
-  .js .digits.in b {
+  .js .match {
+    opacity: 0;
+    margin-bottom: -24px;
+    transition:
+      opacity 0.3s ease 0.95s,
+      margin-bottom 0.6s var(--ease-out) 0.95s;
+  }
+  .js .in .finder {
     opacity: 1;
-    translate: 0 0;
+    scale: 1;
+  }
+  .js .in .match {
+    opacity: 1;
+    margin-bottom: 0;
   }
 }

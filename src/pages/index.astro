@@ -38,10 +38,8 @@ const photo = (key: string) => photos[`../assets/jobs/${key}.jpg`].default;
 const PROOFS = [
   { icon: 'map-pin', text: 'Adresas paslėptas' },
   { icon: 'eye', text: 'Skelbimus tikrina žmogus' },
-  { icon: 'password', text: 'Kodas prie durų' },
+  { icon: 'qr-code', text: 'QR kodas prie durų' },
 ];
-
-const CODE = [...'704357'];
 
 /**
  * Yes for us, no for a Facebook group, in every row: the worry in bold, how Verko answers it below.
@@ -49,7 +47,7 @@ const CODE = [...'704357'];
  * so the row says "kiekvieną".
  */
 const VERSUS = [
-  ['Žinote, kas stovi už durų', 'Prie durų sutikrinate kodą.'],
+  ['Žinote, kas stovi už durų', 'Nuskenuojate jo QR kodą.'],
   ['Adresas paslėptas nuo svetimų', 'Mato tik jūsų pasirinktas žmogus.'],
   ['Įtartinus skelbimus sustabdo žmogus', 'Pirma perskaito kiekvieną.'],
   ['Atsiliepimai tik iš tikrų darbų', 'Rašo tik tas, kam dirbo.'],
@@ -79,8 +77,8 @@ const FAQ: Faq[] = [
     a: 'Žmogus, kurį išsirenkate patys. Prieš priimdami pasiūlymą matote jo profilį, atsiliepimus ir tai, ar patvirtintas telefono numeris. Registruotis gali tik žmonės nuo 18 metų.',
   },
   {
-    q: 'Kaip veikia kodas prie durų?',
-    a: 'Atvykęs pagalbininkas savo telefone parodo 6 skaitmenis arba QR kodą. Įvedate arba nuskenuojate jį programėlėje ir žinote, kad atėjo tas pats žmogus. Kodas galioja 30 sekundžių.',
+    q: 'Kaip veikia QR kodas prie durų?',
+    a: 'Atvykęs pagalbininkas savo telefone parodo QR kodą. Nuskenuojate jį programėlėje ir žinote, kad atėjo tas pats žmogus. Kodas galioja 30 sekundžių. Jei kamera neveikia, įvedate 6 skaitmenis.',
   },
   {
     q: 'Kas mato mano adresą?',
@@ -113,7 +111,7 @@ const LENS = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3
 ---
 <Base
   title="Home by Verko: saugi pagalba namuose Vilniuje"
-  description="Raskite pagalbininką valymui, kraustymui ar meistro darbams Vilniuje. Skelbimus tikrina žmogus, adresas paslėptas, prie durų patikrinate kodą."
+  description="Raskite pagalbininką valymui, kraustymui ar meistro darbams Vilniuje. Skelbimus tikrina žmogus, adresas paslėptas, prie durų nuskenuojate QR kodą."
   path="/"
   crumbs={[{ name: 'Pradžia', path: '/' }]}
   faq={FAQ}
@@ -141,13 +139,15 @@ const LENS = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3
       <h2 class="big reveal" id="saugumas-h">Žinote, kas ateina</h2>
 
       <div class="safe">
-        <article class="tileb mint wide reveal">
+        <article class="tileb mint wide door reveal">
           <div class="tileb-copy">
-            <h3>Prie durų tik su kodu</h3>
-            <p>Įsitikinate, kad atėjo tas pats žmogus.</p>
+            <h3>QR kodas prie durų</h3>
+            <p>Nuskenuojate ir žinote, kad tai tas žmogus.</p>
           </div>
-          <Phone src={code} alt="Ekranas „Jonas prie durų“ su šešių skaitmenų kodu" />
-          <div class="digits" data-play aria-hidden="true">{CODE.map((n, k) => <b style={`--k:${k}`}>{n}</b>)}</div>
+          <div class="scan" data-play>
+            <Phone src={code} alt="Pagalbininko telefonas su QR kodu"><i class="finder" aria-hidden="true"></i></Phone>
+            <div class="match"><span><Icon name="check" size={24} weight="bold" /></span> Čia Jonas</div>
+          </div>
         </article>
 
         <article class="tileb who reveal">

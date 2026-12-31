@@ -33,7 +33,7 @@
 }
 .quote-card blockquote {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-weight: 600;
   font-size: clamp(1.4rem, 3.2vw, 1.9rem);
   line-height: 1.2;
@@ -98,8 +98,8 @@
   color: var(--t-body);
 }
 .story-lead {
-  font-family: var(--font-display);
-  font-weight: 550;
+  font-family: var(--font);
+  font-weight: 600;
   font-size: clamp(1.3rem, 2.6vw, 1.6rem);
   line-height: 1.3;
   letter-spacing: -0.02em;
@@ -131,7 +131,7 @@
 .tl-line span {
   position: absolute;
   inset: 0 0 32%;
-  background: linear-gradient(180deg, #d4f27a 0%, #7be3a8 50%, #46c7c2 100%);
+  background: var(--mint);
   transform-origin: top;
 }
 .tl-item {
@@ -147,14 +147,14 @@
   height: 40px;
   border-radius: 50%;
   background: var(--card);
-  color: var(--moss);
+  color: var(--good-ink);
   box-shadow:
     0 0 0 4px var(--bg),
     inset 0 0 0 1.5px var(--card-border),
     var(--lift);
 }
 .is-now .tl-dot {
-  background: var(--grad);
+  background: var(--mint);
   color: #0f120e;
   box-shadow:
     0 0 0 4px var(--bg),
@@ -181,10 +181,9 @@
 }
 .tl-when {
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--moss);
+  color: var(--good-ink);
 }
 .is-next .tl-when {
   color: var(--t-meta);
@@ -219,9 +218,9 @@
   width: 200px;
   height: 200px;
   border-radius: 50%;
-  background: var(--tb);
+  background: var(--higher);
   opacity: 0.7;
-  transition: scale 0.7s var(--expo);
+  transition: scale 0.7s var(--ease-out);
   z-index: 0;
 }
 .founder:hover::after {
@@ -237,23 +236,23 @@
   width: 88px;
   height: 88px;
   border-radius: 28px;
-  background: var(--tb);
-  color: var(--ti);
-  font-family: var(--font-display);
-  font-weight: 650;
+  background: var(--higher);
+  color: var(--t-primary);
+  font-family: var(--font);
+  font-weight: 600;
   font-size: 44px;
   letter-spacing: -0.04em;
   box-shadow:
     0 0 0 4px var(--card),
     var(--lift);
-  transition: rotate 0.6s var(--spring);
+  transition: rotate 0.6s var(--ease-out);
 }
 .founder:hover .founder-avatar {
   rotate: -6deg;
 }
 .founder-head h3 {
-  font-family: var(--font-display);
-  font-weight: 620;
+  font-family: var(--font);
+  font-weight: 600;
   font-size: 26px;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -297,7 +296,7 @@
   box-shadow: inset 0 0 0 1.5px var(--line-strong);
   color: var(--t-primary);
   transition:
-    scale 0.4s var(--spring),
+    scale 0.4s var(--ease-out),
     background-color 0.2s ease;
 }
 .founder-links a:hover {
@@ -333,17 +332,17 @@
   margin-bottom: 8px;
 }
 .value-n {
-  font-family: var(--font-display);
-  font-weight: 650;
+  font-family: var(--font);
+  font-weight: 600;
   font-size: 40px;
   line-height: 1;
   letter-spacing: -0.04em;
   color: var(--higher);
   -webkit-text-stroke: 1.5px var(--line-strong);
-  transition: color 0.5s var(--expo);
+  transition: color 0.5s var(--ease-out);
 }
 .value:hover .value-n {
-  color: var(--tb);
+  color: var(--higher);
 }
 
 .facts {
@@ -383,8 +382,8 @@
 }
 .facts dd {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 650;
+  font-family: var(--font);
+  font-weight: 600;
   font-size: clamp(2rem, 4.5vw, 2.75rem);
   line-height: 1;
   letter-spacing: -0.04em;
@@ -393,7 +392,7 @@
 }
 
 .inline-link {
-  color: var(--moss);
+  color: var(--good-ink);
   font-weight: 600;
 }
 
@@ -401,10 +400,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .quote-mark {
-    animation: icon-in 0.8s var(--spring) 0.7s backwards;
+    animation: icon-in 0.8s var(--ease-out) 0.7s backwards;
   }
   .stack .avatar {
-    animation: pop-in 0.6s var(--spring) backwards;
+    animation: pop-in 0.6s var(--ease-out) backwards;
   }
   .stack .avatar:nth-child(1) {
     animation-delay: 0.85s;
@@ -422,7 +421,7 @@
     }
   }
   .tl-item.in .tl-dot {
-    animation: pop-in 0.7s var(--spring) backwards;
+    animation: pop-in 0.7s var(--ease-out) backwards;
     animation-delay: calc(var(--d, 0ms) + 120ms);
   }
   .tl-item.in.is-now .tl-dot::after {
@@ -430,15 +429,15 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    box-shadow: 0 0 0 2px #46c7c2;
-    animation: ping 2.4s var(--expo) 1s infinite;
+    box-shadow: 0 0 0 2px var(--good-ink);
+    animation: ping 2.4s var(--ease-out) 1s infinite;
   }
 
   .founder.in .founder-avatar {
-    animation: icon-in 0.9s var(--spring) 0.2s backwards;
+    animation: icon-in 0.9s var(--ease-out) 0.2s backwards;
   }
   .founder.in .focus li {
-    animation: pop-in 0.5s var(--spring) backwards;
+    animation: pop-in 0.5s var(--ease-out) backwards;
   }
   .founder.in .focus li:nth-child(1) {
     animation-delay: 0.45s;
@@ -451,7 +450,7 @@
   }
 
   .value.in .chip-icon {
-    animation: icon-in 0.8s var(--spring) 0.2s backwards;
+    animation: icon-in 0.8s var(--ease-out) 0.2s backwards;
   }
 }
 

@@ -1,41 +1,12 @@
 ---
-/**
- * Home by Verko lockup: the "h"-house mark, then "home." with "by Verko" under it.
- * Pole and roof take the text colour; the door (and the dot) keep the gradient
- * on light and dark. `mono` paints the door in the text colour too.
- * Do not restyle: the mark and wordmark are fixed brand assets.
- */
+/** The Home by Verko word: one shape, painted in the text colour. "by Verko" stands under it. Never restyle it. */
 interface Props {
-  /** Base size of "home." in px (the lockup scales from it). */
+  /** Height of the word in px. */
   size?: number;
-  markOnly?: boolean;
-  mono?: boolean;
-  class?: string;
 }
-
-const { size = 24, markOnly = false, mono = false, class: cls } = Astro.props;
-// Unique gradient id per instance, so several logos on one page don't collide.
-const id = `door-${Math.random().toString(36).slice(2, 8)}`;
+const { size = 22 } = Astro.props;
 ---
-<span class:list={['logo', cls]} style={`--logo-size:${size}px`}>
-  <svg class="logo-mark" viewBox="12 12 78 86" aria-hidden="true" focusable="false">
-    {!mono && (
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#d4f27a" />
-          <stop offset=".5" stop-color="#7be3a8" />
-          <stop offset="1" stop-color="#46c7c2" />
-        </linearGradient>
-      </defs>
-    )}
-    <path d="M27 82V24" stroke="currentColor" stroke-width="15" stroke-linecap="round" fill="none" />
-    <path d="M27 54 51 34l24 20v28" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    <rect x="44" y="62" width="14" height="27" rx="7" fill={mono ? 'currentColor' : `url(#${id})`} />
-  </svg>
-  {!markOnly && (
-    <span class="logo-text">
-      <span class="logo-word">home<span class="logo-dot">.</span></span>
-      <span class="logo-by">by Verko</span>
-    </span>
-  )}
+<span class="logo" style={`--logo-size:${size}px`}>
+  <svg viewBox="17 6 345 89" width={Math.round((size * 345) / 89)} height={size} fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M17 6h22v41l22-22a33 33 0 0 1 22 31v38H61V58a11 11 0 0 0-11-11H39v47H17zM163 59.5a35 35 0 1 1-70 0 35 35 0 0 1 70 0zM140.5 59.5a12.5 12.5 0 1 0-25 0 12.5 12.5 0 0 0 25 0zM173 25h33a33 33 0 0 1 22 8.4A33 33 0 0 1 283 58v36h-22V58a11 11 0 0 0-22 0v36h-22V58a11 11 0 0 0-22 0v36h-22zM361.4 66A35 35 0 1 0 358.1 75.5H330a15.5 9.5 0 0 1-15.5-9.5zM314.5 54.5a12.5 12.5 0 0 1 25 0z" /></svg>
+  <small>by Verko</small>
 </span>

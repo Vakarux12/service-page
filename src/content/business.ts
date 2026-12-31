@@ -73,7 +73,7 @@ export const PILOT_AREAS = ['Žirmūnai', 'Šnipiškės', 'Antakalnis', 'Visas V
 export const BUSINESS_FAQ: Faq[] = [
   {
     q: 'Kuo „Verslui“ skiriasi nuo įprasto skelbimo?',
-    a: 'Namų administratoriai ir DNSB gali kelti užduotis keliems prižiūrimiems daugiabučiams vienoje vietoje, matyti vietinių padėjėjų pasiūlymus ir gauti QR atvykimo žymą bei nuotrauką po darbo.',
+    a: 'Namų administratoriai ir DNSB gali kelti užduotis keliems prižiūrimiems daugiabučiams vienoje vietoje, matyti pagalbininkų pasiūlymus ir gauti QR atvykimo žymą bei nuotrauką po darbo.',
   },
   {
     q: 'Ar pilotiniam išbandymui taikomas mėnesinis mokestis?',
@@ -81,7 +81,7 @@ export const BUSINESS_FAQ: Faq[] = [
   },
   {
     q: 'Ar laiptinės durų kodai matomi visiems?',
-    a: 'Ne. Skelbime padėjėjai mato tik rajoną ar gatvės atkarpą. Tikslus adresas ir įėjimo kodai saugomi užšifruoti ir parodomi tik patvirtinus konkretų pasiūlymą.',
+    a: 'Ne. Skelbime pagalbininkai mato tik rajoną ar gatvės atkarpą. Tikslus adresas ir įėjimo kodai saugomi užšifruoti ir parodomi tik patvirtinus konkretų pasiūlymą.',
   },
   {
     q: 'Kokius darbus galima deleguoti administratoriams?',
